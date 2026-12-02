@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volt Reader — Privacy Policy / Política de privacidad</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 18px 60px; line-height: 1.55; color: #1b1b22; }
+  h1 { font-size: 1.7rem; } h2 { font-size: 1.15rem; margin-top: 1.8em; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; } td, th { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .lang { margin: 28px 0 8px; padding: 8px 12px; background: #f1ecff; border-left: 4px solid #7c3aed; font-weight: 700; }
+  .nota { background: #fff8e1; padding: 8px 12px; border-left: 4px solid #f59e0b; }
+</style>
+</head>
+<body>
+
+<div class="lang">English</div>
+<h1>Volt Reader — Privacy Policy</h1>
+<p><strong>Last updated: December 2, 2026.</strong> Developer contact: opusvolt@gmail.com. Website: https://opusvoltlabs.com</p>
+<p>Volt Reader is a document reader (PDF, EPUB, Word, comics and more) with text-to-speech and PDF tools, for Android. This policy explains what data the app handles and what leaves your device.</p>
+
+<h2>1. Summary</h2>
+<ul>
+  <li>We have <strong>no servers</strong> that store your documents or personal data. Your library lives on your phone.</li>
+  <li>Cloud features (Google Drive, Dropbox, OneDrive) are <strong>optional</strong>. Files travel directly between your phone and your own cloud account, never through us.</li>
+  <li>Anonymous usage statistics are sent <strong>only if you accept</strong>, and never include book names, text or file paths.</li>
+  <li>The app is free and supported by ads, which you can remove with a one-time purchase.</li>
+</ul>
+
+<h2>2. Data stored on your device</h2>
+<p>Stored only in the app's local storage on your phone, and removed if you uninstall the app: the text of documents you open, reading position, bookmarks, progress, preferences (theme, font, voice speed, language), downloaded translations, and cloud connection tokens (see section 5).</p>
+
+<h2>3. Google user data (Google Drive)</h2>
+<p>If you connect Google Drive, the app requests these Google API scopes:</p>
+<table>
+<tr><th>Scope</th><th>What it is used for</th></tr>
+<tr><td><code>drive.readonly</code></td><td>To show the folders and files of <em>your own</em> Drive so you can browse and choose a book or PDF to open. The file you tap is downloaded to your phone. The app does not modify or delete anything with this scope.</td></tr>
+<tr><td><code>drive.file</code></td><td>To (a) store an optional backup copy of your library (book text, reading position, bookmarks) in files the app creates in your Drive, and (b) save back to Drive a PDF you edited with the in-app tools, when you choose "Update in Google Drive".</td></tr>
+</table>
+<p><strong>How this data is handled:</strong> it is transferred only between your phone and your own Google account. We do not have access to it, do not receive a copy, do not store it on any server, do not use it for advertising, do not sell or share it, and no human reads it. The access token is kept in memory and is not written to disk.</p>
+<p><strong>Limited Use.</strong> Volt Reader's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<p><strong>Revoking access:</strong> disconnect from the app ("Sign out" next to Google Drive) or remove the app at https://myaccount.google.com/permissions. Files the app created in your Drive can be deleted by you at any time.</p>
+
+<h2>4. Third-party services</h2>
+<table>
+<tr><th>Service</th><th>What is sent</th><th>When</th></tr>
+<tr><td>MyMemory (Translated Srl)</td><td>Only the single word you look up. Never the document.</td><td>Only when you use the translator with a connection. Can be turned off in Settings.</td></tr>
+<tr><td>Open Library (Internet Archive)</td><td>The cleaned file name, to find the cover.</td><td>Once per book, with a connection; the result is stored on the device.</td></tr>
+<tr><td>Google AdMob</td><td>Advertising ID, IP address and technical device data, needed to serve and count ads. Never book text, names or reading progress.</td><td>While the app shows ads. Stops after you buy "remove ads".</td></tr>
+<tr><td>PostHog (analytics)</td><td>Anonymous usage events (for example "a book was opened", with its file type), app version, platform and interface language. No book names, text or paths; no session recording; no personal profiles.</td><td>Only after you accept in the first-run notice or in Settings. You can switch it off at any time in Settings.</td></tr>
+<tr><td>Google Play Billing</td><td>Payment handled by Google Play. We never see or store your card.</td><td>Only when you buy "remove ads".</td></tr>
+</table>
+
+<h2>5. Cloud storage (Dropbox, OneDrive)</h2>
+<p>If you connect Dropbox or Microsoft OneDrive, you sign in on the provider's own page in your browser. The app receives an access token and stores it (and a refresh token) on your phone so you do not have to sign in again. Files you open are downloaded straight from the provider to your phone; files you choose to update or save are uploaded straight from your phone to your account. Nothing goes through our servers. You can disconnect in the app at any time and revoke access from your Dropbox or Microsoft account settings.</p>
+
+<h2>6. Text to speech</h2>
+<p>The voice is generated by the speech engine installed on your phone. The text is handed to that system engine; Volt Reader does not send it to any external service.</p>
+
+<h2>7. Permissions the app requests</h2>
+<ul>
+  <li><strong>Internet:</strong> translator, covers, cloud features, ads and (if accepted) analytics.</li>
+  <li><strong>Camera:</strong> only when you choose to scan a document with the in-app scanner. Images stay on your phone.</li>
+  <li><strong>Access to files / storage:</strong> to open the documents you choose and, if you enable it, to find new books in your Downloads folder. This is optional.</li>
+  <li><strong>Foreground service, wake lock, notifications:</strong> so read-aloud and audiobook generation continue with the screen off.</li>
+  <li><strong>Vibration:</strong> small haptic feedback.</li>
+  <li><strong>Advertising ID:</strong> requested by the ads SDK.</li>
+</ul>
+<p>The app does not request access to contacts, location, microphone or call history.</p>
+
+<h2>8. Children</h2>
+<p>Volt Reader is not directed to children under 13 and does not knowingly collect their information.</p>
+
+<h2>9. Changes</h2>
+<p>If the app changes in a way that affects this policy, we will update this page and the date above.</p>
+
+<h2>10. Contact</h2>
+<p>opusvolt@gmail.com</p>
+
+<hr>
+
+<div class="lang">Español</div>
+<h1>Volt Reader — Política de privacidad</h1>
+<p><strong>Última actualización: 2 de diciembre de 2026.</strong> Contacto del desarrollador: opusvolt@gmail.com. Sitio web: https://opusvoltlabs.com</p>
+<p>Volt Reader es un lector de documentos (PDF, EPUB, Word, cómics y más) para Android, con lectura en voz alta y herramientas PDF. Esta política explica qué datos maneja la aplicación y qué sale de tu dispositivo.</p>
+
+<h2>1. Resumen</h2>
+<ul>
+  <li>No tenemos <strong>servidores</strong> donde se guarden tus documentos ni tus datos personales. Tu biblioteca vive en tu teléfono.</li>
+  <li>Las funciones de nube (Google Drive, Dropbox, OneDrive) son <strong>opcionales</strong>. Los archivos viajan directamente entre tu teléfono y tu propia cuenta, nunca por nosotros.</li>
+  <li>Las estadísticas de uso anónimas se envían <strong>solo si las aceptas</strong> y nunca incluyen nombres de libros, texto ni rutas de archivos.</li>
+  <li>La app es gratuita y se mantiene con publicidad, que puedes quitar con un pago único.</li>
+</ul>
+
+<h2>2. Datos que se guardan en tu dispositivo</h2>
+<p>Solo en el almacenamiento local de la app, en tu teléfono, y desaparecen si la desinstalas: el texto de los documentos que abres, tu posición de lectura, marcadores y avance, tus preferencias (tema, tipografía, velocidad de voz, idioma), las traducciones ya consultadas y los códigos de conexión a las nubes (ver apartado 5).</p>
+
+<h2>3. Datos de usuario de Google (Google Drive)</h2>
+<p>Si conectas Google Drive, la app solicita estos permisos de las API de Google:</p>
+<table>
+<tr><th>Permiso</th><th>Para qué se usa</th></tr>
+<tr><td><code>drive.readonly</code></td><td>Para mostrar las carpetas y archivos de <em>tu propio</em> Drive y que puedas explorar y elegir un libro o PDF que abrir. El archivo que tocas se descarga a tu teléfono. Con este permiso la app no modifica ni borra nada.</td></tr>
+<tr><td><code>drive.file</code></td><td>Para (a) guardar una copia de respaldo opcional de tu biblioteca (texto de libros, posición de lectura, marcadores) en archivos que la app crea en tu Drive, y (b) guardar en Drive un PDF que editaste con las herramientas de la app, cuando eliges «Actualizar en Google Drive».</td></tr>
+</table>
+<p><strong>Cómo se tratan estos datos:</strong> solo pasan entre tu teléfono y tu propia cuenta de Google. No tenemos acceso a ellos, no recibimos copia, no los guardamos en ningún servidor, no los usamos para publicidad, no los vendemos ni los compartimos, y ninguna persona los lee. El código de acceso se mantiene en memoria y no se escribe en disco.</p>
+<p><strong>Uso limitado.</strong> El uso y la transferencia a cualquier otra app de la información recibida de las API de Google por parte de Volt Reader cumplirá la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado.</p>
+<p><strong>Retirar el acceso:</strong> desconecta desde la app («Salir» junto a Google Drive) o quita la app en https://myaccount.google.com/permissions. Los archivos que la app haya creado en tu Drive puedes borrarlos tú cuando quieras.</p>
+
+<h2>4. Servicios de terceros</h2>
+<table>
+<tr><th>Servicio</th><th>Qué se envía</th><th>Cuándo</th></tr>
+<tr><td>MyMemory (Translated Srl)</td><td>Solo la palabra suelta que consultas. Nunca el documento.</td><td>Solo si usas el traductor y hay conexión. Se puede desactivar en Ajustes.</td></tr>
+<tr><td>Open Library (Internet Archive)</td><td>El nombre del archivo ya limpiado, para buscar la portada.</td><td>Una vez por libro, con conexión; el resultado se guarda en el dispositivo.</td></tr>
+<tr><td>Google AdMob</td><td>Identificador de publicidad, dirección IP y datos técnicos del dispositivo, necesarios para elegir y contar anuncios. Nunca el texto, los nombres ni el avance de lectura.</td><td>Mientras la app muestre anuncios. Deja de consultarse al comprar «quitar anuncios».</td></tr>
+<tr><td>PostHog (analítica)</td><td>Eventos de uso anónimos (por ejemplo «se abrió un libro», con su tipo de archivo), versión de la app, plataforma e idioma de la interfaz. Sin nombres de libros, texto ni rutas; sin grabación de sesiones; sin perfiles personales.</td><td>Solo después de que aceptes en el aviso del primer arranque o en Ajustes. Puedes desactivarla en cualquier momento en Ajustes.</td></tr>
+<tr><td>Google Play Billing</td><td>El pago lo gestiona Google Play. Nunca vemos ni guardamos tu tarjeta.</td><td>Solo al comprar «quitar anuncios».</td></tr>
+</table>
+
+<h2>5. Almacenamiento en la nube (Dropbox, OneDrive)</h2>
+<p>Si conectas Dropbox o Microsoft OneDrive, inicias sesión en la página del propio proveedor, en tu navegador. La app recibe un código de acceso y lo guarda (junto con uno de renovación) en tu teléfono para que no tengas que volver a entrar. Los archivos que abres se descargan directamente del proveedor a tu teléfono; los que eliges actualizar o guardar se suben directamente desde tu teléfono a tu cuenta. Nada pasa por nuestros servidores. Puedes desconectar en la app cuando quieras y revocar el acceso desde los ajustes de tu cuenta de Dropbox o Microsoft.</p>
+
+<h2>6. Lectura en voz alta</h2>
+<p>La voz la genera el motor de síntesis instalado en tu teléfono. El texto se entrega a ese motor del sistema; Volt Reader no lo envía a ningún servicio externo.</p>
+
+<h2>7. Permisos que solicita la aplicación</h2>
+<ul>
+  <li><strong>Internet:</strong> traductor, portadas, funciones de nube, anuncios y, si lo aceptas, analítica.</li>
+  <li><strong>Cámara:</strong> solo cuando eliges escanear un documento con el escáner de la app. Las imágenes se quedan en tu teléfono.</li>
+  <li><strong>Acceso a archivos / almacenamiento:</strong> para abrir los documentos que eliges y, si lo activas, buscar libros nuevos en tu carpeta Descargas. Es opcional.</li>
+  <li><strong>Servicio en primer plano, evitar suspensión, notificaciones:</strong> para que la lectura en voz alta y la generación de audiolibros continúen con la pantalla apagada.</li>
+  <li><strong>Vibración:</strong> pequeña respuesta háptica.</li>
+  <li><strong>Identificador de publicidad:</strong> lo solicita el SDK de anuncios.</li>
+</ul>
+<p>La app no solicita acceso a contactos, ubicación, micrófono ni historial de llamadas.</p>
+
+<h2>8. Menores</h2>
+<p>Volt Reader no está dirigida a menores de 13 años y no recoge conscientemente información de ellos.</p>
+
+<h2>9. Cambios</h2>
+<p>Si la app cambia de forma que afecte a esta política, actualizaremos esta página y la fecha de arriba.</p>
+
+<h2>10. Contacto</h2>
+<p>opusvolt@gmail.com</p>
+
+</body>
+</html>
