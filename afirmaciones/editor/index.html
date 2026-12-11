@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor de listas para AfirmaFlow | Opusvolt Labs</title>
+  <meta name="description" content="Escribe tus listas de afirmaciones desde el computador y envíalas a tu app AfirmaFlow (Pro)." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0b1628" />
+  <link rel="canonical" href="https://www.opusvoltlabs.com/afirmaciones/editor/" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <script src="/theme.js?v=2"></script>
+  <link rel="stylesheet" href="/site.css?v=4" />
+  <style>
+    .ed-wrap { padding: 28px 0 60px; }
+    .ed-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .ed-h1 { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 6px; }
+    .ed-muted { color: var(--muted); font-size: .92rem; }
+    .ed-top { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; }
+    .ed-lang { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: inherit; }
+    .ed-code { width: 100%; max-width: 360px; font: 700 1.6rem/1 monospace; letter-spacing: .18em; text-align: center; text-transform: uppercase; padding: 14px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); }
+    .ed-grid { display: grid; grid-template-columns: 270px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 820px) { .ed-grid { grid-template-columns: 1fr; } }
+    .ed-lists { display: flex; flex-direction: column; gap: 6px; }
+    .ed-li { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; background: var(--bg); }
+    .ed-li.on { border-color: var(--primary); background: var(--surface-2); }
+    .ed-li b { flex: 1; font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ed-li small { color: var(--muted); }
+    .ed-ib { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 2px 5px; border-radius: 6px; }
+    .ed-ib:hover { background: var(--surface-2); color: var(--text); }
+    .ed-name { width: 100%; font: 700 1.1rem var(--sans); background: transparent; color: var(--text); border: none; border-bottom: 1px dashed var(--line-strong); padding: 6px 2px; margin-bottom: 10px; }
+    .ed-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .ed-btn { font: 600 .85rem var(--sans); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--text); cursor: pointer; }
+    .ed-btn:hover { filter: brightness(1.1); }
+    .ed-btn:disabled { opacity: .45; cursor: default; }
+    .ed-btn.pri { background: var(--primary); color: var(--on-primary); border-color: transparent; }
+    .ed-rows { display: flex; flex-direction: column; gap: 6px; }
+    .ed-row { display: flex; align-items: flex-start; gap: 6px; }
+    .ed-row.drag { opacity: .4; }
+    .ed-row.dup textarea { border-color: #d97706; }
+    .ed-n { width: 28px; text-align: right; color: var(--muted); font-size: .78rem; padding-top: 10px; user-select: none; cursor: grab; }
+    .ed-row textarea { flex: 1; resize: none; overflow: hidden; font: 1rem/1.4 var(--sans); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); min-height: 40px; }
+    .ed-row textarea:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
+    .ed-warn { font-size: .75rem; color: #d97706; min-height: 1em; }
+    .ed-status { font-weight: 600; font-size: .9rem; min-height: 1.3em; margin-top: 10px; }
+    .ed-modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .ed-modal.show { display: flex; }
+    .ed-modal .ed-card { width: min(680px, 100%); max-height: 90vh; overflow: auto; background: var(--surface-solid); }
+    .ed-modal textarea, .ed-modal input[type=text] { width: 100%; font: 1rem/1.4 var(--sans); padding: 10px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); }
+    .ed-modal textarea { min-height: 220px; }
+    .ed-hide { display: none !important; }
+    .ed-saved { color: #16a34a; } .ed-dirty { color: #d97706; }
+
+    /* ===== v2: botones con iconos, logo, PRO, asistente IA ===== */
+    .ic { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .ed-btn { display: inline-flex; align-items: center; gap: 7px; transition: transform .12s, filter .12s, box-shadow .12s; }
+    .ed-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .ed-btn.pri { box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+    .ed-btn.big { font-size: .95rem; padding: 11px 18px; }
+    .ed-btn.ai { background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff; border-color: transparent; box-shadow: 0 4px 16px rgba(168,85,247,.38); }
+    .ed-btn.gpt { background: #10a37f; color: #fff; border-color: transparent; }
+    .ed-btn.cla { background: #d97757; color: #fff; border-color: transparent; }
+    .ed-btn.oth { background: var(--surface-2); }
+    .ed-btn.danger:hover:not(:disabled) { border-color: #ef4444; color: #ef4444; }
+    .ed-group { display: flex; flex-wrap: wrap; gap: 8px; padding-right: 12px; margin-right: 4px; border-right: 1px solid var(--line); }
+    .ed-brand { display: flex; align-items: center; gap: 14px; }
+    .ed-logo { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.28); }
+    .ed-h1 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .pro-badge { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; font: 900 1rem var(--sans); letter-spacing: .16em; color: #3b2300; padding: 7px 18px 7px 13px; border-radius: 999px; background: linear-gradient(135deg, #fde68a, #f59e0b 48%, #b45309); box-shadow: 0 0 0 1px rgba(255,255,255,.35) inset, 0 4px 16px rgba(245,158,11,.45); }
+    .pro-badge .ic { width: 19px; height: 19px; fill: #3b2300; stroke: #3b2300; stroke-width: 1; }
+    .pro-badge::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent); animation: proShine 3.4s ease-in-out infinite; }
+    @keyframes proShine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+    @media (prefers-reduced-motion: reduce) { .pro-badge::after { animation: none; } }
+    .pro-lock { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .88rem; padding: 7px 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line-strong); margin-bottom: 14px; }
+    .pro-lock .ic { fill: #f59e0b; stroke: #b45309; stroke-width: 1; }
+    .ai-card { width: min(780px, 100%) !important; }
+    .ai-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .ai-head h3 { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 1.35rem; }
+    .ai-head h3 .ic { color: #a855f7; width: 22px; height: 22px; }
+    .seg { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 12px; margin: 12px 0; }
+    .seg button { flex: 1; font: 600 .85rem var(--sans); padding: 8px 6px; border: none; border-radius: 9px; background: transparent; color: var(--muted); cursor: pointer; }
+    .seg button.on { background: var(--primary); color: var(--on-primary); }
+    .ai-row { display: flex; gap: 8px; }
+    .ai-row input { flex: 1; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .chip { font: 500 .8rem var(--sans); padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); cursor: pointer; text-decoration: none; }
+    .chip:hover { border-color: var(--primary); }
+    .ai-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 10px 0; }
+    @media (max-width: 640px) { .ai-grid { grid-template-columns: repeat(2, 1fr); } }
+    .ai-grid label, .ai-lbl { display: block; font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .ed-modal select { width: 100%; font: 1rem var(--sans); padding: 9px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); }
+    #aiPrompt { min-height: 190px; font-size: .88rem; }
+    .ai-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+    .ai-step { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-weight: 600; font-size: .9rem; }
+    .ed-top .ed-lang { align-self: flex-start; }
+
+    /* ===== v3: cuadros con esquinas apenas redondeadas, bien alineados ===== */
+    :root { --r: 5px; }
+    .ed-btn, .chip, .ed-lang, .ed-code, .ed-li, .ed-row textarea, .ed-modal textarea, .ed-modal input[type=text], .ed-modal select, .ed-ib, .seg button { border-radius: var(--r); }
+    .ed-card, .ed-modal .ed-card, .ai-step, .pro-lock, .seg { border-radius: 8px; }
+    .seg { padding: 3px; gap: 3px; }
+    .pro-badge, .pro-lock { border-radius: var(--r); }
+    .pro-badge { padding: 6px 14px 6px 11px; letter-spacing: .18em; }
+    .ed-logo { border-radius: 12px; }
+    .ed-btn { min-height: 38px; justify-content: center; padding: 8px 14px; font-weight: 600; letter-spacing: .01em; }
+    .ed-btn.big { min-height: 44px; padding: 10px 20px; }
+    .ed-btn.oth, .ed-btn:not(.pri):not(.ai):not(.gpt):not(.cla) { background: var(--bg); border: 1px solid var(--line-strong); }
+    .ed-btn:not(.pri):not(.ai):not(.gpt):not(.cla):hover:not(:disabled) { background: var(--surface-2); filter: none; }
+    .ed-tools { align-items: stretch; gap: 8px; }
+    .ed-group { gap: 8px; padding-right: 12px; margin-right: 4px; }
+    .ed-top { align-items: center; margin-bottom: 22px; }
+    .ed-li { padding: 9px 10px; }
+    .chip { padding: 6px 12px; background: var(--bg); }
+    .chips { gap: 6px; }
+    .ai-actions .ed-btn { flex: 1 1 0; min-width: 130px; }
+    .ai-row .ed-btn { white-space: nowrap; }
+    #app { padding: 0; }
+    #dirty { margin-left: auto; white-space: nowrap; }
+    .ed-tools > .ed-group:nth-of-type(3) { border-right: none; margin-right: 0; padding-right: 0; }
+    .ed-tools { margin-bottom: 16px; }
+    .ed-ib { width: 28px; height: 28px; padding: 0; display: inline-grid; place-items: center; }
+
+    /* iconos de fila: cuadritos con trazo firme */
+    .ed-ib { width: 28px; height: 28px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); border-radius: var(--r); cursor: pointer; }
+    .ed-ib .ic { width: 16px; height: 16px; stroke-width: 2.6; }
+    .ed-ib:hover:not(:disabled) { background: var(--surface-2); border-color: var(--primary); }
+    .ed-ib.del:hover:not(:disabled) { color: #fff; background: #dc2626; border-color: #dc2626; }
+    .ed-ib:disabled { opacity: .3; cursor: default; }
+    .ed-li { gap: 5px; }
+    .ed-cnt { min-width: 24px; text-align: center; font-weight: 700; font-size: .75rem; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r); padding: 3px 6px; }
+
+    .ed-ways { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: stretch; margin: 6px 0 4px; text-align: center; }
+    @media (max-width: 720px) { .ed-ways { grid-template-columns: 1fr; } .ed-or { padding: 4px 0; } }
+    .ed-way { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+    .ed-way > b { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .ed-or { align-self: center; font-weight: 700; color: var(--muted); font-size: .85rem; }
+    .ed-scan { position: relative; display: none; width: 100%; max-width: 260px; aspect-ratio: 1; background: #000; border-radius: 6px; overflow: hidden; }
+    .ed-scan.on { display: block; }
+    .ed-scan video { width: 100%; height: 100%; object-fit: cover; }
+    .ed-scan-frame { position: absolute; inset: 16%; border: 3px solid #f59e0b; border-radius: 6px; box-shadow: 0 0 0 999px rgba(0,0,0,.35); }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 6h13M3 12h9M3 18h5M18 8v10M15 15l3 3 3-3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></symbol>
+</defs></svg>
+  <nav class="nav" aria-label="Principal">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="Opusvolt Labs, inicio">
+        <img src="/favicon.png" alt="" width="34" height="34" />
+        <span>OPUSVOLT <b>LABS</b></span>
+      </a>
+      <div class="nav-links">
+        <a href="/afirmaciones/">AfirmaFlow</a>
+        <a href="/#contacto" class="nav-cta">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container ed-wrap">
+    <div class="ed-top">
+      <div class="ed-brand">
+        <img class="ed-logo" src="/img/icon-afirmaflow.png" width="64" height="64" alt="AfirmaFlow" />
+        <div>
+          <h1 class="ed-h1"><span data-i="title"></span> <span class="pro-badge" title="AfirmaFlow PRO"><svg class="ic"><use href="#i-crown"/></svg>PRO</span></h1>
+          <div class="ed-muted" data-i="sub"></div>
+        </div>
+      </div>
+      <select id="lang" class="ed-lang" aria-label="Idioma / Language">
+        <option value="es">Español</option><option value="en">English</option><option value="fr">Français</option><option value="zh">中文</option><option value="pt">Português</option>
+      </select>
+    </div>
+
+    <!-- Paso 1: código -->
+    <section id="login" class="ed-card" style="text-align:center">
+      <div class="pro-lock"><svg class="ic"><use href="#i-crown"/></svg><span data-i="proOnly"></span></div>
+      <p data-i="loginHelp"></p>
+      <div class="ed-ways">
+        <div class="ed-way">
+          <b data-i="wayKey"></b>
+          <input id="code" class="ed-code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" />
+          <button id="go" class="ed-btn pri big"><span data-i="connect"></span><svg class="ic"><use href="#i-go"/></svg></button>
+        </div>
+        <div class="ed-or" data-i="or"></div>
+        <div class="ed-way">
+          <b data-i="wayQr"></b>
+          <div id="scanBox" class="ed-scan"><video id="scanVideo" playsinline muted></video><div class="ed-scan-frame"></div></div>
+          <button id="scan" class="ed-btn big"><svg class="ic"><use href="#i-qr"/></svg><span data-i="scan"></span></button>
+          <p class="ed-muted" id="scanHint" data-i="scanHint" style="margin:0;font-size:.8rem"></p>
+        </div>
+      </div>
+      <div id="loginMsg" class="ed-status"></div>
+      <p class="ed-muted" data-i="privacy"></p>
+    </section>
+
+    <!-- Paso 2: editor -->
+    <section id="app" class="ed-hide">
+      <div class="ed-tools">
+        <div class="ed-group">
+          <button id="save" class="ed-btn pri big"><svg class="ic"><use href="#i-send"/></svg><span data-i="save"></span></button>
+          <button id="aiBtn" class="ed-btn ai big"><svg class="ic"><use href="#i-spark"/></svg><span data-i="ai"></span></button>
+        </div>
+        <div class="ed-group">
+          <button id="undo" class="ed-btn "><svg class="ic"><use href="#i-undo"/></svg><span data-i="undo"></span></button>
+          <button id="redo" class="ed-btn "><svg class="ic"><use href="#i-redo"/></svg><span data-i="redo"></span></button>
+        </div>
+        <div class="ed-group">
+          <button id="importBtn" class="ed-btn "><svg class="ic"><use href="#i-up"/></svg><span data-i="importBtn"></span></button>
+          <button id="exportTxt" class="ed-btn " title="Exportar / Export .txt"><svg class="ic"><use href="#i-down"/></svg><span data-i="exportTxt"></span></button>
+          <button id="exportJson" class="ed-btn " title="Exportar / Export .json"><svg class="ic"><use href="#i-down"/></svg><span data-i="exportJson"></span></button>
+          <input id="importFile" type="file" accept=".txt,.csv,.json" class="ed-hide" />
+        </div>
+        <span id="dirty" class="ed-muted" style="align-self:center"></span>
+      </div>
+      <div class="ed-grid">
+        <aside class="ed-card">
+          <div class="ed-lists" id="lists"></div>
+          <p><button id="newList" class="ed-btn" style="width:100%;justify-content:center"><svg class="ic"><use href="#i-plus"/></svg><span data-i="newList"></span></button></p>
+          <div class="ed-muted" id="count"></div>
+        </aside>
+        <div class="ed-card">
+          <input id="listName" class="ed-name" maxlength="40" />
+          <div class="ed-tools">
+            <button id="bulk" class="ed-btn "><svg class="ic"><use href="#i-paste"/></svg><span data-i="bulk"></span></button>
+            <button id="find" class="ed-btn "><svg class="ic"><use href="#i-search"/></svg><span data-i="find"></span></button>
+            <button id="dedupe" class="ed-btn "><svg class="ic"><use href="#i-copy"/></svg><span data-i="dedupe"></span></button>
+            <button id="sortAz" class="ed-btn "><svg class="ic"><use href="#i-sort"/></svg><span data-i="sortAz"></span></button>
+            <button id="clearList" class="ed-btn danger"><svg class="ic"><use href="#i-trash"/></svg><span data-i="clearList"></span></button>
+          </div>
+          <div class="ed-rows" id="rows"></div>
+          <p><button id="addRow" class="ed-btn"><svg class="ic"><use href="#i-plus"/></svg><span data-i="addRow"></span></button></p>
+          <div class="ed-warn" id="warn"></div>
+        </div>
+      </div>
+      <div id="status" class="ed-status"></div>
+    </section>
+  </main>
+
+  <!-- Modal: pegar en bloque -->
+  <div id="bulkModal" class="ed-modal"><div class="ed-card">
+    <h3 data-i="bulkTitle" style="margin-top:0"></h3>
+    <p class="ed-muted" data-i="bulkHelp"></p>
+    <textarea id="bulkText"></textarea>
+    <p class="ed-tools" style="margin-top:12px"><button id="bulkOk" class="ed-btn pri"><svg class="ic"><use href="#i-plus"/></svg><span data-i="add"></span></button><button id="bulkCancel" class="ed-btn" data-i="cancel"></button></p>
+  </div></div>
+
+  <!-- Modal: buscar y reemplazar -->
+  <div id="findModal" class="ed-modal"><div class="ed-card">
+    <h3 data-i="find" style="margin-top:0"></h3>
+    <p><input id="findA" type="text" /></p>
+    <p><input id="findB" type="text" /></p>
+    <p class="ed-tools"><button id="findOk" class="ed-btn pri" data-i="replaceAll"></button><button id="findCancel" class="ed-btn" data-i="cancel"></button></p>
+    <div id="findMsg" class="ed-status"></div>
+  </div></div>
+
+  <!-- Modal: asistente de IA -->
+  <div id="aiModal" class="ed-modal"><div class="ed-card ai-card">
+    <div class="ai-head">
+      <div>
+        <h3><svg class="ic"><use href="#i-spark"/></svg><span data-i="aiTitle"></span></h3>
+        <p class="ed-muted" data-i="aiSub" style="margin:0"></p>
+      </div>
+      <button id="aiClose" class="ed-ib" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="seg" id="aiMode">
+      <button data-m="new" class="on" data-i="mNew"></button>
+      <button data-m="improve" data-i="mImp"></button>
+      <button data-m="translate" data-i="mTr"></button>
+    </div>
+    <div id="topicBox">
+      <label class="ai-lbl" for="aiTopic" data-i="topicLbl"></label>
+      <div class="ai-row">
+        <input id="aiTopic" type="text" maxlength="120" autocomplete="off" />
+        <button id="aiDice" class="ed-btn"><svg class="ic"><use href="#i-dice"/></svg><span data-i="surprise"></span></button>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="ai-grid">
+      <div><label for="aiQty" data-i="qty"></label><select id="aiQty"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></div>
+      <div><label for="aiTone" data-i="tone"></label><select id="aiTone"></select></div>
+      <div><label for="aiPerson" data-i="person"></label><select id="aiPerson"></select></div>
+      <div><label for="aiLang" data-i="outLang"></label><select id="aiLang"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option><option value="zh">中文</option><option value="pt">Português</option></select></div>
+    </div>
+    <label class="ai-lbl" for="aiPrompt" data-i="promptLbl"></label>
+    <textarea id="aiPrompt"></textarea>
+    <div class="ai-actions">
+      <button id="aiCopy" class="ed-btn"><svg class="ic"><use href="#i-copy"/></svg><span data-i="copyPrompt"></span></button>
+      <button id="aiGpt" class="ed-btn gpt"><svg class="ic"><use href="#i-link"/></svg><span data-i="useGpt"></span></button>
+      <button id="aiClaude" class="ed-btn cla"><svg class="ic"><use href="#i-link"/></svg><span data-i="useClaude"></span></button>
+      <button id="aiOther" class="ed-btn oth"><svg class="ic"><use href="#i-link"/></svg><span data-i="useOther"></span></button>
+    </div>
+    <div id="otherBox" class="ed-hide">
+      <p class="ed-muted" data-i="otherHelp" style="margin:8px 0 0"></p>
+      <div class="chips">
+        <a class="chip" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini</a>
+        <a class="chip" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Copilot</a>
+        <a class="chip" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity</a>
+        <a class="chip" href="https://chat.mistral.ai/chat" target="_blank" rel="noopener noreferrer">Mistral</a>
+        <a class="chip" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">DeepSeek</a>
+      </div>
+    </div>
+    <div id="aiMsg" class="ed-status"></div>
+    <div class="ai-step"><span data-i="aiStep"></span><button id="aiPaste" class="ed-btn pri"><svg class="ic"><use href="#i-paste"/></svg><span data-i="pasteAnswer"></span></button></div>
+    <p class="ed-muted" data-i="aiPriv" style="font-size:.78rem;margin-bottom:0"></p>
+  </div></div>
+
+<script src="jsQR.js"></script>
+<script>
+(function () {
+  "use strict";
+  var API = "https://afirmaflow.vercel.app/api/pair";
+  var SALT = "afirmaflow-pc-editor-v1", ITER = 150000, MAX_LISTS = 25;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- Textos (es, en, fr, zh, pt) ----------
+  var T = {
+    title: ["Editor de listas", "List editor", "Éditeur de listes", "列表编辑器", "Editor de listas"],
+    sub: ["Escribe tus afirmaciones en el computador y envíalas a tu app AfirmaFlow (Pro).", "Write your affirmations on your computer and send them to your AfirmaFlow app (Pro).", "Écrivez vos affirmations sur l'ordinateur et envoyez-les à votre appli AfirmaFlow (Pro).", "在电脑上编写肯定语，并发送到你的 AfirmaFlow 应用（Pro）。", "Escreva suas afirmações no computador e envie para o app AfirmaFlow (Pro)."],
+    loginHelp: ["En la app: Mis listas → «Editar desde el PC» → Crear código. Entra con la clave o con el QR:", "In the app: My lists → “Edit from your PC” → Create code. Sign in with the key or the QR:", "Dans l'appli : Mes listes → « Modifier depuis le PC » → Créer un code. Connectez-vous avec la clé ou le QR :", "在应用中：我的列表 →“在电脑上编辑”→ 生成代码。用密钥或二维码进入：", "No app: Minhas listas → «Editar pelo PC» → Criar código. Entre com a chave ou o QR:"],
+    connect: ["Conectar", "Connect", "Connecter", "连接", "Conectar"],
+    privacy: ["Tus frases viajan cifradas: este servidor nunca las puede leer. La sesión se borra sola.", "Your phrases travel encrypted: the server can never read them. The session deletes itself.", "Vos phrases voyagent chiffrées : le serveur ne peut jamais les lire. La session s'efface seule.", "你的句子经过加密传输，服务器无法读取。会话会自动删除。", "Suas frases viajam criptografadas: o servidor nunca consegue lê-las. A sessão se apaga sozinha."],
+    save: ["Guardar y enviar al teléfono", "Save and send to phone", "Enregistrer et envoyer au téléphone", "保存并发送到手机", "Salvar e enviar ao celular"],
+    undo: ["Deshacer", "Undo", "Annuler", "撤销", "Desfazer"],
+    redo: ["Rehacer", "Redo", "Rétablir", "重做", "Refazer"],
+    exportTxt: ["TXT", "TXT", "TXT", "TXT", "TXT"],
+    exportJson: ["JSON", "JSON", "JSON", "JSON", "JSON"],
+    importBtn: ["Importar", "Import", "Importer", "导入", "Importar"],
+    newList: ["Nueva lista", "New list", "Nouvelle liste", "新列表", "Nova lista"],
+    bulk: ["Pegar en bloque", "Paste in bulk", "Coller en bloc", "批量粘贴", "Colar em bloco"],
+    find: ["Buscar y reemplazar", "Find & replace", "Rechercher/remplacer", "查找替换", "Buscar e substituir"],
+    dedupe: ["Quitar repetidas", "Remove duplicates", "Retirer les doublons", "去重", "Remover repetidas"],
+    sortAz: ["Ordenar A-Z", "Sort A-Z", "Trier A-Z", "按 A-Z 排序", "Ordenar A-Z"],
+    clearList: ["Vaciar lista", "Clear list", "Vider la liste", "清空列表", "Esvaziar lista"],
+    addRow: ["Añadir frase", "Add phrase", "Ajouter une phrase", "添加句子", "Adicionar frase"],
+    bulkTitle: ["Pegar en bloque", "Paste in bulk", "Coller en bloc", "批量粘贴", "Colar em bloco"],
+    bulkHelp: ["Pega texto: una frase por línea. Se quitan viñetas, numeración y repetidas.", "Paste text: one phrase per line. Bullets, numbering and duplicates are removed.", "Collez du texte : une phrase par ligne. Puces, numéros et doublons sont retirés.", "粘贴文本：每行一句。会去掉项目符号、编号和重复项。", "Cole o texto: uma frase por linha. Marcadores, numeração e repetidas são removidos."],
+    add: ["Añadir", "Add", "Ajouter", "添加", "Adicionar"],
+    cancel: ["Cancelar", "Cancel", "Annuler", "取消", "Cancelar"],
+    replaceAll: ["Reemplazar todo", "Replace all", "Tout remplacer", "全部替换", "Substituir tudo"],
+    findPh: ["Buscar…", "Find…", "Rechercher…", "查找…", "Buscar…"],
+    replPh: ["Reemplazar con…", "Replace with…", "Remplacer par…", "替换为…", "Substituir por…"],
+    phrases: ["frases", "phrases", "phrases", "句", "frases"],
+    lists: ["listas", "lists", "listes", "个列表", "listas"],
+    longWarn: ["Hay frases muy largas (más de 160 letras): se leen peor en pantalla.", "Some phrases are very long (over 160 characters): they read worse on screen.", "Certaines phrases sont très longues (plus de 160 caractères).", "有些句子太长（超过160个字符），在屏幕上不易阅读。", "Algumas frases são muito longas (mais de 160 caracteres)."],
+    dupWarn: ["Hay frases repetidas (en naranja).", "There are repeated phrases (in orange).", "Il y a des phrases en double (en orange).", "有重复的句子（橙色）。", "Há frases repetidas (em laranja)."],
+    badCode: ["Escribe los 12 caracteres del código.", "Enter the 12 characters of the code.", "Saisissez les 12 caractères du code.", "请输入12位代码。", "Digite os 12 caracteres do código."],
+    notFound: ["Ese código no existe o ya venció. Crea uno nuevo en la app.", "That code doesn't exist or has expired. Create a new one in the app.", "Ce code n'existe pas ou a expiré. Créez-en un dans l'appli.", "代码不存在或已过期，请在应用中重新生成。", "Esse código não existe ou venceu. Crie um novo no app."],
+    netErr: ["Sin conexión con el servidor. Inténtalo de nuevo.", "Can't reach the server. Try again.", "Serveur injoignable. Réessayez.", "无法连接服务器，请重试。", "Sem conexão com o servidor. Tente novamente."],
+    busy: ["Demasiados intentos. Espera un momento.", "Too many tries. Wait a moment.", "Trop d'essais. Patientez un instant.", "尝试次数过多，请稍候。", "Muitas tentativas. Aguarde um momento."],
+    saved: ["✔ Enviado. En el teléfono abre «Editar desde el PC» y toca «Aplicar».", "✔ Sent. On the phone open “Edit from your PC” and tap “Apply”.", "✔ Envoyé. Sur le téléphone, ouvrez « Modifier depuis le PC » puis « Appliquer ».", "✔ 已发送。请在手机上打开“在电脑上编辑”并点“应用”。", "✔ Enviado. No celular abra «Editar pelo PC» e toque em «Aplicar»."],
+    dirty: ["● Cambios sin enviar", "● Unsent changes", "● Modifications non envoyées", "● 有未发送的更改", "● Alterações não enviadas"],
+    clean: ["Todo enviado", "All sent", "Tout envoyé", "已全部发送", "Tudo enviado"],
+    maxLists: ["Máximo 25 listas.", "Maximum 25 lists.", "Maximum 25 listes.", "最多25个列表。", "Máximo de 25 listas."],
+    delList: ["¿Borrar esta lista?", "Delete this list?", "Supprimer cette liste ?", "删除此列表？", "Excluir esta lista?"],
+    clearAsk: ["¿Vaciar todas las frases de esta lista?", "Clear all phrases in this list?", "Vider toutes les phrases de cette liste ?", "清空此列表的所有句子？", "Esvaziar todas as frases desta lista?"],
+    leave: ["Tienes cambios sin enviar.", "You have unsent changes.", "Vous avez des modifications non envoyées.", "你有未发送的更改。", "Você tem alterações não enviadas."],
+    importOk: ["Importado.", "Imported.", "Importé.", "已导入。", "Importado."],
+    importBad: ["No se pudo leer ese archivo.", "Couldn't read that file.", "Impossible de lire ce fichier.", "无法读取该文件。", "Não foi possível ler esse arquivo."],
+    replaced: ["reemplazos", "replacements", "remplacements", "处替换", "substituições"],
+    newName: ["Nueva lista", "New list", "Nouvelle liste", "新列表", "Nova lista"]
+  };
+  var LANGS = ["es", "en", "fr", "zh", "pt"];
+  var lang = (function () {
+    var s = null; try { s = localStorage.getItem("opusvolt_editor_lang"); } catch (e) {}
+    if (s && LANGS.indexOf(s) >= 0) return s;
+    var n = (navigator.language || "es").slice(0, 2).toLowerCase();
+    return LANGS.indexOf(n) >= 0 ? n : "es";
+  })();
+  var tx = function (k) { return T[k][LANGS.indexOf(lang)]; };
+  function applyLang() {
+    document.documentElement.lang = lang;
+    $("lang").value = lang;
+    document.querySelectorAll("[data-i]").forEach(function (el) { el.textContent = tx(el.getAttribute("data-i")); });
+    $("findA").placeholder = tx("findPh"); $("findB").placeholder = tx("replPh");
+    if (state) { renderAll(); }
+    if (typeof aiRefresh === "function" && state) { aiRefresh(); }
+  }
+
+  // ---------- Cifrado (igual que la app: PBKDF2 + AES-GCM) ----------
+  var enc = new TextEncoder(), dec = new TextDecoder();
+  var norm = function (c) { return String(c).toUpperCase().replace(/[^A-Z0-9]/g, ""); };
+  function b64(u) { var s = ""; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+  function unb64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function derive(code) {
+    return crypto.subtle.importKey("raw", enc.encode(norm(code)), "PBKDF2", false, ["deriveBits"]).then(function (base) {
+      return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode(SALT), iterations: ITER }, base, 512);
+    }).then(function (buf) {
+      var bits = new Uint8Array(buf), idHex = "";
+      for (var i = 32; i < 64; i++) idHex += ("0" + bits[i].toString(16)).slice(-2);
+      return crypto.subtle.importKey("raw", bits.slice(0, 32), "AES-GCM", false, ["encrypt", "decrypt"]).then(function (key) { return { key: key, id: idHex }; });
+    });
+  }
+  function seal(key, obj) {
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, enc.encode(JSON.stringify(obj))).then(function (ct) {
+      var out = new Uint8Array(12 + ct.byteLength); out.set(iv); out.set(new Uint8Array(ct), 12); return b64(out);
+    });
+  }
+  function open(key, data) {
+    var raw = unb64(data);
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: raw.slice(0, 12) }, key, raw.slice(12)).then(function (pt) { return JSON.parse(dec.decode(pt)); });
+  }
+  function call(op, id, data) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ op: op, id: id, data: data }) }).then(function (r) {
+      if (r.status === 404) throw new Error("notFound");
+      if (r.status === 429) throw new Error("busy");
+      if (!r.ok) throw new Error("netErr");
+      return r.json();
+    }, function () { throw new Error("netErr"); });
+  }
+
+  // ---------- Estado, deshacer/rehacer ----------
+  var state = null, conn = null, original = [], sel = 0, dirty = false;
+  var undoStack = [], redoStack = [];
+  var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
+  function snapshot() { undoStack.push(clone(state)); if (undoStack.length > 100) undoStack.shift(); redoStack = []; markDirty(); }
+  function markDirty() { dirty = true; paintDirty(); }
+  function paintDirty() { var d = $("dirty"); d.textContent = dirty ? tx("dirty") : tx("clean"); d.className = "ed-muted " + (dirty ? "ed-dirty" : "ed-saved"); }
+  function undo() { if (!undoStack.length) return; redoStack.push(clone(state)); state = undoStack.pop(); markDirty(); renderAll(); }
+  function redo() { if (!redoStack.length) return; undoStack.push(clone(state)); state = redoStack.pop(); markDirty(); renderAll(); }
+  function newId() { return "cl_9" + String(Math.floor(Math.random() * 900000) + 100000); }
+  var cur = function () { return state[sel]; };
+
+  // ---------- Dibujo ----------
+  function ico(n) { return '<svg class="ic"><use href="#i-' + n + '"/></svg>'; }
+  function renderLists() {
+    var box = $("lists"); box.innerHTML = "";
+    state.forEach(function (l, i) {
+      var d = document.createElement("div"); d.className = "ed-li" + (i === sel ? " on" : "");
+      var b = document.createElement("b"); b.textContent = l.name; var s = document.createElement("small"); s.className = "ed-cnt"; s.textContent = l.phrases.length;
+      d.appendChild(b); d.appendChild(s);
+      [["chev-up", -1], ["chev-down", 1]].forEach(function (m) {
+        var x = document.createElement("button"); x.className = "ed-ib"; x.innerHTML = ico(m[0]); x.disabled = (i + m[1] < 0 || i + m[1] >= state.length);
+        x.onclick = function (e) { e.stopPropagation(); var j = i + m[1]; if (j < 0 || j >= state.length) return; snapshot(); var t = state[i]; state[i] = state[j]; state[j] = t; if (sel === i) sel = j; else if (sel === j) sel = i; renderAll(); };
+        d.appendChild(x);
+      });
+      var del = document.createElement("button"); del.className = "ed-ib del"; del.innerHTML = ico("trash"); del.disabled = state.length < 2;
+      del.onclick = function (e) { e.stopPropagation(); if (state.length < 2 || !confirm(tx("delList"))) return; snapshot(); state.splice(i, 1); sel = Math.min(sel, state.length - 1); renderAll(); };
+      d.appendChild(del);
+      d.onclick = function () { sel = i; renderAll(); };
+      box.appendChild(d);
+    });
+    var total = state.reduce(function (n, l) { return n + l.phrases.length; }, 0);
+    $("count").textContent = state.length + "/" + MAX_LISTS + " " + tx("lists") + " · " + total + " " + tx("phrases");
+  }
+  function fit(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; }
+  var dragFrom = -1;
+  function renderRows(focusIdx) {
+    var l = cur(); $("listName").value = l.name;
+    var box = $("rows"); box.innerHTML = "";
+    var seen = {}, dups = 0, longs = 0;
+    l.phrases.forEach(function (p) { var k = p.trim().toLowerCase(); if (k) seen[k] = (seen[k] || 0) + 1; });
+    l.phrases.forEach(function (p, i) {
+      var k = p.trim().toLowerCase(), isDup = k && seen[k] > 1; if (isDup) dups++; if (p.length > 160) longs++;
+      var row = document.createElement("div"); row.className = "ed-row" + (isDup ? " dup" : ""); row.draggable = false;
+      var n = document.createElement("div"); n.className = "ed-n"; n.textContent = i + 1; n.title = "⇅"; n.draggable = true;
+      n.ondragstart = function (e) { dragFrom = i; row.classList.add("drag"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", String(i)); } catch (x) {} };
+      n.ondragend = function () { row.classList.remove("drag"); };
+      row.ondragover = function (e) { e.preventDefault(); };
+      row.ondrop = function (e) { e.preventDefault(); if (dragFrom < 0 || dragFrom === i) return; snapshot(); var m = l.phrases.splice(dragFrom, 1)[0]; l.phrases.splice(i, 0, m); dragFrom = -1; renderAll(); };
+      var t = document.createElement("textarea"); t.rows = 1; t.value = p; t.maxLength = 400;
+      var changed = false;
+      t.oninput = function () { if (!changed) { snapshot(); changed = true; } l.phrases[i] = t.value; fit(t); renderLists(); };
+      t.onblur = function () { changed = false; if (!t.value.trim() && l.phrases.length > 1) { /* quita filas vacías */ var idx = l.phrases.indexOf(t.value); if (idx >= 0) { snapshot(); l.phrases.splice(idx, 1); renderAll(); } } else { renderRows(); } };
+      t.onkeydown = function (e) {
+        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); snapshot(); l.phrases.splice(i + 1, 0, ""); renderRows(i + 1); renderLists(); }
+        else if (e.key === "Backspace" && t.value === "" && l.phrases.length > 1) { e.preventDefault(); snapshot(); l.phrases.splice(i, 1); renderRows(Math.max(0, i - 1)); renderLists(); }
+        else if (e.key === "ArrowUp" && t.selectionStart === 0 && i > 0) { box.children[i - 1].querySelector("textarea").focus(); }
+        else if (e.key === "ArrowDown" && t.selectionEnd === t.value.length && i < l.phrases.length - 1) { box.children[i + 1].querySelector("textarea").focus(); }
+      };
+      t.onpaste = function (e) {
+        var txt = (e.clipboardData || window.clipboardData).getData("text");
+        if (/\r?\n/.test(txt.trim())) { e.preventDefault(); var add = cleanLines(txt); if (!add.length) return; snapshot(); l.phrases.splice.apply(l.phrases, [i + (t.value ? 1 : 0), t.value ? 0 : 1].concat(add)); renderAll(); }
+      };
+      row.appendChild(n); row.appendChild(t); box.appendChild(row); fit(t);
+    });
+    var w = []; if (longs) w.push(tx("longWarn")); if (dups) w.push(tx("dupWarn")); $("warn").textContent = w.join(" ");
+    if (typeof focusIdx === "number") { var el = box.children[focusIdx]; if (el) el.querySelector("textarea").focus(); }
+  }
+  function renderAll() { renderLists(); renderRows(); $("undo").disabled = !undoStack.length; $("redo").disabled = !redoStack.length; paintDirty(); }
+
+  // ---------- Herramientas ----------
+  function cleanLines(text) {
+    var out = [], seen = {};
+    String(text).split(/\r?\n/).forEach(function (line) {
+      var s = line.replace(/^\s*(?:[-*•·▪►✓✔–—]+|\d{1,3}[.)\-:]|\(\d{1,3}\))\s*/, "").replace(/^["“”']+|["“”']+$/g, "").replace(/\s+/g, " ").trim();
+      if (!s) return; var k = s.toLowerCase(); if (seen[k]) return; seen[k] = 1; out.push(s.slice(0, 400));
+    });
+    return out;
+  }
+  function openModal(id) { $(id).classList.add("show"); }
+  function closeModal(id) { $(id).classList.remove("show"); }
+  function say(msg) { $("status").textContent = msg || ""; }
+  function addPhrases(arr) {
+    var l = cur(), have = {}; l.phrases.forEach(function (p) { have[p.trim().toLowerCase()] = 1; });
+    var add = arr.filter(function (p) { return !have[p.toLowerCase()]; });
+    if (!add.length) return;
+    snapshot(); l.phrases = l.phrases.filter(function (p) { return p.trim(); }).concat(add); renderAll();
+  }
+  function download(name, mime, text) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: mime })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  Object.assign(T, {
+    proOnly: ["Función exclusiva PRO de AfirmaFlow", "Exclusive AfirmaFlow PRO feature", "Fonction exclusive AfirmaFlow PRO", "AfirmaFlow PRO 专属功能", "Recurso exclusivo AfirmaFlow PRO"],
+    ai: ["Crear con IA", "Create with AI", "Créer avec l'IA", "用 AI 创作", "Criar com IA"],
+    aiTitle: ["Asistente de IA", "AI assistant", "Assistant IA", "AI 助手", "Assistente de IA"],
+    aiSub: ["Arma un prompt listo, úsalo en tu IA favorita y pega aquí la respuesta.", "Build a ready prompt, use it in your favourite AI and paste the answer here.", "Préparez un prompt, utilisez-le dans votre IA préférée et collez la réponse ici.", "生成现成的提示词，在你喜欢的 AI 中使用，再把回答粘贴到这里。", "Monte um prompt pronto, use na sua IA favorita e cole a resposta aqui."],
+    mNew: ["Crear nuevas", "Create new", "Créer", "新建", "Criar novas"],
+    mImp: ["Mejorar mi lista", "Improve my list", "Améliorer ma liste", "优化我的列表", "Melhorar minha lista"],
+    mTr: ["Traducir mi lista", "Translate my list", "Traduire ma liste", "翻译我的列表", "Traduzir minha lista"],
+    topicLbl: ["¿Sobre qué quieres afirmaciones?", "What do you want affirmations about?", "Sur quoi voulez-vous des affirmations ?", "你想要关于什么的肯定语？", "Sobre o que você quer afirmações?"],
+    topicPh: ["Ej.: confianza antes de una entrevista", "E.g. confidence before an interview", "Ex. : confiance avant un entretien", "例如：面试前的自信", "Ex.: confiança antes de uma entrevista"],
+    surprise: ["Sorpréndeme", "Surprise me", "Surprenez-moi", "随机来一个", "Surpreenda-me"],
+    qty: ["Cantidad", "Amount", "Quantité", "数量", "Quantidade"],
+    tone: ["Tono", "Tone", "Ton", "语气", "Tom"],
+    person: ["Persona", "Voice", "Personne", "人称", "Pessoa"],
+    outLang: ["Idioma", "Language", "Langue", "语言", "Idioma"],
+    promptLbl: ["Tu prompt (puedes editarlo)", "Your prompt (you can edit it)", "Votre prompt (modifiable)", "你的提示词（可编辑）", "Seu prompt (pode editar)"],
+    copyPrompt: ["Copiar prompt", "Copy prompt", "Copier le prompt", "复制提示词", "Copiar prompt"],
+    useGpt: ["Usar ChatGPT", "Use ChatGPT", "Utiliser ChatGPT", "使用 ChatGPT", "Usar ChatGPT"],
+    useClaude: ["Usar Claude", "Use Claude", "Utiliser Claude", "使用 Claude", "Usar Claude"],
+    useOther: ["Usar otro", "Use another", "Utiliser une autre", "使用其他", "Usar outra"],
+    otherHelp: ["Prompt copiado. Abre tu IA favorita y pégalo (Ctrl+V):", "Prompt copied. Open your favourite AI and paste it (Ctrl+V):", "Prompt copié. Ouvrez votre IA préférée et collez-le (Ctrl+V) :", "提示词已复制。打开你常用的 AI 并粘贴（Ctrl+V）：", "Prompt copiado. Abra sua IA favorita e cole (Ctrl+V):"],
+    aiStep: ["Cuando la IA responda, copia su lista y pulsa:", "When the AI answers, copy its list and press:", "Quand l'IA répond, copiez sa liste et appuyez :", "AI 回答后，复制它的列表并点击：", "Quando a IA responder, copie a lista e toque:"],
+    pasteAnswer: ["Pegar respuesta", "Paste answer", "Coller la réponse", "粘贴回答", "Colar resposta"],
+    aiPriv: ["Se abre en otra pestaña. Este sitio no envía tus frases a ninguna IA: el prompt solo sale cuando tú pulsas el botón.", "It opens in another tab. This site doesn't send your phrases to any AI: the prompt only leaves when you press the button.", "S'ouvre dans un autre onglet. Ce site n'envoie vos phrases à aucune IA : le prompt ne part que lorsque vous appuyez sur le bouton.", "将在新标签页打开。本网站不会把你的句子发给任何 AI：只有你点击按钮时提示词才会发出。", "Abre em outra aba. Este site não envia suas frases a nenhuma IA: o prompt só sai quando você toca no botão."],
+    needTopic: ["Escribe primero un tema.", "Write a topic first.", "Écrivez d'abord un thème.", "请先写一个主题。", "Escreva primeiro um tema."],
+    needList: ["Esta lista está vacía: añade frases primero.", "This list is empty: add phrases first.", "Cette liste est vide : ajoutez d'abord des phrases.", "此列表为空：请先添加句子。", "Esta lista está vazia: adicione frases primeiro."],
+    copied: ["Prompt copiado ✔", "Prompt copied ✔", "Prompt copié ✔", "提示词已复制 ✔", "Prompt copiado ✔"],
+    opened: ["Prompt copiado y abierto. Si no se rellena solo, pega con Ctrl+V.", "Prompt copied and opened. If it doesn't fill in by itself, paste with Ctrl+V.", "Prompt copié et ouvert. S'il ne se remplit pas, collez avec Ctrl+V.", "提示词已复制并打开。若未自动填入，请按 Ctrl+V 粘贴。", "Prompt copiado e aberto. Se não preencher sozinho, cole com Ctrl+V."]
+  });
+  var TONE_UI = [
+    ["Suave y cálido", "Poderoso", "Espiritual", "Práctico y realista", "Ligero y con humor"],
+    ["Gentle and warm", "Powerful", "Spiritual", "Practical and realistic", "Light and playful"],
+    ["Doux et chaleureux", "Puissant", "Spirituel", "Pratique et réaliste", "Léger et plein d'humour"],
+    ["温柔温暖", "有力量", "灵性", "务实", "轻松幽默"],
+    ["Suave e acolhedor", "Poderoso", "Espiritual", "Prático e realista", "Leve e bem-humorado"]
+  ];
+  var PERSON_UI = [["Yo (1.ª persona)", "Tú (2.ª persona)"], ["I (1st person)", "You (2nd person)"], ["Je (1re personne)", "Tu (2e personne)"], ["我（第一人称）", "你（第二人称）"], ["Eu (1ª pessoa)", "Você (2ª pessoa)"]];
+  var TOPICS = [
+    ["Confianza en mí", "Abundancia", "Dormir en paz", "Gratitud", "Calmar la ansiedad", "Disciplina", "Amor propio", "Salud y energía", "Mañanas con ánimo", "Antes de un examen", "Superar una ruptura", "Hablar en público"],
+    ["Self-confidence", "Abundance", "Sleeping peacefully", "Gratitude", "Calming anxiety", "Discipline", "Self-love", "Health and energy", "Energetic mornings", "Before an exam", "Healing after a breakup", "Public speaking"],
+    ["Confiance en soi", "Abondance", "Dormir en paix", "Gratitude", "Calmer l'anxiété", "Discipline", "Amour de soi", "Santé et énergie", "Matins énergiques", "Avant un examen", "Se remettre d'une rupture", "Parler en public"],
+    ["自信", "丰盛", "安然入睡", "感恩", "缓解焦虑", "自律", "爱自己", "健康与活力", "有活力的早晨", "考试前", "走出失恋", "公开演讲"],
+    ["Confiança em mim", "Abundância", "Dormir em paz", "Gratidão", "Acalmar a ansiedade", "Disciplina", "Amor-próprio", "Saúde e energia", "Manhãs com ânimo", "Antes de uma prova", "Superar um término", "Falar em público"]
+  ];
+  var NATIVE = { es: "Español", en: "English", fr: "Français", zh: "中文（简体）", pt: "Português (Brasil)" };
+  // El prompt va en el idioma de salida: así la IA contesta en ese idioma.
+  var PR = {
+    es: { mk: function (n, t) { return "Eres un experto en afirmaciones positivas. Escribe " + n + " afirmaciones sobre: " + t + "."; },
+      im: "Eres un experto en afirmaciones positivas. Mejora y reescribe las afirmaciones de abajo: más claras, breves y poderosas, conservando su sentido.",
+      tr: function (lg) { return "Traduce las afirmaciones de abajo a " + lg + ", de forma natural y breve, conservando su sentido."; },
+      rules: "Reglas:", r1: "Una afirmación por línea, sin numeración, viñetas, comillas ni comentarios.", r2: "Máximo 15 palabras cada una.",
+      p1: "En primera persona y en presente (Soy…, Tengo…, Merezco…).", p2: "En segunda persona y en presente (Eres…, Tienes…, Mereces…).",
+      r3: "En positivo, sin negaciones.", tone: "Tono: ", lang: "Idioma: ", r4: "No repitas ideas.", r5: "Devuelve solo la lista.", list: "Afirmaciones:",
+      tones: ["suave y cálido", "poderoso y decidido", "espiritual y sereno", "práctico y realista", "ligero y con un toque de humor"] },
+    en: { mk: function (n, t) { return "You are an expert in positive affirmations. Write " + n + " affirmations about: " + t + "."; },
+      im: "You are an expert in positive affirmations. Improve and rewrite the affirmations below: clearer, shorter and more powerful, keeping their meaning.",
+      tr: function (lg) { return "Translate the affirmations below into " + lg + ", naturally and concisely, keeping their meaning."; },
+      rules: "Rules:", r1: "One affirmation per line, with no numbering, bullets, quotes or commentary.", r2: "Maximum 15 words each.",
+      p1: "First person, present tense (I am…, I have…, I deserve…).", p2: "Second person, present tense (You are…, You have…, You deserve…).",
+      r3: "Positive wording, no negations.", tone: "Tone: ", lang: "Language: ", r4: "Don't repeat ideas.", r5: "Return only the list.", list: "Affirmations:",
+      tones: ["gentle and warm", "powerful and determined", "spiritual and serene", "practical and realistic", "light with a touch of humor"] },
+    fr: { mk: function (n, t) { return "Tu es un expert des affirmations positives. Écris " + n + " affirmations sur : " + t + "."; },
+      im: "Tu es un expert des affirmations positives. Améliore et réécris les affirmations ci-dessous : plus claires, courtes et puissantes, en gardant leur sens.",
+      tr: function (lg) { return "Traduis les affirmations ci-dessous en " + lg + ", de façon naturelle et concise, en gardant leur sens."; },
+      rules: "Règles :", r1: "Une affirmation par ligne, sans numérotation, puces, guillemets ni commentaires.", r2: "15 mots maximum chacune.",
+      p1: "À la première personne, au présent (Je suis…, J'ai…, Je mérite…).", p2: "À la deuxième personne, au présent (Tu es…, Tu as…, Tu mérites…).",
+      r3: "Formulation positive, sans négation.", tone: "Ton : ", lang: "Langue : ", r4: "Ne répète pas les idées.", r5: "Renvoie uniquement la liste.", list: "Affirmations :",
+      tones: ["doux et chaleureux", "puissant et déterminé", "spirituel et serein", "pratique et réaliste", "léger avec une touche d'humour"] },
+    zh: { mk: function (n, t) { return "你是积极肯定语专家。请写 " + n + " 条关于“" + t + "”的肯定语。"; },
+      im: "你是积极肯定语专家。请优化并改写下面的肯定语：更清晰、更简短、更有力量，同时保留原意。",
+      tr: function (lg) { return "请把下面的肯定语翻译成" + lg + "，自然、简洁，并保留原意。"; },
+      rules: "规则：", r1: "每行一条肯定语，不要编号、项目符号、引号或额外说明。", r2: "每条不超过 25 个字。",
+      p1: "使用第一人称和现在时（我是……、我拥有……、我值得……）。", p2: "使用第二人称和现在时（你是……、你拥有……、你值得……）。",
+      r3: "用积极表述，不要使用否定句。", tone: "语气：", lang: "语言：", r4: "不要重复相同的想法。", r5: "只返回列表。", list: "肯定语：",
+      tones: ["温柔温暖", "有力量、坚定", "灵性、平静", "务实、贴近现实", "轻松、带一点幽默"] },
+    pt: { mk: function (n, t) { return "Você é um especialista em afirmações positivas. Escreva " + n + " afirmações sobre: " + t + "."; },
+      im: "Você é um especialista em afirmações positivas. Melhore e reescreva as afirmações abaixo: mais claras, curtas e poderosas, mantendo o sentido.",
+      tr: function (lg) { return "Traduza as afirmações abaixo para " + lg + ", de forma natural e concisa, mantendo o sentido."; },
+      rules: "Regras:", r1: "Uma afirmação por linha, sem numeração, marcadores, aspas nem comentários.", r2: "No máximo 15 palavras cada.",
+      p1: "Em primeira pessoa e no presente (Eu sou…, Eu tenho…, Eu mereço…).", p2: "Em segunda pessoa e no presente (Você é…, Você tem…, Você merece…).",
+      r3: "Em positivo, sem negações.", tone: "Tom: ", lang: "Idioma: ", r4: "Não repita ideias.", r5: "Devolva apenas a lista.", list: "Afirmações:",
+      tones: ["suave e acolhedor", "poderoso e decidido", "espiritual e sereno", "prático e realista", "leve e com um toque de humor"] }
+  };
+
+  // ---------- Asistente de IA ----------
+  var aiMode = "new", aiOutLang = null;
+  function aiFill(sel, arr) { var s = $(sel), v = s.value || "0"; s.innerHTML = ""; arr.forEach(function (t, i) { var o = document.createElement("option"); o.value = i; o.textContent = t; s.appendChild(o); }); s.value = v; }
+  function aiRefresh() {
+    var li = LANGS.indexOf(lang);
+    if (!$("aiTone")) return;
+    aiFill("aiTone", TONE_UI[li]); aiFill("aiPerson", PERSON_UI[li]);
+    $("aiTopic").placeholder = tx("topicPh");
+    var box = $("chips"); box.innerHTML = "";
+    TOPICS[li].forEach(function (t) { var c = document.createElement("button"); c.type = "button"; c.className = "chip"; c.textContent = t; c.onclick = function () { $("aiTopic").value = t; aiBuild(); }; box.appendChild(c); });
+    if (aiOutLang === null) { aiOutLang = lang; $("aiLang").value = lang; }
+    aiBuild();
+  }
+  function aiBuild() {
+    var ol = $("aiLang").value, p = PR[ol], mode = aiMode, lines = [], topic = $("aiTopic").value.trim();
+    $("topicBox").classList.toggle("ed-hide", mode !== "new");
+    $("aiQty").parentNode.classList.toggle("ed-hide", mode !== "new");
+    $("aiTone").parentNode.classList.toggle("ed-hide", mode === "translate");
+    $("aiPerson").parentNode.classList.toggle("ed-hide", mode !== "new");
+    var mine = (state ? cur().phrases : []).filter(function (x) { return x.trim(); });
+    if (mode === "new") lines.push(p.mk($("aiQty").value, topic || "…"));
+    else if (mode === "improve") lines.push(p.im);
+    else lines.push(p.tr(NATIVE[ol]));
+    lines.push("", p.rules, "- " + p.r1);
+    if (mode !== "translate") lines.push("- " + p.r2);
+    if (mode === "new") lines.push("- " + (+$("aiPerson").value ? p.p2 : p.p1));
+    if (mode !== "translate") lines.push("- " + p.r3, "- " + p.tone + p.tones[+$("aiTone").value]);
+    lines.push("- " + p.lang + NATIVE[ol]);
+    if (mode === "new") lines.push("- " + p.r4);
+    lines.push("- " + p.r5);
+    if (mode !== "new") lines.push("", p.list, mine.join("\n"));
+    $("aiPrompt").value = lines.join("\n");
+  }
+  function aiSay(m) { $("aiMsg").textContent = m || ""; }
+  function aiCheck() {
+    if (aiMode === "new" && !$("aiTopic").value.trim()) { aiSay(tx("needTopic")); $("aiTopic").focus(); return false; }
+    if (aiMode !== "new" && !cur().phrases.some(function (x) { return x.trim(); })) { aiSay(tx("needList")); return false; }
+    aiSay(""); return true;
+  }
+  function fallbackCopy(text) { var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove(); }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+    fallbackCopy(text); return Promise.resolve();
+  }
+  function openAi(base) {
+    if (!aiCheck()) return;
+    var pr = $("aiPrompt").value, url = base + encodeURIComponent(pr);
+    copyText(pr).then(function () {
+      window.open(url.length < 6000 ? url : base.split("?")[0], "_blank", "noopener");
+      aiSay(tx("opened"));
+    });
+  }
+  $("aiBtn").onclick = function () { aiBuild(); aiSay(""); $("otherBox").classList.add("ed-hide"); openModal("aiModal"); };
+  $("aiClose").onclick = function () { closeModal("aiModal"); };
+  $("aiMode").onclick = function (e) {
+    var m = e.target.getAttribute && e.target.getAttribute("data-m"); if (!m) return;
+    aiMode = m; Array.prototype.forEach.call($("aiMode").children, function (b) { b.classList.toggle("on", b === e.target); }); aiSay(""); aiBuild();
+  };
+  ["aiTopic", "aiQty", "aiTone", "aiPerson", "aiLang"].forEach(function (id) { $(id).oninput = aiBuild; $(id).onchange = aiBuild; });
+  $("aiDice").onclick = function () { var l = TOPICS[LANGS.indexOf(lang)]; $("aiTopic").value = l[Math.floor(Math.random() * l.length)]; aiBuild(); };
+  $("aiCopy").onclick = function () { if (!aiCheck()) return; copyText($("aiPrompt").value).then(function () { aiSay(tx("copied")); }); };
+  $("aiGpt").onclick = function () { openAi("https://chatgpt.com/?q="); };
+  $("aiClaude").onclick = function () { openAi("https://claude.ai/new?q="); };
+  $("aiOther").onclick = function () { if (!aiCheck()) return; copyText($("aiPrompt").value).then(function () { aiSay(tx("copied")); $("otherBox").classList.remove("ed-hide"); }); };
+  $("aiPaste").onclick = function () { closeModal("aiModal"); $("bulkText").value = ""; openModal("bulkModal"); $("bulkText").focus(); };
+
+  Object.assign(T, {
+    wayKey: ["Con la clave", "With the key", "Avec la clé", "用密钥", "Com a chave"],
+    wayQr: ["Con el código QR", "With the QR code", "Avec le code QR", "用二维码", "Com o código QR"],
+    or: ["o", "or", "ou", "或", "ou"],
+    scan: ["Escanear con la cámara", "Scan with the camera", "Scanner avec la caméra", "用摄像头扫描", "Escanear com a câmera"],
+    scanHint: ["Muestra el QR de tu teléfono a la cámara del PC.", "Show your phone's QR to the PC camera.", "Montrez le QR de votre téléphone à la caméra du PC.", "把手机上的二维码对准电脑摄像头。", "Mostre o QR do celular para a câmera do PC."],
+    scanStop: ["Cancelar escaneo", "Cancel scan", "Annuler le scan", "取消扫描", "Cancelar escaneamento"],
+    camErr: ["No se pudo abrir la cámara. Revisa el permiso o escribe la clave.", "Couldn't open the camera. Check the permission or type the key.", "Impossible d'ouvrir la caméra. Vérifiez l'autorisation ou saisissez la clé.", "无法打开摄像头。请检查权限或输入密钥。", "Não foi possível abrir a câmera. Verifique a permissão ou digite a chave."]
+  });
+  // ---------- Escanear QR con la cámara del PC ----------
+  var scanStream = null, scanning = false;
+  function stopScan() {
+    scanning = false;
+    if (scanStream) { scanStream.getTracks().forEach(function (t) { t.stop(); }); scanStream = null; }
+    $("scanBox").classList.remove("on");
+    $("scan").querySelector("span").setAttribute("data-i", "scan"); $("scan").querySelector("span").textContent = tx("scan");
+  }
+  function codeFromQr(text) {
+    var m = String(text).match(/#([A-Za-z0-9-]{12,16})\s*$/); var c = norm(m ? m[1] : text);
+    return c.length === 12 ? c : "";
+  }
+  function startScan() {
+    if (scanning) { stopScan(); return; }
+    if (!navigator.mediaDevices || !window.jsQR) { $("loginMsg").textContent = tx("camErr"); return; }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function (stream) {
+      scanStream = stream; scanning = true;
+      var v = $("scanVideo"); v.srcObject = stream; v.play();
+      $("scanBox").classList.add("on"); $("loginMsg").textContent = "";
+      var sp = $("scan").querySelector("span"); sp.setAttribute("data-i", "scanStop"); sp.textContent = tx("scanStop");
+      var cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true });
+      (function tick() {
+        if (!scanning) return;
+        if (v.readyState >= 2 && v.videoWidth) {
+          var w = 480, hh = Math.round(w * v.videoHeight / v.videoWidth); cv.width = w; cv.height = hh;
+          cx.drawImage(v, 0, 0, w, hh);
+          var img = cx.getImageData(0, 0, w, hh), r = window.jsQR(img.data, w, hh, { inversionAttempts: "dontInvert" });
+          if (r && r.data) { var c = codeFromQr(r.data); if (c) { stopScan(); $("code").value = c.replace(/(.{4})(?=.)/g, "$1-"); connect(); return; } }
+        }
+        requestAnimationFrame(tick);
+      })();
+    }).catch(function () { $("loginMsg").textContent = tx("camErr"); });
+  }
+
+  $("bulk").onclick = function () { $("bulkText").value = ""; openModal("bulkModal"); $("bulkText").focus(); };
+  $("bulkCancel").onclick = function () { closeModal("bulkModal"); };
+  $("bulkOk").onclick = function () { addPhrases(cleanLines($("bulkText").value)); closeModal("bulkModal"); };
+  $("find").onclick = function () { $("findMsg").textContent = ""; openModal("findModal"); $("findA").focus(); };
+  $("findCancel").onclick = function () { closeModal("findModal"); };
+  $("findOk").onclick = function () {
+    var a = $("findA").value, b = $("findB").value; if (!a) return;
+    var l = cur(), n = 0; snapshot();
+    l.phrases = l.phrases.map(function (p) { var parts = p.split(a); n += parts.length - 1; return parts.join(b); });
+    renderAll(); $("findMsg").textContent = n + " " + tx("replaced");
+  };
+  $("dedupe").onclick = function () { var l = cur(); snapshot(); var seen = {}; l.phrases = l.phrases.filter(function (p) { var k = p.trim().toLowerCase(); if (!k || seen[k]) return false; seen[k] = 1; return true; }); renderAll(); };
+  $("sortAz").onclick = function () { snapshot(); cur().phrases.sort(function (a, b) { return a.localeCompare(b, lang); }); renderAll(); };
+  $("clearList").onclick = function () { if (!confirm(tx("clearAsk"))) return; snapshot(); cur().phrases = [""]; renderAll(); };
+  $("addRow").onclick = function () { snapshot(); cur().phrases.push(""); renderRows(cur().phrases.length - 1); renderLists(); };
+  $("newList").onclick = function () {
+    if (state.length >= MAX_LISTS) { say(tx("maxLists")); return; }
+    snapshot(); state.push({ id: newId(), name: tx("newName") + " " + (state.length + 1), phrases: [""] }); sel = state.length - 1; renderAll();
+  };
+  $("listName").oninput = function () { var l = cur(); if (l.name === this.value) return; if (!this._snap) { snapshot(); this._snap = 1; } l.name = this.value.slice(0, 40); renderLists(); };
+  $("listName").onblur = function () { this._snap = 0; if (!cur().name.trim()) { cur().name = tx("newName"); renderAll(); } };
+  $("undo").onclick = undo; $("redo").onclick = redo;
+  document.addEventListener("keydown", function (e) {
+    if (!state || !(e.ctrlKey || e.metaKey)) return;
+    if (e.key.toLowerCase() === "z" && !e.shiftKey) { e.preventDefault(); undo(); }
+    else if (e.key.toLowerCase() === "y" || (e.key.toLowerCase() === "z" && e.shiftKey)) { e.preventDefault(); redo(); }
+    else if (e.key.toLowerCase() === "s") { e.preventDefault(); save(); }
+  });
+  $("exportTxt").onclick = function () { download((cur().name || "lista") + ".txt", "text/plain;charset=utf-8", cur().phrases.filter(function (p) { return p.trim(); }).join("\n")); };
+  $("exportJson").onclick = function () {
+    var lists = state.map(function (l) { return { name: l.name, phrases: l.phrases.filter(function (p) { return p.trim(); }) }; }).filter(function (l) { return l.phrases.length; });
+    download("mis-listas-afirmaflow.json", "application/json", JSON.stringify({ app: "afirmaflow", v: 1, lists: lists }));
+  };
+  $("importBtn").onclick = function () { $("importFile").click(); };
+  $("importFile").onchange = function () {
+    var f = this.files[0]; this.value = ""; if (!f) return;
+    f.text().then(function (text) {
+      var imported = 0;
+      if (/\.json$/i.test(f.name) || text.trim()[0] === "{") {
+        var d = JSON.parse(text); if (!d || d.app !== "afirmaflow" || !Array.isArray(d.lists)) throw new Error("bad");
+        snapshot();
+        d.lists.forEach(function (l) {
+          if (state.length >= MAX_LISTS) return;
+          var ph = cleanLines((l.phrases || []).join("\n")); if (!ph.length) return;
+          state.push({ id: newId(), name: String(l.name || tx("newName")).slice(0, 40), phrases: ph }); imported++;
+        });
+        sel = state.length - 1;
+      } else {
+        // .txt o .csv: una frase por línea (la primera columna en csv)
+        var lines = /\.csv$/i.test(f.name) ? text.split(/\r?\n/).map(function (r) { return r.split(/[,;\t]/)[0]; }).join("\n") : text;
+        var ph = cleanLines(lines); if (!ph.length) throw new Error("bad");
+        snapshot(); addPhrases = addPhrases; cur().phrases = cur().phrases.filter(function (p) { return p.trim(); }).concat(ph); imported = ph.length;
+      }
+      renderAll(); say(tx("importOk") + " (" + imported + ")");
+    }).catch(function () { say(tx("importBad")); });
+  };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") ["aiModal", "bulkModal", "findModal"].forEach(closeModal); });
+  $("lang").onchange = function () { lang = this.value; aiOutLang = lang; if ($("aiLang")) $("aiLang").value = lang; try { localStorage.setItem("opusvolt_editor_lang", lang); } catch (e) {} applyLang(); };
+
+  // ---------- Guardar (enviar al teléfono) ----------
+  function save() {
+    if (!conn) return;
+    $("save").disabled = true; say("…");
+    var payload = {
+      v: 1,
+      lists: state.map(function (l) { return { id: l.id, name: l.name.trim() || tx("newName"), phrases: l.phrases.map(function (p) { return p.trim(); }).filter(Boolean) }; }),
+      deleted: original.filter(function (id) { return !state.some(function (l) { return l.id === id; }); })
+    };
+    seal(conn.key, payload).then(function (data) { return call("push", conn.id, data); }).then(function () {
+      dirty = false; paintDirty(); say(tx("saved"));
+    }).catch(function (e) { say(tx(e.message === "notFound" ? "notFound" : e.message === "busy" ? "busy" : "netErr")); }).then(function () { $("save").disabled = false; });
+  }
+  $("save").onclick = save;
+  window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = tx("leave"); } });
+
+  // ---------- Conexión ----------
+  function connect() {
+    var code = norm($("code").value);
+    if (code.length !== 12) { $("loginMsg").textContent = tx("badCode"); return; }
+    stopScan(); $("go").disabled = true; $("loginMsg").textContent = "…";
+    derive(code).then(function (k) {
+      conn = k;
+      return call("pull", k.id).then(function (r) { return open(k.key, r.app).then(function (p) { return { p: p, r: r }; }); });
+    }).then(function (x) {
+      var lists = (x.p.lists || []).map(function (l) { return { id: String(l.id), name: String(l.name || ""), phrases: (l.phrases || []).map(String) }; });
+      if (!lists.length) lists = [{ id: newId(), name: tx("newName") + " 1", phrases: [""] }];
+      lists.forEach(function (l) { if (!l.phrases.length) l.phrases = [""]; });
+      state = lists; original = (x.p.lists || []).map(function (l) { return String(l.id); });
+      undoStack = []; redoStack = []; sel = 0; dirty = false;
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+      $("login").classList.add("ed-hide"); $("app").classList.remove("ed-hide"); renderAll(); aiRefresh();
+    }).catch(function (e) {
+      conn = null;
+      $("loginMsg").textContent = tx(e.message === "notFound" ? "notFound" : e.message === "busy" ? "busy" : e.name === "OperationError" ? "notFound" : "netErr");
+    }).then(function () { $("go").disabled = false; });
+  }
+  $("go").onclick = connect;
+  $("scan").onclick = startScan;
+  $("code").onkeydown = function (e) { if (e.key === "Enter") connect(); };
+  $("code").oninput = function () { var c = norm(this.value).slice(0, 12); this.value = c.replace(/(.{4})(?=.)/g, "$1-"); };
+
+  applyLang(); state = null;
+  var h = norm(location.hash.slice(1)); if (h.length === 12) { $("code").value = h.replace(/(.{4})(?=.)/g, "$1-"); connect(); }
+})();
+</script>
+</body>
+</html>
