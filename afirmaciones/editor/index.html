@@ -131,6 +131,20 @@
 
     .ed-qr { display: grid; place-items: center; width: 280px; max-width: 100%; aspect-ratio: 1; margin: 8px auto 10px; padding: 10px; background: #fff; border-radius: 8px; }
     .ed-qr img { width: 100%; height: 100%; image-rendering: pixelated; }
+    /* Asistente de IA sencillo. */
+    #aiModal:not(.adv) .ai-adv { display: none !important; }
+    #aiModal:not(.adv) .chip:nth-child(n+7) { display: none; }
+    #aiModal .ai-card { width: min(480px, 100%) !important; padding: 24px; }
+    #aiModal.adv .ai-card { width: min(720px, 100%) !important; }
+    #aiModal .ai-head { align-items: center; margin-bottom: 18px; }
+    #aiModal .ai-head h3 { margin: 0; }
+    #aiModal .ai-ask { margin: 18px 0 0; }
+    #aiModal .ai-actions { margin-top: 6px; }
+    #aiModal .ai-step { background: none; border-top: 1px solid var(--line); border-radius: 0; padding: 16px 0 0; margin-top: 12px; }
+    #aiModal .ai-foot { text-align: center; margin: 16px 0 0; }
+    .ai-link { background: none; border: none; color: var(--muted); font: 600 .85rem var(--sans); text-decoration: underline; cursor: pointer; }
+    #aiMsg:empty { display: none; }
+
     /* Lo justo a la vista; el resto sale con «Más opciones». */
     #app:not(.adv) .ed-adv { display: none !important; }
     .ed-login { text-align: center; max-width: 520px; margin: 0 auto; }
@@ -255,16 +269,13 @@
     <div id="findMsg" class="ed-status"></div>
   </div></div>
 
-  <!-- Modal: asistente de IA -->
+  <!-- Modal: asistente de IA. A la vista solo tema, IA y pegar; lo demás en «Más opciones». -->
   <div id="aiModal" class="ed-modal"><div class="ed-card ai-card">
     <div class="ai-head">
-      <div>
-        <h3><svg class="ic"><use href="#i-spark"/></svg><span data-i="aiTitle"></span></h3>
-        <p class="ed-muted" data-i="aiSub" style="margin:0"></p>
-      </div>
+      <h3><svg class="ic"><use href="#i-spark"/></svg><span data-i="ai"></span></h3>
       <button id="aiClose" class="ed-ib" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
     </div>
-    <div class="seg" id="aiMode">
+    <div class="seg ai-adv" id="aiMode">
       <button data-m="new" class="on" data-i="mNew"></button>
       <button data-m="improve" data-i="mImp"></button>
       <button data-m="translate" data-i="mTr"></button>
@@ -273,23 +284,26 @@
       <label class="ai-lbl" for="aiTopic" data-i="topicLbl"></label>
       <div class="ai-row">
         <input id="aiTopic" type="text" maxlength="120" autocomplete="off" />
-        <button id="aiDice" class="ed-btn"><svg class="ic"><use href="#i-dice"/></svg><span data-i="surprise"></span></button>
+        <button id="aiDice" class="ed-btn ai-adv"><svg class="ic"><use href="#i-dice"/></svg><span data-i="surprise"></span></button>
       </div>
       <div class="chips" id="chips"></div>
     </div>
-    <div class="ai-grid">
+    <div class="ai-grid ai-adv">
       <div><label for="aiQty" data-i="qty"></label><select id="aiQty"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></div>
       <div><label for="aiTone" data-i="tone"></label><select id="aiTone"></select></div>
       <div><label for="aiPerson" data-i="person"></label><select id="aiPerson"></select></div>
       <div><label for="aiLang" data-i="outLang"></label><select id="aiLang"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option><option value="zh">中文</option><option value="pt">Português</option></select></div>
     </div>
-    <label class="ai-lbl" for="aiPrompt" data-i="promptLbl"></label>
-    <textarea id="aiPrompt"></textarea>
+    <div class="ai-adv">
+      <label class="ai-lbl" for="aiPrompt" data-i="promptLbl"></label>
+      <textarea id="aiPrompt"></textarea>
+    </div>
+    <p class="ai-lbl ai-ask" data-i="askLbl"></p>
     <div class="ai-actions">
-      <button id="aiCopy" class="ed-btn"><svg class="ic"><use href="#i-copy"/></svg><span data-i="copyPrompt"></span></button>
-      <button id="aiGpt" class="ed-btn gpt"><svg class="ic"><use href="#i-link"/></svg><span data-i="useGpt"></span></button>
-      <button id="aiClaude" class="ed-btn cla"><svg class="ic"><use href="#i-link"/></svg><span data-i="useClaude"></span></button>
-      <button id="aiOther" class="ed-btn oth"><svg class="ic"><use href="#i-link"/></svg><span data-i="useOther"></span></button>
+      <button id="aiGpt" class="ed-btn gpt">ChatGPT</button>
+      <button id="aiClaude" class="ed-btn cla">Claude</button>
+      <button id="aiCopy" class="ed-btn ai-adv"><svg class="ic"><use href="#i-copy"/></svg><span data-i="copyPrompt"></span></button>
+      <button id="aiOther" class="ed-btn oth ai-adv"><svg class="ic"><use href="#i-link"/></svg><span data-i="useOther"></span></button>
     </div>
     <div id="otherBox" class="ed-hide">
       <p class="ed-muted" data-i="otherHelp" style="margin:8px 0 0"></p>
@@ -303,7 +317,7 @@
     </div>
     <div id="aiMsg" class="ed-status"></div>
     <div class="ai-step"><span data-i="aiStep"></span><button id="aiPaste" class="ed-btn pri"><svg class="ic"><use href="#i-paste"/></svg><span data-i="pasteAnswer"></span></button></div>
-    <p class="ed-muted" data-i="aiPriv" style="font-size:.78rem;margin-bottom:0"></p>
+    <p class="ai-foot"><button id="aiMore" type="button" class="ai-link" aria-expanded="false" data-i="more"></button></p>
   </div></div>
 
 <script src="qrcode.js"></script>
@@ -504,31 +518,27 @@
 
   Object.assign(T, {
     ai: ["Crear con IA", "Create with AI", "Créer avec l'IA", "用 AI 创作", "Criar com IA"],
-    aiTitle: ["Asistente de IA", "AI assistant", "Assistant IA", "AI 助手", "Assistente de IA"],
-    aiSub: ["Arma un prompt listo, úsalo en tu IA favorita y pega aquí la respuesta.", "Build a ready prompt, use it in your favourite AI and paste the answer here.", "Préparez un prompt, utilisez-le dans votre IA préférée et collez la réponse ici.", "生成现成的提示词，在你喜欢的 AI 中使用，再把回答粘贴到这里。", "Monte um prompt pronto, use na sua IA favorita e cole a resposta aqui."],
     mNew: ["Crear nuevas", "Create new", "Créer", "新建", "Criar novas"],
     mImp: ["Mejorar mi lista", "Improve my list", "Améliorer ma liste", "优化我的列表", "Melhorar minha lista"],
     mTr: ["Traducir mi lista", "Translate my list", "Traduire ma liste", "翻译我的列表", "Traduzir minha lista"],
-    topicLbl: ["¿Sobre qué quieres afirmaciones?", "What do you want affirmations about?", "Sur quoi voulez-vous des affirmations ?", "你想要关于什么的肯定语？", "Sobre o que você quer afirmações?"],
+    topicLbl: ["¿Sobre qué quieres tus frases?", "What should your phrases be about?", "Vos phrases parleront de quoi ?", "你想要关于什么的句子？", "Sobre o que você quer suas frases?"],
     topicPh: ["Ej.: confianza antes de una entrevista", "E.g. confidence before an interview", "Ex. : confiance avant un entretien", "例如：面试前的自信", "Ex.: confiança antes de uma entrevista"],
     surprise: ["Sorpréndeme", "Surprise me", "Surprenez-moi", "随机来一个", "Surpreenda-me"],
+    askLbl: ["Pídelas a", "Ask", "Demandez à", "向 AI 提问", "Peça a"],
     qty: ["Cantidad", "Amount", "Quantité", "数量", "Quantidade"],
     tone: ["Tono", "Tone", "Ton", "语气", "Tom"],
     person: ["Persona", "Voice", "Personne", "人称", "Pessoa"],
     outLang: ["Idioma", "Language", "Langue", "语言", "Idioma"],
-    promptLbl: ["Tu prompt (puedes editarlo)", "Your prompt (you can edit it)", "Votre prompt (modifiable)", "你的提示词（可编辑）", "Seu prompt (pode editar)"],
-    copyPrompt: ["Copiar prompt", "Copy prompt", "Copier le prompt", "复制提示词", "Copiar prompt"],
-    useGpt: ["Usar ChatGPT", "Use ChatGPT", "Utiliser ChatGPT", "使用 ChatGPT", "Usar ChatGPT"],
-    useClaude: ["Usar Claude", "Use Claude", "Utiliser Claude", "使用 Claude", "Usar Claude"],
+    promptLbl: ["El texto que se le pide", "The text sent to the AI", "Le texte envoyé à l'IA", "发给 AI 的文字", "O texto enviado à IA"],
+    copyPrompt: ["Copiar texto", "Copy text", "Copier le texte", "复制文字", "Copiar texto"],
     useOther: ["Usar otro", "Use another", "Utiliser une autre", "使用其他", "Usar outra"],
-    otherHelp: ["Prompt copiado. Abre tu IA favorita y pégalo (Ctrl+V):", "Prompt copied. Open your favourite AI and paste it (Ctrl+V):", "Prompt copié. Ouvrez votre IA préférée et collez-le (Ctrl+V) :", "提示词已复制。打开你常用的 AI 并粘贴（Ctrl+V）：", "Prompt copiado. Abra sua IA favorita e cole (Ctrl+V):"],
-    aiStep: ["Cuando la IA responda, copia su lista y pulsa:", "When the AI answers, copy its list and press:", "Quand l'IA répond, copiez sa liste et appuyez :", "AI 回答后，复制它的列表并点击：", "Quando a IA responder, copie a lista e toque:"],
+    otherHelp: ["Texto copiado. Abre tu IA y pégalo (Ctrl+V):", "Text copied. Open your AI and paste it (Ctrl+V):", "Texte copié. Ouvrez votre IA et collez (Ctrl+V) :", "文字已复制。打开你的 AI 并粘贴（Ctrl+V）：", "Texto copiado. Abra sua IA e cole (Ctrl+V):"],
+    aiStep: ["Copia la respuesta y:", "Copy the answer and:", "Copiez la réponse puis :", "复制回答后：", "Copie a resposta e:"],
     pasteAnswer: ["Pegar respuesta", "Paste answer", "Coller la réponse", "粘贴回答", "Colar resposta"],
-    aiPriv: ["Se abre en otra pestaña. Este sitio no envía tus frases a ninguna IA: el prompt solo sale cuando tú pulsas el botón.", "It opens in another tab. This site doesn't send your phrases to any AI: the prompt only leaves when you press the button.", "S'ouvre dans un autre onglet. Ce site n'envoie vos phrases à aucune IA : le prompt ne part que lorsque vous appuyez sur le bouton.", "将在新标签页打开。本网站不会把你的句子发给任何 AI：只有你点击按钮时提示词才会发出。", "Abre em outra aba. Este site não envia suas frases a nenhuma IA: o prompt só sai quando você toca no botão."],
     needTopic: ["Escribe primero un tema.", "Write a topic first.", "Écrivez d'abord un thème.", "请先写一个主题。", "Escreva primeiro um tema."],
     needList: ["Esta lista está vacía: añade frases primero.", "This list is empty: add phrases first.", "Cette liste est vide : ajoutez d'abord des phrases.", "此列表为空：请先添加句子。", "Esta lista está vazia: adicione frases primeiro."],
-    copied: ["Prompt copiado ✔", "Prompt copied ✔", "Prompt copié ✔", "提示词已复制 ✔", "Prompt copiado ✔"],
-    opened: ["Prompt copiado y abierto. Si no se rellena solo, pega con Ctrl+V.", "Prompt copied and opened. If it doesn't fill in by itself, paste with Ctrl+V.", "Prompt copié et ouvert. S'il ne se remplit pas, collez avec Ctrl+V.", "提示词已复制并打开。若未自动填入，请按 Ctrl+V 粘贴。", "Prompt copiado e aberto. Se não preencher sozinho, cole com Ctrl+V."]
+    copied: ["Copiado ✔", "Copied ✔", "Copié ✔", "已复制 ✔", "Copiado ✔"],
+    opened: ["Si la caja sale vacía, pulsa Ctrl+V.", "If the box is empty, press Ctrl+V.", "Si la case est vide, appuyez sur Ctrl+V.", "如果输入框是空的，请按 Ctrl+V。", "Se a caixa estiver vazia, aperte Ctrl+V."]
   });
   var TONE_UI = [
     ["Suave y cálido", "Poderoso", "Espiritual", "Práctico y realista", "Ligero y con humor"],
@@ -638,6 +648,7 @@
     });
   }
   $("aiBtn").onclick = function () { aiBuild(); aiSay(""); $("otherBox").classList.add("ed-hide"); openModal("aiModal"); };
+  $("aiMore").onclick = function () { this.setAttribute("aria-expanded", $("aiModal").classList.toggle("adv")); };
   $("aiClose").onclick = function () { closeModal("aiModal"); };
   $("aiMode").onclick = function (e) {
     var m = e.target.getAttribute && e.target.getAttribute("data-m"); if (!m) return;
