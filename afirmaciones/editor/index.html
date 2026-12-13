@@ -50,6 +50,10 @@
     .ed-modal textarea { min-height: 220px; }
     .ed-hide { display: none !important; }
     .ed-saved { color: #16a34a; } .ed-dirty { color: #d97706; }
+    /* Con cambios sin enviar, «Enviar al teléfono» titila. */
+    #save.blink:not(:disabled) { animation: blink 1.1s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: .45; box-shadow: 0 0 0 5px rgba(245,158,11,.45); } }
+    @media (prefers-reduced-motion: reduce) { #save.blink:not(:disabled) { animation: none; box-shadow: 0 0 0 4px rgba(245,158,11,.6); } }
 
     /* ===== v2: botones con iconos, logo, PRO, asistente IA ===== */
     .ic { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -409,7 +413,7 @@
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
   function snapshot() { undoStack.push(clone(state)); if (undoStack.length > 100) undoStack.shift(); redoStack = []; markDirty(); }
   function markDirty() { dirty = true; paintDirty(); }
-  function paintDirty() { var d = $("dirty"); d.textContent = dirty ? tx("dirty") : tx("clean"); d.className = "ed-muted " + (dirty ? "ed-dirty" : "ed-saved"); }
+  function paintDirty() { var d = $("dirty"); d.textContent = dirty ? tx("dirty") : tx("clean"); d.className = "ed-muted " + (dirty ? "ed-dirty" : "ed-saved"); $("save").classList.toggle("blink", dirty); }
   function undo() { if (!undoStack.length) return; redoStack.push(clone(state)); state = undoStack.pop(); markDirty(); renderAll(); }
   function redo() { if (!redoStack.length) return; undoStack.push(clone(state)); state = redoStack.pop(); markDirty(); renderAll(); }
   function newId() { return "cl_9" + String(Math.floor(Math.random() * 900000) + 100000); }
