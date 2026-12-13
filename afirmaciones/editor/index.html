@@ -144,6 +144,8 @@
     #aiModal .ai-foot { text-align: center; margin: 16px 0 0; }
     .ai-link { background: none; border: none; color: var(--muted); font: 600 .85rem var(--sans); text-decoration: underline; cursor: pointer; }
     #aiMsg:empty { display: none; }
+    #aiPrompt[hidden] { display: none; }
+    #aiTopic { width: 100%; }
 
     /* Lo justo a la vista; el resto sale con «Más opciones». */
     #app:not(.adv) .ed-adv { display: none !important; }
@@ -275,17 +277,9 @@
       <h3><svg class="ic"><use href="#i-spark"/></svg><span data-i="ai"></span></h3>
       <button id="aiClose" class="ed-ib" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
     </div>
-    <div class="seg ai-adv" id="aiMode">
-      <button data-m="new" class="on" data-i="mNew"></button>
-      <button data-m="improve" data-i="mImp"></button>
-      <button data-m="translate" data-i="mTr"></button>
-    </div>
     <div id="topicBox">
       <label class="ai-lbl" for="aiTopic" data-i="topicLbl"></label>
-      <div class="ai-row">
-        <input id="aiTopic" type="text" maxlength="120" autocomplete="off" />
-        <button id="aiDice" class="ed-btn ai-adv"><svg class="ic"><use href="#i-dice"/></svg><span data-i="surprise"></span></button>
-      </div>
+      <input id="aiTopic" type="text" maxlength="120" autocomplete="off" />
       <div class="chips" id="chips"></div>
     </div>
     <div class="ai-grid ai-adv">
@@ -294,26 +288,11 @@
       <div><label for="aiPerson" data-i="person"></label><select id="aiPerson"></select></div>
       <div><label for="aiLang" data-i="outLang"></label><select id="aiLang"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option><option value="zh">中文</option><option value="pt">Português</option></select></div>
     </div>
-    <div class="ai-adv">
-      <label class="ai-lbl" for="aiPrompt" data-i="promptLbl"></label>
-      <textarea id="aiPrompt"></textarea>
-    </div>
+    <textarea id="aiPrompt" hidden></textarea>
     <p class="ai-lbl ai-ask" data-i="askLbl"></p>
     <div class="ai-actions">
       <button id="aiGpt" class="ed-btn gpt">ChatGPT</button>
       <button id="aiClaude" class="ed-btn cla">Claude</button>
-      <button id="aiCopy" class="ed-btn ai-adv"><svg class="ic"><use href="#i-copy"/></svg><span data-i="copyPrompt"></span></button>
-      <button id="aiOther" class="ed-btn oth ai-adv"><svg class="ic"><use href="#i-link"/></svg><span data-i="useOther"></span></button>
-    </div>
-    <div id="otherBox" class="ed-hide">
-      <p class="ed-muted" data-i="otherHelp" style="margin:8px 0 0"></p>
-      <div class="chips">
-        <a class="chip" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini</a>
-        <a class="chip" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Copilot</a>
-        <a class="chip" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity</a>
-        <a class="chip" href="https://chat.mistral.ai/chat" target="_blank" rel="noopener noreferrer">Mistral</a>
-        <a class="chip" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">DeepSeek</a>
-      </div>
     </div>
     <div id="aiMsg" class="ed-status"></div>
     <div class="ai-step"><span data-i="aiStep"></span><button id="aiPaste" class="ed-btn pri"><svg class="ic"><use href="#i-paste"/></svg><span data-i="pasteAnswer"></span></button></div>
@@ -518,26 +497,19 @@
 
   Object.assign(T, {
     ai: ["Crear con IA", "Create with AI", "Créer avec l'IA", "用 AI 创作", "Criar com IA"],
-    mNew: ["Crear nuevas", "Create new", "Créer", "新建", "Criar novas"],
-    mImp: ["Mejorar mi lista", "Improve my list", "Améliorer ma liste", "优化我的列表", "Melhorar minha lista"],
-    mTr: ["Traducir mi lista", "Translate my list", "Traduire ma liste", "翻译我的列表", "Traduzir minha lista"],
     topicLbl: ["¿Sobre qué quieres tus frases?", "What should your phrases be about?", "Vos phrases parleront de quoi ?", "你想要关于什么的句子？", "Sobre o que você quer suas frases?"],
     topicPh: ["Ej.: confianza antes de una entrevista", "E.g. confidence before an interview", "Ex. : confiance avant un entretien", "例如：面试前的自信", "Ex.: confiança antes de uma entrevista"],
-    surprise: ["Sorpréndeme", "Surprise me", "Surprenez-moi", "随机来一个", "Surpreenda-me"],
     askLbl: ["Pídelas a", "Ask", "Demandez à", "向 AI 提问", "Peça a"],
+    less: ["Menos opciones", "Fewer options", "Moins d'options", "收起选项", "Menos opções"],
+    copyFirst: ["Primero copia la respuesta de la IA.", "First copy the AI's answer.", "Copiez d'abord la réponse de l'IA.", "请先复制 AI 的回答。", "Primeiro copie a resposta da IA."],
+    added: ["Frases añadidas", "Phrases added", "Phrases ajoutées", "已添加句子", "Frases adicionadas"],
     qty: ["Cantidad", "Amount", "Quantité", "数量", "Quantidade"],
     tone: ["Tono", "Tone", "Ton", "语气", "Tom"],
     person: ["Persona", "Voice", "Personne", "人称", "Pessoa"],
     outLang: ["Idioma", "Language", "Langue", "语言", "Idioma"],
-    promptLbl: ["El texto que se le pide", "The text sent to the AI", "Le texte envoyé à l'IA", "发给 AI 的文字", "O texto enviado à IA"],
-    copyPrompt: ["Copiar texto", "Copy text", "Copier le texte", "复制文字", "Copiar texto"],
-    useOther: ["Usar otro", "Use another", "Utiliser une autre", "使用其他", "Usar outra"],
-    otherHelp: ["Texto copiado. Abre tu IA y pégalo (Ctrl+V):", "Text copied. Open your AI and paste it (Ctrl+V):", "Texte copié. Ouvrez votre IA et collez (Ctrl+V) :", "文字已复制。打开你的 AI 并粘贴（Ctrl+V）：", "Texto copiado. Abra sua IA e cole (Ctrl+V):"],
     aiStep: ["Copia la respuesta y:", "Copy the answer and:", "Copiez la réponse puis :", "复制回答后：", "Copie a resposta e:"],
     pasteAnswer: ["Pegar respuesta", "Paste answer", "Coller la réponse", "粘贴回答", "Colar resposta"],
     needTopic: ["Escribe primero un tema.", "Write a topic first.", "Écrivez d'abord un thème.", "请先写一个主题。", "Escreva primeiro um tema."],
-    needList: ["Esta lista está vacía: añade frases primero.", "This list is empty: add phrases first.", "Cette liste est vide : ajoutez d'abord des phrases.", "此列表为空：请先添加句子。", "Esta lista está vazia: adicione frases primeiro."],
-    copied: ["Copiado ✔", "Copied ✔", "Copié ✔", "已复制 ✔", "Copiado ✔"],
     opened: ["Si la caja sale vacía, pulsa Ctrl+V.", "If the box is empty, press Ctrl+V.", "Si la case est vide, appuyez sur Ctrl+V.", "如果输入框是空的，请按 Ctrl+V。", "Se a caixa estiver vazia, aperte Ctrl+V."]
   });
   var TONE_UI = [
@@ -559,36 +531,26 @@
   // El prompt va en el idioma de salida: así la IA contesta en ese idioma.
   var PR = {
     es: { mk: function (n, t) { return "Eres un experto en afirmaciones positivas. Escribe " + n + " afirmaciones sobre: " + t + "."; },
-      im: "Eres un experto en afirmaciones positivas. Mejora y reescribe las afirmaciones de abajo: más claras, breves y poderosas, conservando su sentido.",
-      tr: function (lg) { return "Traduce las afirmaciones de abajo a " + lg + ", de forma natural y breve, conservando su sentido."; },
       rules: "Reglas:", r1: "Una afirmación por línea, sin numeración, viñetas, comillas ni comentarios.", r2: "Máximo 15 palabras cada una.",
       p1: "En primera persona y en presente (Soy…, Tengo…, Merezco…).", p2: "En segunda persona y en presente (Eres…, Tienes…, Mereces…).",
       r3: "En positivo, sin negaciones.", tone: "Tono: ", lang: "Idioma: ", r4: "No repitas ideas.", r5: "Devuelve solo la lista.", list: "Afirmaciones:",
       tones: ["suave y cálido", "poderoso y decidido", "espiritual y sereno", "práctico y realista", "ligero y con un toque de humor"] },
     en: { mk: function (n, t) { return "You are an expert in positive affirmations. Write " + n + " affirmations about: " + t + "."; },
-      im: "You are an expert in positive affirmations. Improve and rewrite the affirmations below: clearer, shorter and more powerful, keeping their meaning.",
-      tr: function (lg) { return "Translate the affirmations below into " + lg + ", naturally and concisely, keeping their meaning."; },
       rules: "Rules:", r1: "One affirmation per line, with no numbering, bullets, quotes or commentary.", r2: "Maximum 15 words each.",
       p1: "First person, present tense (I am…, I have…, I deserve…).", p2: "Second person, present tense (You are…, You have…, You deserve…).",
       r3: "Positive wording, no negations.", tone: "Tone: ", lang: "Language: ", r4: "Don't repeat ideas.", r5: "Return only the list.", list: "Affirmations:",
       tones: ["gentle and warm", "powerful and determined", "spiritual and serene", "practical and realistic", "light with a touch of humor"] },
     fr: { mk: function (n, t) { return "Tu es un expert des affirmations positives. Écris " + n + " affirmations sur : " + t + "."; },
-      im: "Tu es un expert des affirmations positives. Améliore et réécris les affirmations ci-dessous : plus claires, courtes et puissantes, en gardant leur sens.",
-      tr: function (lg) { return "Traduis les affirmations ci-dessous en " + lg + ", de façon naturelle et concise, en gardant leur sens."; },
       rules: "Règles :", r1: "Une affirmation par ligne, sans numérotation, puces, guillemets ni commentaires.", r2: "15 mots maximum chacune.",
       p1: "À la première personne, au présent (Je suis…, J'ai…, Je mérite…).", p2: "À la deuxième personne, au présent (Tu es…, Tu as…, Tu mérites…).",
       r3: "Formulation positive, sans négation.", tone: "Ton : ", lang: "Langue : ", r4: "Ne répète pas les idées.", r5: "Renvoie uniquement la liste.", list: "Affirmations :",
       tones: ["doux et chaleureux", "puissant et déterminé", "spirituel et serein", "pratique et réaliste", "léger avec une touche d'humour"] },
     zh: { mk: function (n, t) { return "你是积极肯定语专家。请写 " + n + " 条关于“" + t + "”的肯定语。"; },
-      im: "你是积极肯定语专家。请优化并改写下面的肯定语：更清晰、更简短、更有力量，同时保留原意。",
-      tr: function (lg) { return "请把下面的肯定语翻译成" + lg + "，自然、简洁，并保留原意。"; },
       rules: "规则：", r1: "每行一条肯定语，不要编号、项目符号、引号或额外说明。", r2: "每条不超过 25 个字。",
       p1: "使用第一人称和现在时（我是……、我拥有……、我值得……）。", p2: "使用第二人称和现在时（你是……、你拥有……、你值得……）。",
       r3: "用积极表述，不要使用否定句。", tone: "语气：", lang: "语言：", r4: "不要重复相同的想法。", r5: "只返回列表。", list: "肯定语：",
       tones: ["温柔温暖", "有力量、坚定", "灵性、平静", "务实、贴近现实", "轻松、带一点幽默"] },
     pt: { mk: function (n, t) { return "Você é um especialista em afirmações positivas. Escreva " + n + " afirmações sobre: " + t + "."; },
-      im: "Você é um especialista em afirmações positivas. Melhore e reescreva as afirmações abaixo: mais claras, curtas e poderosas, mantendo o sentido.",
-      tr: function (lg) { return "Traduza as afirmações abaixo para " + lg + ", de forma natural e concisa, mantendo o sentido."; },
       rules: "Regras:", r1: "Uma afirmação por linha, sem numeração, marcadores, aspas nem comentários.", r2: "No máximo 15 palavras cada.",
       p1: "Em primeira pessoa e no presente (Eu sou…, Eu tenho…, Eu mereço…).", p2: "Em segunda pessoa e no presente (Você é…, Você tem…, Você merece…).",
       r3: "Em positivo, sem negações.", tone: "Tom: ", lang: "Idioma: ", r4: "Não repita ideias.", r5: "Devolva apenas a lista.", list: "Afirmações:",
@@ -596,7 +558,7 @@
   };
 
   // ---------- Asistente de IA ----------
-  var aiMode = "new", aiOutLang = null;
+  var aiOutLang = null;
   function aiFill(sel, arr) { var s = $(sel), v = s.value || "0"; s.innerHTML = ""; arr.forEach(function (t, i) { var o = document.createElement("option"); o.value = i; o.textContent = t; s.appendChild(o); }); s.value = v; }
   function aiRefresh() {
     var li = LANGS.indexOf(lang);
@@ -609,29 +571,14 @@
     aiBuild();
   }
   function aiBuild() {
-    var ol = $("aiLang").value, p = PR[ol], mode = aiMode, lines = [], topic = $("aiTopic").value.trim();
-    $("topicBox").classList.toggle("ed-hide", mode !== "new");
-    $("aiQty").parentNode.classList.toggle("ed-hide", mode !== "new");
-    $("aiTone").parentNode.classList.toggle("ed-hide", mode === "translate");
-    $("aiPerson").parentNode.classList.toggle("ed-hide", mode !== "new");
-    var mine = (state ? cur().phrases : []).filter(function (x) { return x.trim(); });
-    if (mode === "new") lines.push(p.mk($("aiQty").value, topic || "…"));
-    else if (mode === "improve") lines.push(p.im);
-    else lines.push(p.tr(NATIVE[ol]));
-    lines.push("", p.rules, "- " + p.r1);
-    if (mode !== "translate") lines.push("- " + p.r2);
-    if (mode === "new") lines.push("- " + (+$("aiPerson").value ? p.p2 : p.p1));
-    if (mode !== "translate") lines.push("- " + p.r3, "- " + p.tone + p.tones[+$("aiTone").value]);
-    lines.push("- " + p.lang + NATIVE[ol]);
-    if (mode === "new") lines.push("- " + p.r4);
-    lines.push("- " + p.r5);
-    if (mode !== "new") lines.push("", p.list, mine.join("\n"));
-    $("aiPrompt").value = lines.join("\n");
+    var ol = $("aiLang").value, p = PR[ol], topic = $("aiTopic").value.trim();
+    $("aiPrompt").value = [p.mk($("aiQty").value, topic || "…"), "", p.rules,
+      "- " + p.r1, "- " + p.r2, "- " + (+$("aiPerson").value ? p.p2 : p.p1), "- " + p.r3, "- " + p.tone + p.tones[+$("aiTone").value],
+      "- " + p.lang + NATIVE[ol], "- " + p.r4, "- " + p.r5].join("\n");
   }
   function aiSay(m) { $("aiMsg").textContent = m || ""; }
   function aiCheck() {
-    if (aiMode === "new" && !$("aiTopic").value.trim()) { aiSay(tx("needTopic")); $("aiTopic").focus(); return false; }
-    if (aiMode !== "new" && !cur().phrases.some(function (x) { return x.trim(); })) { aiSay(tx("needList")); return false; }
+    if (!$("aiTopic").value.trim()) { aiSay(tx("needTopic")); $("aiTopic").focus(); return false; }
     aiSay(""); return true;
   }
   function fallbackCopy(text) { var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove(); }
@@ -647,22 +594,40 @@
       aiSay(tx("opened"));
     });
   }
-  $("aiBtn").onclick = function () { aiBuild(); aiSay(""); $("otherBox").classList.add("ed-hide"); openModal("aiModal"); };
-  $("aiMore").onclick = function () { this.setAttribute("aria-expanded", $("aiModal").classList.toggle("adv")); };
+  $("aiBtn").onclick = function () { aiBuild(); aiSay(""); openModal("aiModal"); };
+  function toggleMore(btn, box) {
+    var on = box.classList.toggle("adv");
+    btn.setAttribute("aria-expanded", on); btn.setAttribute("data-i", on ? "less" : "more"); btn.textContent = tx(on ? "less" : "more");
+    return on;
+  }
+  $("aiMore").onclick = function () { toggleMore(this, $("aiModal")); };
   $("aiClose").onclick = function () { closeModal("aiModal"); };
-  $("aiMode").onclick = function (e) {
-    var m = e.target.getAttribute && e.target.getAttribute("data-m"); if (!m) return;
-    aiMode = m; Array.prototype.forEach.call($("aiMode").children, function (b) { b.classList.toggle("on", b === e.target); }); aiSay(""); aiBuild();
-  };
   ["aiTopic", "aiQty", "aiTone", "aiPerson", "aiLang"].forEach(function (id) { $(id).oninput = aiBuild; $(id).onchange = aiBuild; });
-  $("aiDice").onclick = function () { var l = TOPICS[LANGS.indexOf(lang)]; $("aiTopic").value = l[Math.floor(Math.random() * l.length)]; aiBuild(); };
-  $("aiCopy").onclick = function () { if (!aiCheck()) return; copyText($("aiPrompt").value).then(function () { aiSay(tx("copied")); }); };
   $("aiGpt").onclick = function () { openAi("https://chatgpt.com/?q="); };
   $("aiClaude").onclick = function () { openAi("https://claude.ai/new?q="); };
-  $("aiOther").onclick = function () { if (!aiCheck()) return; copyText($("aiPrompt").value).then(function () { aiSay(tx("copied")); $("otherBox").classList.remove("ed-hide"); }); };
-  $("aiPaste").onclick = function () { closeModal("aiModal"); $("bulkText").value = ""; openModal("bulkModal"); $("bulkText").focus(); };
+  // Pegar respuesta: lee lo copiado y lo añade directo, sin cajas intermedias.
+  var fromAi = false;
+  function addAnswer(text) {
+    var lines = cleanLines(text).filter(function (x) { return !/[:：]$/.test(x); });
+    if (!lines.length || text.trim() === $("aiPrompt").value.trim()) { aiSay(tx("copyFirst")); return false; }
+    var before = cur().phrases.filter(function (x) { return x.trim(); }).length;
+    addPhrases(lines); closeModal("aiModal");
+    say("✔ " + tx("added") + ": " + (cur().phrases.filter(function (x) { return x.trim(); }).length - before));
+    return true;
+  }
+  // Si el navegador no deja leer lo copiado, se ofrece la caja y al pegar se añade solo.
+  function pasteByHand() { closeModal("aiModal"); fromAi = true; $("bulkText").value = ""; openModal("bulkModal"); $("bulkText").focus(); }
+  $("aiPaste").onclick = function () {
+    if (!navigator.clipboard || !navigator.clipboard.readText) { pasteByHand(); return; }
+    navigator.clipboard.readText().then(addAnswer, pasteByHand);
+  };
+  $("bulkText").addEventListener("paste", function (e) {
+    if (!fromAi) return;
+    var text = e.clipboardData.getData("text"); if (!cleanLines(text).length) return;
+    e.preventDefault(); closeModal("bulkModal"); addAnswer(text);
+  });
 
-  $("bulk").onclick = function () { $("bulkText").value = ""; openModal("bulkModal"); $("bulkText").focus(); };
+  $("bulk").onclick = function () { fromAi = false; $("bulkText").value = ""; openModal("bulkModal"); $("bulkText").focus(); };
   $("bulkCancel").onclick = function () { closeModal("bulkModal"); };
   $("bulkOk").onclick = function () { addPhrases(cleanLines($("bulkText").value)); closeModal("bulkModal"); };
   $("find").onclick = function () { $("findMsg").textContent = ""; openModal("findModal"); $("findA").focus(); };
@@ -788,7 +753,7 @@
   }
 
   $("qrNew").onclick = showQr;
-  $("more").onclick = function () { var on = $("app").classList.toggle("adv"); this.setAttribute("aria-expanded", on); if (on && state) renderRows(); };
+  $("more").onclick = function () { if (toggleMore(this, $("app")) && state) renderRows(); };
 
   applyLang(); state = null;
   showQr();
