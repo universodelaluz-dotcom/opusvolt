@@ -129,15 +129,11 @@
     .ed-li { gap: 5px; }
     .ed-cnt { min-width: 24px; text-align: center; font-weight: 700; font-size: .75rem; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r); padding: 3px 6px; }
 
-    .ed-ways { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: stretch; margin: 6px 0 4px; text-align: center; }
-    @media (max-width: 720px) { .ed-ways { grid-template-columns: 1fr; } .ed-or { padding: 4px 0; } }
-    .ed-way { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
-    .ed-way > b { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .ed-or { align-self: center; font-weight: 700; color: var(--muted); font-size: .85rem; }
-    .ed-scan { position: relative; display: none; width: 100%; max-width: 260px; aspect-ratio: 1; background: #000; border-radius: 6px; overflow: hidden; }
-    .ed-scan.on { display: block; }
-    .ed-scan video { width: 100%; height: 100%; object-fit: cover; }
-    .ed-scan-frame { position: absolute; inset: 16%; border: 3px solid #f59e0b; border-radius: 6px; box-shadow: 0 0 0 999px rgba(0,0,0,.35); }
+    .ed-qr { display: grid; place-items: center; width: 280px; max-width: 100%; aspect-ratio: 1; margin: 8px auto 10px; padding: 10px; background: #fff; border-radius: 8px; }
+    .ed-qr img { width: 100%; height: 100%; image-rendering: pixelated; }
+    .ed-key { font: 700 1.3rem/1.2 monospace; letter-spacing: .14em; min-height: 1.3em; }
+    .ed-alt { margin: 18px 0 8px; }
+    .ed-alt summary { cursor: pointer; color: var(--muted); font-size: .88rem; }
   </style>
 </head>
 <body>
@@ -190,25 +186,19 @@
       </select>
     </div>
 
-    <!-- Paso 1: código -->
+    <!-- Paso 1: la página muestra un QR y el teléfono lo escanea -->
     <section id="login" class="ed-card" style="text-align:center">
       <div class="pro-lock"><svg class="ic"><use href="#i-crown"/></svg><span data-i="proOnly"></span></div>
       <p data-i="loginHelp"></p>
-      <div class="ed-ways">
-        <div class="ed-way">
-          <b data-i="wayKey"></b>
-          <input id="code" class="ed-code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" />
-          <button id="go" class="ed-btn pri big"><span data-i="connect"></span><svg class="ic"><use href="#i-go"/></svg></button>
-        </div>
-        <div class="ed-or" data-i="or"></div>
-        <div class="ed-way">
-          <b data-i="wayQr"></b>
-          <div id="scanBox" class="ed-scan"><video id="scanVideo" playsinline muted></video><div class="ed-scan-frame"></div></div>
-          <button id="scan" class="ed-btn big"><svg class="ic"><use href="#i-qr"/></svg><span data-i="scan"></span></button>
-          <p class="ed-muted" id="scanHint" data-i="scanHint" style="margin:0;font-size:.8rem"></p>
-        </div>
-      </div>
-      <div id="loginMsg" class="ed-status"></div>
+      <div class="ed-qr"><img id="qrImg" alt="QR" /><button id="qrNew" class="ed-btn pri big ed-hide" data-i="qrNew"></button></div>
+      <div id="qrKey" class="ed-key"></div>
+      <div id="loginMsg" class="ed-status" aria-live="polite"></div>
+      <details class="ed-alt">
+        <summary data-i="oldApp"></summary>
+        <p class="ed-muted" data-i="oldHelp"></p>
+        <input id="code" class="ed-code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" />
+        <p><button id="go" class="ed-btn big"><span data-i="connect"></span><svg class="ic"><use href="#i-go"/></svg></button></p>
+      </details>
       <p class="ed-muted" data-i="privacy"></p>
     </section>
 
@@ -323,7 +313,7 @@
     <p class="ed-muted" data-i="aiPriv" style="font-size:.78rem;margin-bottom:0"></p>
   </div></div>
 
-<script src="jsQR.js"></script>
+<script src="qrcode.js"></script>
 <script>
 (function () {
   "use strict";
@@ -335,7 +325,11 @@
   var T = {
     title: ["Editor de listas", "List editor", "Éditeur de listes", "列表编辑器", "Editor de listas"],
     sub: ["Escribe tus afirmaciones en el computador y envíalas a tu app AfirmaFlow (Pro).", "Write your affirmations on your computer and send them to your AfirmaFlow app (Pro).", "Écrivez vos affirmations sur l'ordinateur et envoyez-les à votre appli AfirmaFlow (Pro).", "在电脑上编写肯定语，并发送到你的 AfirmaFlow 应用（Pro）。", "Escreva suas afirmações no computador e envie para o app AfirmaFlow (Pro)."],
-    loginHelp: ["En la app: Mis listas → «Editar desde el PC» → Crear código. Entra con la clave o con el QR:", "In the app: My lists → “Edit from your PC” → Create code. Sign in with the key or the QR:", "Dans l'appli : Mes listes → « Modifier depuis le PC » → Créer un code. Connectez-vous avec la clé ou le QR :", "在应用中：我的列表 →“在电脑上编辑”→ 生成代码。用密钥或二维码进入：", "No app: Minhas listas → «Editar pelo PC» → Criar código. Entre com a chave ou o QR:"],
+    loginHelp: ["En tu teléfono abre AfirmaFlow → Mis listas → «Editar desde el PC» → «Escanear QR del PC», y apunta la cámara a este código.", "On your phone open AfirmaFlow → My lists → “Edit from your PC” → “Scan the PC QR”, and point the camera at this code.", "Sur le téléphone, ouvrez AfirmaFlow → Mes listes → « Modifier depuis le PC » → « Scanner le QR du PC », puis visez ce code.", "在手机上打开 AfirmaFlow → 我的列表 →“在电脑上编辑”→“扫描电脑二维码”，然后对准这个二维码。", "No celular abra AfirmaFlow → Minhas listas → «Editar pelo PC» → «Escanear QR do PC» e aponte a câmera para este código."],
+    waiting: ["Esperando a tu teléfono…", "Waiting for your phone…", "En attente de votre téléphone…", "正在等待你的手机…", "Aguardando o seu celular…"],
+    qrNew: ["Mostrar un QR nuevo", "Show a new QR", "Afficher un nouveau QR", "显示新的二维码", "Mostrar um novo QR"],
+    oldApp: ["¿Tu app muestra una clave en vez de escanear?", "Does your app show a key instead of scanning?", "Votre appli affiche une clé au lieu de scanner ?", "应用显示密钥而不是扫描？", "Seu app mostra uma chave em vez de escanear?"],
+    oldHelp: ["Escribe aquí la clave que aparece en tu teléfono.", "Type here the key shown on your phone.", "Saisissez ici la clé affichée sur votre téléphone.", "在此输入手机上显示的密钥。", "Digite aqui a chave que aparece no celular."],
     connect: ["Conectar", "Connect", "Connecter", "连接", "Conectar"],
     privacy: ["Tus frases viajan cifradas: este servidor nunca las puede leer. La sesión se borra sola.", "Your phrases travel encrypted: the server can never read them. The session deletes itself.", "Vos phrases voyagent chiffrées : le serveur ne peut jamais les lire. La session s'efface seule.", "你的句子经过加密传输，服务器无法读取。会话会自动删除。", "Suas frases viajam criptografadas: o servidor nunca consegue lê-las. A sessão se apaga sozinha."],
     save: ["Guardar y enviar al teléfono", "Save and send to phone", "Enregistrer et envoyer au téléphone", "保存并发送到手机", "Salvar e enviar ao celular"],
@@ -391,7 +385,7 @@
     $("lang").value = lang;
     document.querySelectorAll("[data-i]").forEach(function (el) { el.textContent = tx(el.getAttribute("data-i")); });
     $("findA").placeholder = tx("findPh"); $("findB").placeholder = tx("replPh");
-    if (state) { renderAll(); }
+    if (state) { renderAll(); } else if (msgKey) { status(msgKey); }
     if (typeof aiRefresh === "function" && state) { aiRefresh(); }
   }
 
@@ -670,49 +664,6 @@
   $("aiOther").onclick = function () { if (!aiCheck()) return; copyText($("aiPrompt").value).then(function () { aiSay(tx("copied")); $("otherBox").classList.remove("ed-hide"); }); };
   $("aiPaste").onclick = function () { closeModal("aiModal"); $("bulkText").value = ""; openModal("bulkModal"); $("bulkText").focus(); };
 
-  Object.assign(T, {
-    wayKey: ["Con la clave", "With the key", "Avec la clé", "用密钥", "Com a chave"],
-    wayQr: ["Con el código QR", "With the QR code", "Avec le code QR", "用二维码", "Com o código QR"],
-    or: ["o", "or", "ou", "或", "ou"],
-    scan: ["Escanear con la cámara", "Scan with the camera", "Scanner avec la caméra", "用摄像头扫描", "Escanear com a câmera"],
-    scanHint: ["Muestra el QR de tu teléfono a la cámara del PC.", "Show your phone's QR to the PC camera.", "Montrez le QR de votre téléphone à la caméra du PC.", "把手机上的二维码对准电脑摄像头。", "Mostre o QR do celular para a câmera do PC."],
-    scanStop: ["Cancelar escaneo", "Cancel scan", "Annuler le scan", "取消扫描", "Cancelar escaneamento"],
-    camErr: ["No se pudo abrir la cámara. Revisa el permiso o escribe la clave.", "Couldn't open the camera. Check the permission or type the key.", "Impossible d'ouvrir la caméra. Vérifiez l'autorisation ou saisissez la clé.", "无法打开摄像头。请检查权限或输入密钥。", "Não foi possível abrir a câmera. Verifique a permissão ou digite a chave."]
-  });
-  // ---------- Escanear QR con la cámara del PC ----------
-  var scanStream = null, scanning = false;
-  function stopScan() {
-    scanning = false;
-    if (scanStream) { scanStream.getTracks().forEach(function (t) { t.stop(); }); scanStream = null; }
-    $("scanBox").classList.remove("on");
-    $("scan").querySelector("span").setAttribute("data-i", "scan"); $("scan").querySelector("span").textContent = tx("scan");
-  }
-  function codeFromQr(text) {
-    var m = String(text).match(/#([A-Za-z0-9-]{12,16})\s*$/); var c = norm(m ? m[1] : text);
-    return c.length === 12 ? c : "";
-  }
-  function startScan() {
-    if (scanning) { stopScan(); return; }
-    if (!navigator.mediaDevices || !window.jsQR) { $("loginMsg").textContent = tx("camErr"); return; }
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function (stream) {
-      scanStream = stream; scanning = true;
-      var v = $("scanVideo"); v.srcObject = stream; v.play();
-      $("scanBox").classList.add("on"); $("loginMsg").textContent = "";
-      var sp = $("scan").querySelector("span"); sp.setAttribute("data-i", "scanStop"); sp.textContent = tx("scanStop");
-      var cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true });
-      (function tick() {
-        if (!scanning) return;
-        if (v.readyState >= 2 && v.videoWidth) {
-          var w = 480, hh = Math.round(w * v.videoHeight / v.videoWidth); cv.width = w; cv.height = hh;
-          cx.drawImage(v, 0, 0, w, hh);
-          var img = cx.getImageData(0, 0, w, hh), r = window.jsQR(img.data, w, hh, { inversionAttempts: "dontInvert" });
-          if (r && r.data) { var c = codeFromQr(r.data); if (c) { stopScan(); $("code").value = c.replace(/(.{4})(?=.)/g, "$1-"); connect(); return; } }
-        }
-        requestAnimationFrame(tick);
-      })();
-    }).catch(function () { $("loginMsg").textContent = tx("camErr"); });
-  }
-
   $("bulk").onclick = function () { $("bulkText").value = ""; openModal("bulkModal"); $("bulkText").focus(); };
   $("bulkCancel").onclick = function () { closeModal("bulkModal"); };
   $("bulkOk").onclick = function () { addPhrases(cleanLines($("bulkText").value)); closeModal("bulkModal"); };
@@ -789,33 +740,71 @@
   window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = tx("leave"); } });
 
   // ---------- Conexión ----------
-  function connect() {
-    var code = norm($("code").value);
-    if (code.length !== 12) { $("loginMsg").textContent = tx("badCode"); return; }
-    stopScan(); $("go").disabled = true; $("loginMsg").textContent = "…";
-    derive(code).then(function (k) {
-      conn = k;
-      return call("pull", k.id).then(function (r) { return open(k.key, r.app).then(function (p) { return { p: p, r: r }; }); });
-    }).then(function (x) {
-      var lists = (x.p.lists || []).map(function (l) { return { id: String(l.id), name: String(l.name || ""), phrases: (l.phrases || []).map(String) }; });
+  // La página inventa el código y lo enseña en un QR; el teléfono lo escanea y
+  // sube sus listas con él. El servidor nunca ve el código.
+  var ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ", WAIT_MS = 3000, QR_LIFE = 10 * 60 * 1000;
+  var waitTimer = null, waitRun = 0, msgKey = "";
+  function status(k) { msgKey = k; $("loginMsg").textContent = k ? (k === "…" ? k : tx(k)) : ""; }
+  function errKey(e) { return e.message === "notFound" || e.name === "OperationError" ? "notFound" : e.message === "busy" ? "busy" : "netErr"; }
+
+  // Entra a la sesión que el teléfono ya subió.
+  function load(k) {
+    return call("pull", k.id).then(function (r) { return open(k.key, r.app); }).then(function (p) {
+      var lists = (p.lists || []).map(function (l) { return { id: String(l.id), name: String(l.name || ""), phrases: (l.phrases || []).map(String) }; });
       if (!lists.length) lists = [{ id: newId(), name: tx("newName") + " 1", phrases: [""] }];
       lists.forEach(function (l) { if (!l.phrases.length) l.phrases = [""]; });
-      state = lists; original = (x.p.lists || []).map(function (l) { return String(l.id); });
+      stopWaiting();
+      conn = k; state = lists; original = (p.lists || []).map(function (l) { return String(l.id); });
       undoStack = []; redoStack = []; sel = 0; dirty = false;
       try { history.replaceState(null, "", location.pathname); } catch (e) {}
       $("login").classList.add("ed-hide"); $("app").classList.remove("ed-hide"); renderAll(); aiRefresh();
-    }).catch(function (e) {
-      conn = null;
-      $("loginMsg").textContent = tx(e.message === "notFound" ? "notFound" : e.message === "busy" ? "busy" : e.name === "OperationError" ? "notFound" : "netErr");
-    }).then(function () { $("go").disabled = false; });
+    });
+  }
+
+  function stopWaiting() { waitRun++; clearTimeout(waitTimer); }
+  function expireQr() {
+    stopWaiting();
+    $("qrImg").classList.add("ed-hide"); $("qrKey").textContent = ""; $("qrNew").classList.remove("ed-hide"); status("");
+  }
+  function showQr() {
+    stopWaiting();
+    var run = waitRun, born = Date.now();
+    var code = Array.from(crypto.getRandomValues(new Uint8Array(12)), function (b) { return ALPHABET[b & 31]; }).join("");
+    $("qrNew").classList.add("ed-hide"); $("qrImg").classList.remove("ed-hide"); status("waiting");
+    window.QRCode.toDataURL("AFIRMAFLOW-PC:" + code, { margin: 1, width: 520, errorCorrectionLevel: "M" }).then(function (url) {
+      if (run === waitRun) $("qrImg").src = url;
+    });
+    derive(code).then(function (k) {
+      (function ask() {
+        if (run !== waitRun) return;
+        if (Date.now() - born > QR_LIFE) { expireQr(); return; }
+        var again = function () { if (run === waitRun) waitTimer = setTimeout(ask, WAIT_MS); };
+        if (document.hidden) { again(); return; }
+        call("wait", k.id).then(function (r) {
+          if (run !== waitRun) return;
+          if (!r.ready) { status("waiting"); again(); return; }
+          return load(k).catch(function (e) { status(errKey(e)); again(); });
+        }, function (e) { status(errKey(e)); again(); });
+      })();
+    });
+  }
+
+  // App anterior: el teléfono muestra la clave y se teclea aquí.
+  function connect() {
+    var code = norm($("code").value);
+    if (code.length !== 12) { status("badCode"); return; }
+    $("go").disabled = true; status("…");
+    derive(code).then(load).then(null, function (e) { status(errKey(e)); }).then(function () { $("go").disabled = false; });
   }
   $("go").onclick = connect;
-  $("scan").onclick = startScan;
+  $("qrNew").onclick = showQr;
   $("code").onkeydown = function (e) { if (e.key === "Enter") connect(); };
   $("code").oninput = function () { var c = norm(this.value).slice(0, 12); this.value = c.replace(/(.{4})(?=.)/g, "$1-"); };
 
   applyLang(); state = null;
-  var h = norm(location.hash.slice(1)); if (h.length === 12) { $("code").value = h.replace(/(.{4})(?=.)/g, "$1-"); connect(); }
+  var h = norm(location.hash.slice(1));
+  if (h.length === 12) { $("code").value = h.replace(/(.{4})(?=.)/g, "$1-"); connect(); }
+  else showQr();
 })();
 </script>
 </body>
