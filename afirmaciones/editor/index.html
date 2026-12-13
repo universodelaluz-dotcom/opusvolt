@@ -131,9 +131,11 @@
 
     .ed-qr { display: grid; place-items: center; width: 280px; max-width: 100%; aspect-ratio: 1; margin: 8px auto 10px; padding: 10px; background: #fff; border-radius: 8px; }
     .ed-qr img { width: 100%; height: 100%; image-rendering: pixelated; }
-    .ed-key { font: 700 1.3rem/1.2 monospace; letter-spacing: .14em; min-height: 1.3em; }
-    .ed-alt { margin: 18px 0 8px; }
-    .ed-alt summary { cursor: pointer; color: var(--muted); font-size: .88rem; }
+    /* Lo justo a la vista; el resto sale con «Más opciones». */
+    #app:not(.adv) .ed-adv { display: none !important; }
+    .ed-login { text-align: center; max-width: 520px; margin: 0 auto; }
+    .ed-big { font-size: 1.25rem; font-weight: 700; margin: 0 0 8px; }
+    #status { font-size: 1.15rem; margin: 0 0 12px; }
   </style>
 </head>
 <body>
@@ -178,7 +180,6 @@
         <img class="ed-logo" src="/img/icon-afirmaflow.png" width="64" height="64" alt="AfirmaFlow" />
         <div>
           <h1 class="ed-h1"><span data-i="title"></span> <span class="pro-badge" title="AfirmaFlow PRO"><svg class="ic"><use href="#i-crown"/></svg>PRO</span></h1>
-          <div class="ed-muted" data-i="sub"></div>
         </div>
       </div>
       <select id="lang" class="ed-lang" aria-label="Idioma / Language">
@@ -187,19 +188,10 @@
     </div>
 
     <!-- Paso 1: la página muestra un QR y el teléfono lo escanea -->
-    <section id="login" class="ed-card" style="text-align:center">
-      <div class="pro-lock"><svg class="ic"><use href="#i-crown"/></svg><span data-i="proOnly"></span></div>
-      <p data-i="loginHelp"></p>
+    <section id="login" class="ed-card ed-login">
+      <p class="ed-big" data-i="loginHelp"></p>
       <div class="ed-qr"><img id="qrImg" alt="QR" /><button id="qrNew" class="ed-btn pri big ed-hide" data-i="qrNew"></button></div>
-      <div id="qrKey" class="ed-key"></div>
       <div id="loginMsg" class="ed-status" aria-live="polite"></div>
-      <details class="ed-alt">
-        <summary data-i="oldApp"></summary>
-        <p class="ed-muted" data-i="oldHelp"></p>
-        <input id="code" class="ed-code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" />
-        <p><button id="go" class="ed-btn big"><span data-i="connect"></span><svg class="ic"><use href="#i-go"/></svg></button></p>
-      </details>
-      <p class="ed-muted" data-i="privacy"></p>
     </section>
 
     <!-- Paso 2: editor -->
@@ -209,11 +201,12 @@
           <button id="save" class="ed-btn pri big"><svg class="ic"><use href="#i-send"/></svg><span data-i="save"></span></button>
           <button id="aiBtn" class="ed-btn ai big"><svg class="ic"><use href="#i-spark"/></svg><span data-i="ai"></span></button>
         </div>
-        <div class="ed-group">
+        <button id="more" class="ed-btn big" aria-expanded="false" data-i="more"></button>
+        <div class="ed-group ed-adv">
           <button id="undo" class="ed-btn "><svg class="ic"><use href="#i-undo"/></svg><span data-i="undo"></span></button>
           <button id="redo" class="ed-btn "><svg class="ic"><use href="#i-redo"/></svg><span data-i="redo"></span></button>
         </div>
-        <div class="ed-group">
+        <div class="ed-group ed-adv">
           <button id="importBtn" class="ed-btn "><svg class="ic"><use href="#i-up"/></svg><span data-i="importBtn"></span></button>
           <button id="exportTxt" class="ed-btn " title="Exportar / Export .txt"><svg class="ic"><use href="#i-down"/></svg><span data-i="exportTxt"></span></button>
           <button id="exportJson" class="ed-btn " title="Exportar / Export .json"><svg class="ic"><use href="#i-down"/></svg><span data-i="exportJson"></span></button>
@@ -221,6 +214,7 @@
         </div>
         <span id="dirty" class="ed-muted" style="align-self:center"></span>
       </div>
+      <div id="status" class="ed-status" aria-live="polite"></div>
       <div class="ed-grid">
         <aside class="ed-card">
           <div class="ed-lists" id="lists"></div>
@@ -229,7 +223,7 @@
         </aside>
         <div class="ed-card">
           <input id="listName" class="ed-name" maxlength="40" />
-          <div class="ed-tools">
+          <div class="ed-tools ed-adv">
             <button id="bulk" class="ed-btn "><svg class="ic"><use href="#i-paste"/></svg><span data-i="bulk"></span></button>
             <button id="find" class="ed-btn "><svg class="ic"><use href="#i-search"/></svg><span data-i="find"></span></button>
             <button id="dedupe" class="ed-btn "><svg class="ic"><use href="#i-copy"/></svg><span data-i="dedupe"></span></button>
@@ -241,7 +235,6 @@
           <div class="ed-warn" id="warn"></div>
         </div>
       </div>
-      <div id="status" class="ed-status"></div>
     </section>
   </main>
 
@@ -324,15 +317,10 @@
   // ---------- Textos (es, en, fr, zh, pt) ----------
   var T = {
     title: ["Editor de listas", "List editor", "Éditeur de listes", "列表编辑器", "Editor de listas"],
-    sub: ["Escribe tus afirmaciones en el computador y envíalas a tu app AfirmaFlow (Pro).", "Write your affirmations on your computer and send them to your AfirmaFlow app (Pro).", "Écrivez vos affirmations sur l'ordinateur et envoyez-les à votre appli AfirmaFlow (Pro).", "在电脑上编写肯定语，并发送到你的 AfirmaFlow 应用（Pro）。", "Escreva suas afirmações no computador e envie para o app AfirmaFlow (Pro)."],
-    loginHelp: ["En tu teléfono abre AfirmaFlow → Mis listas → «Editar desde el PC» → «Escanear QR del PC», y apunta la cámara a este código.", "On your phone open AfirmaFlow → My lists → “Edit from your PC” → “Scan the PC QR”, and point the camera at this code.", "Sur le téléphone, ouvrez AfirmaFlow → Mes listes → « Modifier depuis le PC » → « Scanner le QR du PC », puis visez ce code.", "在手机上打开 AfirmaFlow → 我的列表 →“在电脑上编辑”→“扫描电脑二维码”，然后对准这个二维码。", "No celular abra AfirmaFlow → Minhas listas → «Editar pelo PC» → «Escanear QR do PC» e aponte a câmera para este código."],
-    waiting: ["Esperando a tu teléfono…", "Waiting for your phone…", "En attente de votre téléphone…", "正在等待你的手机…", "Aguardando o seu celular…"],
+    loginHelp: ["Apunta tu teléfono a este código", "Point your phone at this code", "Visez ce code avec votre téléphone", "用手机扫描这个二维码", "Aponte o celular para este código"],
+    waiting: ["En la app: Mis listas → Escanear código", "In the app: My lists → Scan the code", "Dans l'appli : Mes listes → Scanner le code", "在应用中：我的列表 → 扫描二维码", "No app: Minhas listas → Escanear código"],
     qrNew: ["Mostrar un QR nuevo", "Show a new QR", "Afficher un nouveau QR", "显示新的二维码", "Mostrar um novo QR"],
-    oldApp: ["¿Tu app muestra una clave en vez de escanear?", "Does your app show a key instead of scanning?", "Votre appli affiche une clé au lieu de scanner ?", "应用显示密钥而不是扫描？", "Seu app mostra uma chave em vez de escanear?"],
-    oldHelp: ["Escribe aquí la clave que aparece en tu teléfono.", "Type here the key shown on your phone.", "Saisissez ici la clé affichée sur votre téléphone.", "在此输入手机上显示的密钥。", "Digite aqui a chave que aparece no celular."],
-    connect: ["Conectar", "Connect", "Connecter", "连接", "Conectar"],
-    privacy: ["Tus frases viajan cifradas: este servidor nunca las puede leer. La sesión se borra sola.", "Your phrases travel encrypted: the server can never read them. The session deletes itself.", "Vos phrases voyagent chiffrées : le serveur ne peut jamais les lire. La session s'efface seule.", "你的句子经过加密传输，服务器无法读取。会话会自动删除。", "Suas frases viajam criptografadas: o servidor nunca consegue lê-las. A sessão se apaga sozinha."],
-    save: ["Guardar y enviar al teléfono", "Save and send to phone", "Enregistrer et envoyer au téléphone", "保存并发送到手机", "Salvar e enviar ao celular"],
+    save: ["Enviar al teléfono", "Send to phone", "Envoyer au téléphone", "发送到手机", "Enviar ao celular"],
     undo: ["Deshacer", "Undo", "Annuler", "撤销", "Desfazer"],
     redo: ["Rehacer", "Redo", "Rétablir", "重做", "Refazer"],
     exportTxt: ["TXT", "TXT", "TXT", "TXT", "TXT"],
@@ -347,6 +335,7 @@
     addRow: ["Añadir frase", "Add phrase", "Ajouter une phrase", "添加句子", "Adicionar frase"],
     bulkTitle: ["Pegar en bloque", "Paste in bulk", "Coller en bloc", "批量粘贴", "Colar em bloco"],
     bulkHelp: ["Pega texto: una frase por línea. Se quitan viñetas, numeración y repetidas.", "Paste text: one phrase per line. Bullets, numbering and duplicates are removed.", "Collez du texte : une phrase par ligne. Puces, numéros et doublons sont retirés.", "粘贴文本：每行一句。会去掉项目符号、编号和重复项。", "Cole o texto: uma frase por linha. Marcadores, numeração e repetidas são removidos."],
+    more: ["Más opciones", "More options", "Plus d\'options", "更多选项", "Mais opções"],
     add: ["Añadir", "Add", "Ajouter", "添加", "Adicionar"],
     cancel: ["Cancelar", "Cancel", "Annuler", "取消", "Cancelar"],
     replaceAll: ["Reemplazar todo", "Replace all", "Tout remplacer", "全部替换", "Substituir tudo"],
@@ -356,13 +345,12 @@
     lists: ["listas", "lists", "listes", "个列表", "listas"],
     longWarn: ["Hay frases muy largas (más de 160 letras): se leen peor en pantalla.", "Some phrases are very long (over 160 characters): they read worse on screen.", "Certaines phrases sont très longues (plus de 160 caractères).", "有些句子太长（超过160个字符），在屏幕上不易阅读。", "Algumas frases são muito longas (mais de 160 caracteres)."],
     dupWarn: ["Hay frases repetidas (en naranja).", "There are repeated phrases (in orange).", "Il y a des phrases en double (en orange).", "有重复的句子（橙色）。", "Há frases repetidas (em laranja)."],
-    badCode: ["Escribe los 12 caracteres del código.", "Enter the 12 characters of the code.", "Saisissez les 12 caractères du code.", "请输入12位代码。", "Digite os 12 caracteres do código."],
-    notFound: ["Ese código no existe o ya venció. Crea uno nuevo en la app.", "That code doesn't exist or has expired. Create a new one in the app.", "Ce code n'existe pas ou a expiré. Créez-en un dans l'appli.", "代码不存在或已过期，请在应用中重新生成。", "Esse código não existe ou venceu. Crie um novo no app."],
+    notFound: ["La conexión venció. Recarga la página.", "The connection expired. Reload the page.", "La connexion a expiré. Rechargez la page.", "连接已过期，请刷新页面。", "A conexão venceu. Recarregue a página."],
     netErr: ["Sin conexión con el servidor. Inténtalo de nuevo.", "Can't reach the server. Try again.", "Serveur injoignable. Réessayez.", "无法连接服务器，请重试。", "Sem conexão com o servidor. Tente novamente."],
     busy: ["Demasiados intentos. Espera un momento.", "Too many tries. Wait a moment.", "Trop d'essais. Patientez un instant.", "尝试次数过多，请稍候。", "Muitas tentativas. Aguarde um momento."],
-    saved: ["✔ Enviado. En el teléfono abre «Editar desde el PC» y toca «Aplicar».", "✔ Sent. On the phone open “Edit from your PC” and tap “Apply”.", "✔ Envoyé. Sur le téléphone, ouvrez « Modifier depuis le PC » puis « Appliquer ».", "✔ 已发送。请在手机上打开“在电脑上编辑”并点“应用”。", "✔ Enviado. No celular abra «Editar pelo PC» e toque em «Aplicar»."],
+    saved: ["✔ Enviado. Ya puedes mirar tu teléfono.", "✔ Sent. Check your phone.", "✔ Envoyé. Regardez votre téléphone.", "✔ 已发送，请查看手机。", "✔ Enviado. Olhe o seu celular."],
     dirty: ["● Cambios sin enviar", "● Unsent changes", "● Modifications non envoyées", "● 有未发送的更改", "● Alterações não enviadas"],
-    clean: ["Todo enviado", "All sent", "Tout envoyé", "已全部发送", "Tudo enviado"],
+    clean: ["", "", "", "", ""],
     maxLists: ["Máximo 25 listas.", "Maximum 25 lists.", "Maximum 25 listes.", "最多25个列表。", "Máximo de 25 listas."],
     delList: ["¿Borrar esta lista?", "Delete this list?", "Supprimer cette liste ?", "删除此列表？", "Excluir esta lista?"],
     clearAsk: ["¿Vaciar todas las frases de esta lista?", "Clear all phrases in this list?", "Vider toutes les phrases de cette liste ?", "清空此列表的所有句子？", "Esvaziar todas as frases desta lista?"],
@@ -443,7 +431,7 @@
       var b = document.createElement("b"); b.textContent = l.name; var s = document.createElement("small"); s.className = "ed-cnt"; s.textContent = l.phrases.length;
       d.appendChild(b); d.appendChild(s);
       [["chev-up", -1], ["chev-down", 1]].forEach(function (m) {
-        var x = document.createElement("button"); x.className = "ed-ib"; x.innerHTML = ico(m[0]); x.disabled = (i + m[1] < 0 || i + m[1] >= state.length);
+        var x = document.createElement("button"); x.className = "ed-ib ed-adv"; x.innerHTML = ico(m[0]); x.disabled = (i + m[1] < 0 || i + m[1] >= state.length);
         x.onclick = function (e) { e.stopPropagation(); var j = i + m[1]; if (j < 0 || j >= state.length) return; snapshot(); var t = state[i]; state[i] = state[j]; state[j] = t; if (sel === i) sel = j; else if (sel === j) sel = i; renderAll(); };
         d.appendChild(x);
       });
@@ -515,7 +503,6 @@
   }
 
   Object.assign(T, {
-    proOnly: ["Función exclusiva PRO de AfirmaFlow", "Exclusive AfirmaFlow PRO feature", "Fonction exclusive AfirmaFlow PRO", "AfirmaFlow PRO 专属功能", "Recurso exclusivo AfirmaFlow PRO"],
     ai: ["Crear con IA", "Create with AI", "Créer avec l'IA", "用 AI 创作", "Criar com IA"],
     aiTitle: ["Asistente de IA", "AI assistant", "Assistant IA", "AI 助手", "Assistente de IA"],
     aiSub: ["Arma un prompt listo, úsalo en tu IA favorita y pega aquí la respuesta.", "Build a ready prompt, use it in your favourite AI and paste the answer here.", "Préparez un prompt, utilisez-le dans votre IA préférée et collez la réponse ici.", "生成现成的提示词，在你喜欢的 AI 中使用，再把回答粘贴到这里。", "Monte um prompt pronto, use na sua IA favorita e cole a resposta aqui."],
@@ -764,7 +751,7 @@
   function stopWaiting() { waitRun++; clearTimeout(waitTimer); }
   function expireQr() {
     stopWaiting();
-    $("qrImg").classList.add("ed-hide"); $("qrKey").textContent = ""; $("qrNew").classList.remove("ed-hide"); status("");
+    $("qrImg").classList.add("ed-hide"); $("qrNew").classList.remove("ed-hide"); status("");
   }
   function showQr() {
     stopWaiting();
@@ -789,22 +776,11 @@
     });
   }
 
-  // App anterior: el teléfono muestra la clave y se teclea aquí.
-  function connect() {
-    var code = norm($("code").value);
-    if (code.length !== 12) { status("badCode"); return; }
-    $("go").disabled = true; status("…");
-    derive(code).then(load).then(null, function (e) { status(errKey(e)); }).then(function () { $("go").disabled = false; });
-  }
-  $("go").onclick = connect;
   $("qrNew").onclick = showQr;
-  $("code").onkeydown = function (e) { if (e.key === "Enter") connect(); };
-  $("code").oninput = function () { var c = norm(this.value).slice(0, 12); this.value = c.replace(/(.{4})(?=.)/g, "$1-"); };
+  $("more").onclick = function () { var on = $("app").classList.toggle("adv"); this.setAttribute("aria-expanded", on); if (on && state) renderRows(); };
 
   applyLang(); state = null;
-  var h = norm(location.hash.slice(1));
-  if (h.length === 12) { $("code").value = h.replace(/(.{4})(?=.)/g, "$1-"); connect(); }
-  else showQr();
+  showQr();
 })();
 </script>
 </body>
