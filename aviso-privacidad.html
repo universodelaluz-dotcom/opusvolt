@@ -54,7 +54,7 @@
 
 <div class="section active" id="es">
 <h1>Política de privacidad — AfirmaFlow</h1>
-<p class="meta">Última actualización: 13 de diciembre de 2026</p>
+<p class="meta">Última actualización: 14 de diciembre de 2026</p>
 
 <div class="developer-box">
   <p><strong>Desarrollador:</strong> Alain Salazar Hernandez</p>
@@ -65,7 +65,7 @@
 <p>Esta política explica qué datos maneja la aplicación <strong>AfirmaFlow</strong> ("la App"), publicada por <strong>Alain Salazar Hernandez (OpusVolt)</strong> ("nosotros"). Al instalar y usar la App, aceptas las prácticas descritas a continuación.</p>
 
 <h2>1. Datos que se quedan en tu dispositivo</h2>
-<p>La App funciona principalmente sin conexión. Si no inicias sesión, todo lo siguiente se guarda <strong>solo en tu dispositivo</strong>:</p>
+<p>La App funciona principalmente sin conexión. Si no inicias sesión, todo lo siguiente se guarda <strong>solo en tu dispositivo</strong> (salvo lo que envíes a tu computadora, sección 4):</p>
 <ul>
   <li>Tu nombre (si decides escribirlo) y el género con el que prefieres las frases.</li>
   <li>Tus afirmaciones y listas propias, y las frases que editaste o quitaste.</li>
@@ -78,7 +78,8 @@
 <h2>2. Cámara y micrófono</h2>
 <ul>
   <li><strong>Cámara (modo espejo):</strong> la cámara frontal solo se muestra en pantalla detrás de las frases mientras usas el modo espejo. <strong>No se graba ni se guarda ninguna imagen</strong>, y nada se envía fuera del dispositivo.</li>
-  <li><strong>Micrófono (Mi voz):</strong> si decides grabar tus afirmaciones con tu voz, las grabaciones se guardan <strong>solo en tu dispositivo</strong>. No se suben a la nube ni las recibimos nosotros. Solo salen del teléfono si tú las exportas a un archivo.</li>
+  <li><strong>Cámara (escanear código):</strong> para conectar tu computadora, la cámara lee el código QR de la pantalla. No se guarda ninguna imagen.</li>
+  <li><strong>Micrófono (Mi voz):</strong> si decides grabar tus afirmaciones con tu voz, las grabaciones se guardan <strong>solo en tu dispositivo</strong>. No las recibimos ni podemos escucharlas. Solo salen del teléfono si tú las exportas a un archivo o si conectas tu computadora (sección 4), y en ese caso viajan cifradas.</li>
 </ul>
 <p>Ambos permisos se piden únicamente cuando usas esas funciones, y puedes negarlos o quitarlos cuando quieras desde los ajustes de Android; el resto de la App sigue funcionando.</p>
 
@@ -92,29 +93,43 @@
 <p>Esta copia solo se usa para restaurar tus datos. Puedes cerrar sesión cuando quieras, y pedirnos que la borremos escribiendo al correo de contacto.</p>
 <p>Política de Supabase:&nbsp;<a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></p>
 
-<h2>4. Servicios de terceros</h2>
-<h3>4.1 Google AdMob (publicidad)</h3>
+<h2>4. Editar desde la computadora (opcional, Pro)</h2>
+<p>Si escaneas el código QR que muestra <strong>opusvoltlabs.com/pc</strong>, la App envía a esa computadora, a través de nuestro servidor, lo que hace falta para verlo y editarlo allí:</p>
+<ul>
+  <li>Tus listas, favoritas y categorías, y las frases que editaste.</li>
+  <li>Tus grabaciones de voz, miniaturas de las fotos del Vision Board y tus Vision Boards guardados.</li>
+  <li>Los nombres de tus canciones (no los archivos).</li>
+  <li>De la computadora al teléfono: tus cambios y las fotos, audios y canciones que agregues.</li>
+</ul>
+<p>Todo viaja <strong>cifrado de extremo a extremo</strong> con una clave que sale del código QR. El código nunca llega al servidor, así que ni nosotros ni nuestros proveedores podemos ver el contenido.</p>
+<p>Al desconectar se borra del servidor. Si no desconectas, las fotos y audios se borran 2 horas después de subirlos, y el resto 2 horas después de la última actividad. Para evitar abusos, el servidor cuenta las solicitudes por dirección IP durante un máximo de una hora.</p>
+<p>Mientras tengas cambios sin enviar, el navegador de la computadora guarda una copia para no perderlos si se cierra la página. Se borra al enviarlos o con «Salir y borrar de esta computadora»; pasadas 24 horas ya no se recupera y se elimina al volver a abrir la página. En una computadora compartida, usa ese botón.</p>
+<p>Sube solo fotos, audios y música que tengas derecho a usar.</p>
+<p>Proveedores del servidor (Vercel y Upstash):&nbsp;<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">vercel.com/legal/privacy-policy</a> &middot; <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">upstash.com/trust/privacy.pdf</a></p>
+
+<h2>5. Servicios de terceros</h2>
+<h3>5.1 Google AdMob (publicidad)</h3>
 <p>En la versión gratuita la App muestra anuncios de Google AdMob, que puede recopilar el identificador de publicidad (AD_ID), la dirección IP aproximada, datos del dispositivo (modelo, sistema, idioma) y la interacción con los anuncios. En la Unión Europea, Reino Unido y Suiza pedimos tu consentimiento antes de mostrar anuncios personalizados (formulario UMP de Google). Con Pro no se muestran anuncios.</p>
 <p>Política de Google:&nbsp;<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
-<h3>4.2 RevenueCat y Google Play (compras)</h3>
+<h3>5.2 RevenueCat y Google Play (compras)</h3>
 <p>Las compras las procesa Google Play; nosotros no vemos tu información de pago. Para verificar tu suscripción Pro, RevenueCat recibe un identificador anónimo, el producto comprado, su estado y el recibo de Google Play.</p>
 <p>Política de RevenueCat:&nbsp;<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></p>
-<h3>4.3 Voz del teléfono</h3>
+<h3>5.3 Voz del teléfono</h3>
 <p>Para leer las frases en voz alta, la App usa el motor de voz instalado en tu teléfono (por ejemplo, el de Google). Ese motor lo gestiona Android y su fabricante.</p>
-<h3>4.4 Contenido adicional</h3>
+<h3>5.4 Contenido adicional</h3>
 <p>Si agregas listas desde «Tener más…» o desde un enlace, la App las descarga de nuestro sitio en GitHub Pages, que, como cualquier servidor web, ve la dirección IP de la solicitud.</p>
 
-<h3>4.5 PostHog (analítica de uso)</h3>
+<h3>5.5 PostHog (analítica de uso)</h3>
 <p>Usamos PostHog (servidores en la Unión Europea) para medir qué pantallas y funciones se usan (por ejemplo, abrir la app, iniciar una sesión, cambiar un ajuste o una compra). Recibe un identificador aleatorio de la instalación, datos técnicos (modelo, sistema, idioma, versión de la app, tema y si tienes Pro), las categorías y opciones que eliges (incluido el modo accesible) y la dirección IP, de la que puede deducirse tu ubicación aproximada. Si inicias sesión, se asocia al identificador de tu cuenta, no a tu correo. Nunca enviamos el texto de tus afirmaciones, los nombres de tus listas, tus fotos ni tu voz. En la Unión Europea y el Espacio Económico Europeo, el Reino Unido, Suiza y Brasil solo se envía si lo aceptas; en el resto del mundo viene activado. Puedes desactivarlo cuando quieras en Ajustes → Acerca de.</p>
 <p>Política de PostHog:&nbsp;<a href="https://posthog.com/privacy" target="_blank" rel="noopener">posthog.com/privacy</a></p>
 
-<h2>5. Permisos que solicita la App</h2>
+<h2>6. Permisos que solicita la App</h2>
 <table>
   <thead><tr><th>Permiso</th><th>Para qué</th></tr></thead>
   <tbody>
     <tr><td>INTERNET</td><td>Anuncios, compras, sincronización opcional y descarga de listas.</td></tr>
-    <tr><td>CAMERA</td><td>Modo espejo: ver la cámara frontal detrás de las frases. No se graba.</td></tr>
-    <tr><td>RECORD_AUDIO / MODIFY_AUDIO_SETTINGS</td><td>Mi voz: grabar tus afirmaciones. El audio queda en el teléfono.</td></tr>
+    <tr><td>CAMERA</td><td>Modo espejo (ver la cámara frontal detrás de las frases) y escanear el código para conectar la computadora. No se graba.</td></tr>
+    <tr><td>RECORD_AUDIO / MODIFY_AUDIO_SETTINGS</td><td>Mi voz: grabar tus afirmaciones. El audio queda en el teléfono, salvo que lo exportes o conectes tu computadora.</td></tr>
     <tr><td>POST_NOTIFICATIONS / RECEIVE_BOOT_COMPLETED / WAKE_LOCK</td><td>Recordatorios (solo si los activas) y restaurarlos tras reiniciar.</td></tr>
     <tr><td>FOREGROUND_SERVICE / MEDIA_PLAYBACK</td><td>Seguir con la música o la voz con la pantalla apagada.</td></tr>
     <tr><td>SET_WALLPAPER</td><td>Poner como fondo de pantalla las imágenes que elijas.</td></tr>
@@ -123,22 +138,22 @@
   </tbody>
 </table>
 
-<h2>6. Niños</h2>
+<h2>7. Niños</h2>
 <p>La App no está dirigida a menores de 13 años y no recopilamos a sabiendas datos de menores. Si crees que un menor nos ha dado información, escríbenos y la eliminaremos.</p>
 
-<h2>7. Tus derechos (RGPD / CCPA)</h2>
+<h2>8. Tus derechos (RGPD / CCPA)</h2>
 <p>Puedes acceder, corregir o borrar tus datos. Los datos locales se borran desinstalando la App o borrando sus datos; para borrar la copia en la nube, escríbenos. Para datos en Google o RevenueCat, consulta sus políticas o contáctanos.</p>
 
-<h2>8. Cambios</h2>
+<h2>9. Cambios</h2>
 <p>Podemos actualizar esta política. Publicaremos la nueva versión en esta misma dirección con la fecha de actualización.</p>
 
-<h2>9. Contacto</h2>
+<h2>10. Contacto</h2>
 <p><a href="mailto:opusvolt@gmail.com">opusvolt@gmail.com</a></p>
 </div>
 
 <div class="section" id="en">
 <h1>Privacy Policy — AfirmaFlow</h1>
-<p class="meta">Last updated: December 13, 2026</p>
+<p class="meta">Last updated: December 14, 2026</p>
 
 <div class="developer-box">
   <p><strong>Developer:</strong> Alain Salazar Hernandez</p>
@@ -149,7 +164,7 @@
 <p>This policy explains what data the <strong>AfirmaFlow</strong> app ("the App"), published by <strong>Alain Salazar Hernandez (OpusVolt)</strong> ("we"), handles. By installing and using the App you agree to the practices described below.</p>
 
 <h2>1. Data that stays on your device</h2>
-<p>The App works mostly offline. If you don't sign in, all of the following is stored <strong>only on your device</strong>:</p>
+<p>The App works mostly offline. If you don't sign in, all of the following is stored <strong>only on your device</strong> (except what you send to your computer, section 4):</p>
 <ul>
   <li>Your name (if you choose to enter it) and the grammatical gender you prefer for phrases.</li>
   <li>Your own affirmations and lists, and phrases you edited or removed.</li>
@@ -162,7 +177,8 @@
 <h2>2. Camera and microphone</h2>
 <ul>
   <li><strong>Camera (mirror mode):</strong> the front camera is only shown on screen behind the phrases while you use mirror mode. <strong>No image is recorded or saved</strong>, and nothing leaves your device.</li>
-  <li><strong>Microphone (My voice):</strong> if you choose to record your affirmations in your own voice, the recordings are stored <strong>only on your device</strong>. They are not uploaded to the cloud and we never receive them. They only leave your phone if you export them to a file.</li>
+  <li><strong>Camera (scanning the code):</strong> to connect your computer, the camera reads the QR code on its screen. No image is saved.</li>
+  <li><strong>Microphone (My voice):</strong> if you choose to record your affirmations in your own voice, the recordings are stored <strong>only on your device</strong>. We never receive them in a form we can listen to. They only leave your phone if you export them to a file or connect your computer (section 4), in which case they travel encrypted.</li>
 </ul>
 <p>Both permissions are requested only when you use those features, and you can deny or revoke them at any time in Android settings; the rest of the App keeps working.</p>
 
@@ -176,29 +192,43 @@
 <p>This copy is used only to restore your data. You can sign out at any time and ask us to delete it by writing to the contact email.</p>
 <p>Supabase policy:&nbsp;<a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></p>
 
-<h2>4. Third-party services</h2>
-<h3>4.1 Google AdMob (advertising)</h3>
+<h2>4. Editing from a computer (optional, Pro)</h2>
+<p>If you scan the QR code shown at <strong>opusvoltlabs.com/pc</strong>, the App sends to that computer, through our server, what is needed to view and edit it there:</p>
+<ul>
+  <li>Your lists, favorites and categories, and the phrases you edited.</li>
+  <li>Your voice recordings, thumbnails of your Vision Board photos and your saved Vision Boards.</li>
+  <li>The names of your songs (not the files).</li>
+  <li>From the computer to the phone: your changes and the photos, audio and songs you add.</li>
+</ul>
+<p>Everything travels <strong>end-to-end encrypted</strong> with a key derived from the QR code. The code never reaches the server, so neither we nor our providers can see the content.</p>
+<p>Disconnecting deletes it from the server. If you don’t disconnect, photos and audio are deleted 2 hours after upload, and the rest 2 hours after the last activity. To prevent abuse, the server counts requests per IP address for up to one hour.</p>
+<p>While you have unsent changes, the computer’s browser keeps a copy so they are not lost if the page closes. It is deleted when you send them or use “Sign out and erase from this computer”; after 24 hours it can no longer be recovered and is removed the next time the page is opened. On a shared computer, use that button.</p>
+<p>Only upload photos, audio and music you have the right to use.</p>
+<p>Server providers (Vercel and Upstash):&nbsp;<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">vercel.com/legal/privacy-policy</a> &middot; <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">upstash.com/trust/privacy.pdf</a></p>
+
+<h2>5. Third-party services</h2>
+<h3>5.1 Google AdMob (advertising)</h3>
 <p>In the free version the App shows ads from Google AdMob, which may collect the advertising ID (AD_ID), approximate IP address, device data (model, OS, language) and ad interactions. In the EU, UK and Switzerland we ask for your consent before showing personalized ads (Google UMP form). Pro shows no ads.</p>
 <p>Google policy:&nbsp;<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
-<h3>4.2 RevenueCat and Google Play (purchases)</h3>
+<h3>5.2 RevenueCat and Google Play (purchases)</h3>
 <p>Purchases are processed by Google Play; we never see your payment information. To verify your Pro subscription, RevenueCat receives an anonymous identifier, the purchased product, its status and the Google Play receipt.</p>
 <p>RevenueCat policy:&nbsp;<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></p>
-<h3>4.3 Phone voice</h3>
+<h3>5.3 Phone voice</h3>
 <p>To read phrases aloud, the App uses the text-to-speech engine installed on your phone (for example Google's). That engine is managed by Android and its maker.</p>
-<h3>4.4 Additional content</h3>
+<h3>5.4 Additional content</h3>
 <p>If you add lists from "Get more…" or from a link, the App downloads them from our site on GitHub Pages, which, like any web server, sees the IP address of the request.</p>
 
-<h3>4.5 PostHog (usage analytics)</h3>
+<h3>5.5 PostHog (usage analytics)</h3>
 <p>We use PostHog (servers in the European Union) to measure which screens and features are used (for example opening the app, starting a session, changing a setting or a purchase). It receives a random installation identifier, technical data (model, OS, language, app version, theme and whether you have Pro), the categories and options you choose (including accessible mode) and your IP address, from which your approximate location can be inferred. If you sign in, this is linked to your account identifier, not your email. We never send the text of your affirmations, your list names, your photos or your voice. In the European Union and European Economic Area, the United Kingdom, Switzerland and Brazil it is sent only if you accept; elsewhere it is on by default. You can turn it off at any time in Settings → About.</p>
 <p>PostHog policy:&nbsp;<a href="https://posthog.com/privacy" target="_blank" rel="noopener">posthog.com/privacy</a></p>
 
-<h2>5. Permissions the App requests</h2>
+<h2>6. Permissions the App requests</h2>
 <table>
   <thead><tr><th>Permission</th><th>Purpose</th></tr></thead>
   <tbody>
     <tr><td>INTERNET</td><td>Ads, purchases, optional sync and downloading lists.</td></tr>
-    <tr><td>CAMERA</td><td>Mirror mode: show the front camera behind the phrases. Nothing is recorded.</td></tr>
-    <tr><td>RECORD_AUDIO / MODIFY_AUDIO_SETTINGS</td><td>My voice: record your affirmations. Audio stays on the phone.</td></tr>
+    <tr><td>CAMERA</td><td>Mirror mode (show the front camera behind the phrases) and scanning the code to connect your computer. Nothing is recorded.</td></tr>
+    <tr><td>RECORD_AUDIO / MODIFY_AUDIO_SETTINGS</td><td>My voice: record your affirmations. Audio stays on the phone unless you export it or connect your computer.</td></tr>
     <tr><td>POST_NOTIFICATIONS / RECEIVE_BOOT_COMPLETED / WAKE_LOCK</td><td>Reminders (only if you enable them) and restoring them after a reboot.</td></tr>
     <tr><td>FOREGROUND_SERVICE / MEDIA_PLAYBACK</td><td>Keep music or voice playing with the screen off.</td></tr>
     <tr><td>SET_WALLPAPER</td><td>Set images you choose as your wallpaper.</td></tr>
@@ -207,22 +237,22 @@
   </tbody>
 </table>
 
-<h2>6. Children</h2>
+<h2>7. Children</h2>
 <p>The App is not directed at children under 13 and we do not knowingly collect data from minors. If you believe a minor has given us information, contact us and we will delete it.</p>
 
-<h2>7. Your rights (GDPR / CCPA)</h2>
+<h2>8. Your rights (GDPR / CCPA)</h2>
 <p>You can access, correct or delete your data. Local data is erased by uninstalling the App or clearing its data; to delete the cloud copy, write to us. For data held by Google or RevenueCat, see their policies or contact us.</p>
 
-<h2>8. Changes</h2>
+<h2>9. Changes</h2>
 <p>We may update this policy. The new version will be posted at this same address with an updated date.</p>
 
-<h2>9. Contact</h2>
+<h2>10. Contact</h2>
 <p><a href="mailto:opusvolt@gmail.com">opusvolt@gmail.com</a></p>
 </div>
 
 <div class="section" id="fr">
 <h1>Politique de confidentialité — AfirmaFlow</h1>
-<p class="meta">Dernière mise à jour : 13 décembre 2026</p>
+<p class="meta">Dernière mise à jour : 14 décembre 2026</p>
 
 <div class="developer-box">
   <p><strong>Développeur:</strong> Alain Salazar Hernandez</p>
@@ -233,7 +263,7 @@
 <p>Cette politique explique quelles données traite l'application <strong>AfirmaFlow</strong> (« l'App »), publiée par <strong>Alain Salazar Hernandez (OpusVolt)</strong> (« nous »). En installant et en utilisant l'App, vous acceptez les pratiques décrites ci-dessous.</p>
 
 <h2>1. Données qui restent sur votre appareil</h2>
-<p>L'App fonctionne surtout hors ligne. Si vous ne vous connectez pas, tout ce qui suit est stocké <strong>uniquement sur votre appareil</strong> :</p>
+<p>L'App fonctionne surtout hors ligne. Si vous ne vous connectez pas, tout ce qui suit est stocké <strong>uniquement sur votre appareil</strong> (sauf ce que vous envoyez à votre ordinateur, section 4) :</p>
 <ul>
   <li>Votre prénom (si vous le saisissez) et le genre grammatical choisi pour les phrases.</li>
   <li>Vos affirmations et listes personnelles, et les phrases modifiées ou retirées.</li>
@@ -246,7 +276,8 @@
 <h2>2. Caméra et micro</h2>
 <ul>
   <li><strong>Caméra (mode miroir) :</strong> la caméra frontale s'affiche seulement à l'écran derrière les phrases pendant le mode miroir. <strong>Aucune image n'est enregistrée ni sauvegardée</strong>, et rien ne quitte votre appareil.</li>
-  <li><strong>Micro (Ma voix) :</strong> si vous enregistrez vos affirmations avec votre voix, les enregistrements restent <strong>uniquement sur votre appareil</strong>. Ils ne sont pas envoyés dans le cloud et nous ne les recevons jamais. Ils ne quittent votre téléphone que si vous les exportez dans un fichier.</li>
+  <li><strong>Caméra (lecture du code) :</strong> pour connecter votre ordinateur, la caméra lit le code QR affiché. Aucune image n’est enregistrée.</li>
+  <li><strong>Micro (Ma voix) :</strong> si vous enregistrez vos affirmations avec votre voix, les enregistrements restent <strong>uniquement sur votre appareil</strong>. Nous ne les recevons jamais sous une forme audible. Ils ne quittent le téléphone que si vous les exportez dans un fichier ou connectez votre ordinateur (section 4) ; ils voyagent alors chiffrés.</li>
 </ul>
 <p>Ces deux autorisations ne sont demandées que lorsque vous utilisez ces fonctions, et vous pouvez les refuser ou les retirer à tout moment dans les paramètres Android ; le reste de l'App continue de fonctionner.</p>
 
@@ -260,29 +291,43 @@
 <p>Cette copie sert uniquement à restaurer vos données. Vous pouvez vous déconnecter à tout moment et nous demander de la supprimer en écrivant à l'adresse de contact.</p>
 <p>Politique de Supabase :&nbsp;<a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></p>
 
-<h2>4. Services tiers</h2>
-<h3>4.1 Google AdMob (publicité)</h3>
+<h2>4. Modifier depuis un ordinateur (facultatif, Pro)</h2>
+<p>Si vous scannez le code QR affiché sur <strong>opusvoltlabs.com/pc</strong>, l’App envoie à cet ordinateur, via notre serveur, ce qu’il faut pour le voir et le modifier :</p>
+<ul>
+  <li>Vos listes, favoris et catégories, et les phrases modifiées.</li>
+  <li>Vos enregistrements vocaux, des miniatures des photos du Vision Board et vos Vision Boards enregistrés.</li>
+  <li>Les noms de vos morceaux (pas les fichiers).</li>
+  <li>De l’ordinateur vers le téléphone : vos changements et les photos, audios et morceaux ajoutés.</li>
+</ul>
+<p>Tout voyage <strong>chiffré de bout en bout</strong> avec une clé issue du code QR. Le code n’arrive jamais au serveur : ni nous ni nos prestataires ne pouvons voir le contenu.</p>
+<p>La déconnexion efface tout du serveur. Sinon, les photos et audios sont effacés 2 heures après leur envoi, et le reste 2 heures après la dernière activité. Contre les abus, le serveur compte les requêtes par adresse IP pendant une heure au plus.</p>
+<p>Tant que des changements ne sont pas envoyés, le navigateur de l’ordinateur en garde une copie pour ne pas les perdre. Elle est effacée à l’envoi ou avec « Quitter et effacer de cet ordinateur » ; après 24 heures elle n’est plus récupérable et est supprimée à la prochaine ouverture de la page. Sur un ordinateur partagé, utilisez ce bouton.</p>
+<p>N’envoyez que des photos, audios et musiques que vous avez le droit d’utiliser.</p>
+<p>Prestataires du serveur (Vercel et Upstash) :&nbsp;<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">vercel.com/legal/privacy-policy</a> &middot; <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">upstash.com/trust/privacy.pdf</a></p>
+
+<h2>5. Services tiers</h2>
+<h3>5.1 Google AdMob (publicité)</h3>
 <p>Dans la version gratuite, l'App affiche des publicités Google AdMob, qui peut collecter l'identifiant publicitaire (AD_ID), l'adresse IP approximative, des données d'appareil (modèle, système, langue) et les interactions avec les annonces. Dans l'UE, au Royaume-Uni et en Suisse, nous demandons votre consentement avant d'afficher des publicités personnalisées (formulaire UMP de Google). La version Pro n'affiche aucune publicité.</p>
 <p>Politique de Google :&nbsp;<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
-<h3>4.2 RevenueCat et Google Play (achats)</h3>
+<h3>5.2 RevenueCat et Google Play (achats)</h3>
 <p>Les achats sont traités par Google Play ; nous ne voyons jamais vos données de paiement. Pour vérifier votre abonnement Pro, RevenueCat reçoit un identifiant anonyme, le produit acheté, son statut et le reçu Google Play.</p>
 <p>Politique de RevenueCat :&nbsp;<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></p>
-<h3>4.3 Voix du téléphone</h3>
+<h3>5.3 Voix du téléphone</h3>
 <p>Pour lire les phrases à voix haute, l'App utilise le moteur de synthèse vocale installé sur votre téléphone (par exemple celui de Google). Ce moteur est géré par Android et son fabricant.</p>
-<h3>4.4 Contenu supplémentaire</h3>
+<h3>5.4 Contenu supplémentaire</h3>
 <p>Si vous ajoutez des listes depuis « En avoir plus… » ou depuis un lien, l'App les télécharge depuis notre site sur GitHub Pages, qui, comme tout serveur web, voit l'adresse IP de la requête.</p>
 
-<h3>4.5 PostHog (analyse d'usage)</h3>
+<h3>5.5 PostHog (analyse d'usage)</h3>
 <p>Nous utilisons PostHog (serveurs dans l'Union européenne) pour mesurer les écrans et fonctions utilisés (par exemple ouvrir l'appli, lancer une séance, changer un réglage ou effectuer un achat). PostHog reçoit un identifiant aléatoire de l'installation, des données techniques (modèle, système, langue, version de l'appli, thème et abonnement Pro ou non), les catégories et options choisies (y compris le mode accessible) et l'adresse IP, dont on peut déduire votre position approximative. Si vous vous connectez, ces données sont liées à l'identifiant de votre compte, pas à votre e-mail. Nous n'envoyons jamais le texte de vos affirmations, les noms de vos listes, vos photos ni votre voix. Dans l'Union européenne et l'Espace économique européen, au Royaume-Uni, en Suisse et au Brésil, l'envoi n'a lieu que si vous l'acceptez ; ailleurs, il est activé par défaut. Vous pouvez le désactiver à tout moment dans Réglages → À propos.</p>
 <p>Politique de PostHog :&nbsp;<a href="https://posthog.com/privacy" target="_blank" rel="noopener">posthog.com/privacy</a></p>
 
-<h2>5. Autorisations demandées</h2>
+<h2>6. Autorisations demandées</h2>
 <table>
   <thead><tr><th>Autorisation</th><th>Utilité</th></tr></thead>
   <tbody>
     <tr><td>INTERNET</td><td>Publicités, achats, synchronisation facultative et téléchargement de listes.</td></tr>
-    <tr><td>CAMERA</td><td>Mode miroir : afficher la caméra frontale derrière les phrases. Rien n'est enregistré.</td></tr>
-    <tr><td>RECORD_AUDIO / MODIFY_AUDIO_SETTINGS</td><td>Ma voix : enregistrer vos affirmations. L'audio reste sur le téléphone.</td></tr>
+    <tr><td>CAMERA</td><td>Mode miroir (caméra frontale derrière les phrases) et lecture du code pour connecter l’ordinateur. Rien n’est enregistré.</td></tr>
+    <tr><td>RECORD_AUDIO / MODIFY_AUDIO_SETTINGS</td><td>L’audio reste sur le téléphone, sauf si vous l’exportez ou connectez votre ordinateur.</td></tr>
     <tr><td>POST_NOTIFICATIONS / RECEIVE_BOOT_COMPLETED / WAKE_LOCK</td><td>Rappels (seulement si vous les activez) et leur rétablissement après un redémarrage.</td></tr>
     <tr><td>FOREGROUND_SERVICE / MEDIA_PLAYBACK</td><td>Continuer la musique ou la voix écran éteint.</td></tr>
     <tr><td>SET_WALLPAPER</td><td>Définir les images choisies comme fond d'écran.</td></tr>
@@ -291,22 +336,22 @@
   </tbody>
 </table>
 
-<h2>6. Enfants</h2>
+<h2>7. Enfants</h2>
 <p>L'App ne s'adresse pas aux enfants de moins de 13 ans et nous ne collectons pas sciemment de données de mineurs. Si vous pensez qu'un mineur nous a transmis des informations, contactez-nous et nous les supprimerons.</p>
 
-<h2>7. Vos droits (RGPD / CCPA)</h2>
+<h2>8. Vos droits (RGPD / CCPA)</h2>
 <p>Vous pouvez accéder à vos données, les corriger ou les supprimer. Les données locales s'effacent en désinstallant l'App ou en effaçant ses données ; pour supprimer la copie dans le cloud, écrivez-nous. Pour les données détenues par Google ou RevenueCat, consultez leurs politiques ou contactez-nous.</p>
 
-<h2>8. Modifications</h2>
+<h2>9. Modifications</h2>
 <p>Nous pouvons mettre à jour cette politique. La nouvelle version sera publiée à cette même adresse avec la date de mise à jour.</p>
 
-<h2>9. Contact</h2>
+<h2>10. Contact</h2>
 <p><a href="mailto:opusvolt@gmail.com">opusvolt@gmail.com</a></p>
 </div>
 
 <div class="section" id="pt">
 <h1>Política de privacidade — AfirmaFlow</h1>
-<p class="meta">Última atualização: 13 de dezembro de 2026</p>
+<p class="meta">Última atualização: 14 de dezembro de 2026</p>
 
 <div class="developer-box">
   <p><strong>Desenvolvedor:</strong> Alain Salazar Hernandez</p>
@@ -317,7 +362,7 @@
 <p>Esta política explica quais dados o aplicativo <strong>AfirmaFlow</strong> ("o App"), publicado pela <strong>Alain Salazar Hernandez (OpusVolt)</strong> ("nós"), trata. Ao instalar e usar o App, você concorda com as práticas descritas abaixo.</p>
 
 <h2>1. Dados que ficam no seu dispositivo</h2>
-<p>O App funciona principalmente sem conexão. Se você não fizer login, tudo o que segue fica salvo <strong>apenas no seu dispositivo</strong>:</p>
+<p>O App funciona principalmente sem conexão. Se você não fizer login, tudo o que segue fica salvo <strong>apenas no seu dispositivo</strong> (exceto o que você enviar ao computador, seção 4):</p>
 <ul>
   <li>Seu nome (se você escolher digitá-lo) e o gênero que prefere para as frases.</li>
   <li>Suas afirmações e listas próprias, e as frases que você editou ou removeu.</li>
@@ -330,7 +375,8 @@
 <h2>2. Câmera e microfone</h2>
 <ul>
   <li><strong>Câmera (modo espelho):</strong> a câmera frontal aparece apenas na tela, atrás das frases, enquanto você usa o modo espelho. <strong>Nenhuma imagem é gravada ou salva</strong>, e nada sai do seu dispositivo.</li>
-  <li><strong>Microfone (Minha voz):</strong> se você decidir gravar suas afirmações com sua voz, as gravações ficam <strong>apenas no seu dispositivo</strong>. Elas não são enviadas para a nuvem e nós nunca as recebemos. Só saem do celular se você exportá-las para um arquivo.</li>
+  <li><strong>Câmera (ler o código):</strong> para conectar o computador, a câmera lê o código QR da tela. Nenhuma imagem é salva.</li>
+  <li><strong>Microfone (Minha voz):</strong> se você decidir gravar suas afirmações com sua voz, as gravações ficam <strong>apenas no seu dispositivo</strong>. Nós nunca as recebemos de forma que possamos ouvi-las. Elas só saem do celular se você as exportar para um arquivo ou conectar o computador (seção 4), e nesse caso viajam criptografadas.</li>
 </ul>
 <p>As duas permissões só são pedidas quando você usa essas funções, e você pode negá-las ou retirá-las a qualquer momento nas configurações do Android; o resto do App continua funcionando.</p>
 
@@ -344,29 +390,43 @@
 <p>Essa cópia é usada apenas para restaurar seus dados. Você pode sair da conta quando quiser e pedir que a apaguemos escrevendo para o e-mail de contato.</p>
 <p>Política da Supabase:&nbsp;<a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></p>
 
-<h2>4. Serviços de terceiros</h2>
-<h3>4.1 Google AdMob (publicidade)</h3>
+<h2>4. Editar pelo computador (opcional, Pro)</h2>
+<p>Se você escanear o código QR mostrado em <strong>opusvoltlabs.com/pc</strong>, o App envia a esse computador, pelo nosso servidor, o necessário para ver e editar ali:</p>
+<ul>
+  <li>Suas listas, favoritas e categorias, e as frases que você editou.</li>
+  <li>Suas gravações de voz, miniaturas das fotos do Vision Board e seus Vision Boards salvos.</li>
+  <li>Os nomes das suas músicas (não os arquivos).</li>
+  <li>Do computador para o celular: suas mudanças e as fotos, áudios e músicas que você adicionar.</li>
+</ul>
+<p>Tudo viaja <strong>criptografado de ponta a ponta</strong> com uma chave que sai do código QR. O código nunca chega ao servidor, então nem nós nem nossos fornecedores podemos ver o conteúdo.</p>
+<p>Ao desconectar, tudo é apagado do servidor. Se não desconectar, fotos e áudios são apagados 2 horas depois do envio, e o restante 2 horas após a última atividade. Para evitar abusos, o servidor conta as solicitações por endereço IP por no máximo uma hora.</p>
+<p>Enquanto houver mudanças não enviadas, o navegador do computador guarda uma cópia para não perdê-las se a página fechar. Ela é apagada ao enviar ou em «Sair e apagar deste computador»; após 24 horas não pode mais ser recuperada e é removida na próxima abertura da página. Em um computador compartilhado, use esse botão.</p>
+<p>Envie apenas fotos, áudios e músicas que você tem direito de usar.</p>
+<p>Fornecedores do servidor (Vercel e Upstash):&nbsp;<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">vercel.com/legal/privacy-policy</a> &middot; <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">upstash.com/trust/privacy.pdf</a></p>
+
+<h2>5. Serviços de terceiros</h2>
+<h3>5.1 Google AdMob (publicidade)</h3>
 <p>Na versão gratuita o App mostra anúncios do Google AdMob, que pode coletar o identificador de publicidade (AD_ID), o endereço IP aproximado, dados do dispositivo (modelo, sistema, idioma) e a interação com os anúncios. Na União Europeia, Reino Unido e Suíça pedimos seu consentimento antes de mostrar anúncios personalizados (formulário UMP do Google). Com o Pro não há anúncios.</p>
 <p>Política do Google:&nbsp;<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
-<h3>4.2 RevenueCat e Google Play (compras)</h3>
+<h3>5.2 RevenueCat e Google Play (compras)</h3>
 <p>As compras são processadas pelo Google Play; nós nunca vemos suas informações de pagamento. Para verificar sua assinatura Pro, a RevenueCat recebe um identificador anônimo, o produto comprado, seu status e o recibo do Google Play.</p>
 <p>Política da RevenueCat:&nbsp;<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></p>
-<h3>4.3 Voz do celular</h3>
+<h3>5.3 Voz do celular</h3>
 <p>Para ler as frases em voz alta, o App usa o mecanismo de voz instalado no seu celular (por exemplo, o do Google). Esse mecanismo é gerenciado pelo Android e pelo fabricante.</p>
-<h3>4.4 Conteúdo adicional</h3>
+<h3>5.4 Conteúdo adicional</h3>
 <p>Se você adicionar listas em «Ter mais…» ou por um link, o App as baixa do nosso site no GitHub Pages, que, como qualquer servidor web, vê o endereço IP da solicitação.</p>
 
-<h3>4.5 PostHog (análise de uso)</h3>
+<h3>5.5 PostHog (análise de uso)</h3>
 <p>Usamos o PostHog (servidores na União Europeia) para medir quais telas e funções são usadas (por exemplo, abrir o app, iniciar uma sessão, mudar um ajuste ou fazer uma compra). Ele recebe um identificador aleatório da instalação, dados técnicos (modelo, sistema, idioma, versão do app, tema e se você tem Pro), as categorias e opções que você escolhe (incluindo o modo acessível) e o endereço IP, do qual se pode deduzir a sua localização aproximada. Se você entrar na sua conta, os dados são associados ao identificador da conta, não ao seu e-mail. Nunca enviamos o texto das suas afirmações, os nomes das suas listas, suas fotos nem a sua voz. Na União Europeia e no Espaço Econômico Europeu, no Reino Unido, na Suíça e no Brasil, só é enviado se você aceitar; nos demais países vem ativado. Você pode desativar quando quiser em Ajustes → Sobre.</p>
 <p>Política do PostHog:&nbsp;<a href="https://posthog.com/privacy" target="_blank" rel="noopener">posthog.com/privacy</a></p>
 
-<h2>5. Permissões que o App solicita</h2>
+<h2>6. Permissões que o App solicita</h2>
 <table>
   <thead><tr><th>Permissão</th><th>Para quê</th></tr></thead>
   <tbody>
     <tr><td>INTERNET</td><td>Anúncios, compras, sincronização opcional e download de listas.</td></tr>
-    <tr><td>CAMERA</td><td>Modo espelho: mostrar a câmera frontal atrás das frases. Nada é gravado.</td></tr>
-    <tr><td>RECORD_AUDIO / MODIFY_AUDIO_SETTINGS</td><td>Minha voz: gravar suas afirmações. O áudio fica no celular.</td></tr>
+    <tr><td>CAMERA</td><td>Modo espelho (câmera frontal atrás das frases) e leitura do código para conectar o computador. Nada é gravado.</td></tr>
+    <tr><td>RECORD_AUDIO / MODIFY_AUDIO_SETTINGS</td><td>O áudio fica no celular, a não ser que você o exporte ou conecte o computador.</td></tr>
     <tr><td>POST_NOTIFICATIONS / RECEIVE_BOOT_COMPLETED / WAKE_LOCK</td><td>Lembretes (só se você ativá-los) e restaurá-los após reiniciar.</td></tr>
     <tr><td>FOREGROUND_SERVICE / MEDIA_PLAYBACK</td><td>Continuar a música ou a voz com a tela desligada.</td></tr>
     <tr><td>SET_WALLPAPER</td><td>Colocar como papel de parede as imagens que você escolher.</td></tr>
@@ -375,22 +435,22 @@
   </tbody>
 </table>
 
-<h2>6. Crianças</h2>
+<h2>7. Crianças</h2>
 <p>O App não é destinado a menores de 13 anos e não coletamos intencionalmente dados de menores. Se você acredita que um menor nos forneceu informações, fale conosco e as apagaremos.</p>
 
-<h2>7. Seus direitos (LGPD / RGPD / CCPA)</h2>
+<h2>8. Seus direitos (LGPD / RGPD / CCPA)</h2>
 <p>Você pode acessar, corrigir ou apagar seus dados. Os dados locais são apagados ao desinstalar o App ou limpar seus dados; para apagar a cópia na nuvem, escreva para nós. Para dados do Google ou da RevenueCat, consulte as políticas deles ou fale conosco.</p>
 
-<h2>8. Alterações</h2>
+<h2>9. Alterações</h2>
 <p>Podemos atualizar esta política. A nova versão será publicada neste mesmo endereço com a data de atualização.</p>
 
-<h2>9. Contato</h2>
+<h2>10. Contato</h2>
 <p><a href="mailto:opusvolt@gmail.com">opusvolt@gmail.com</a></p>
 </div>
 
 <div class="section" id="zh">
 <h1>隐私政策 — AfirmaFlow</h1>
-<p class="meta">最后更新：2026年12月13日</p>
+<p class="meta">最后更新：2026年12月14日</p>
 
 <div class="developer-box">
   <p><strong>开发者:</strong> Alain Salazar Hernandez</p>
@@ -401,7 +461,7 @@
 <p>本政策说明由 <strong>Alain Salazar Hernandez (OpusVolt)</strong>（“我们”）发布的 <strong>AfirmaFlow</strong> 应用（“本应用”）如何处理数据。安装并使用本应用即表示您同意以下做法。</p>
 
 <h2>1. 保存在您设备上的数据</h2>
-<p>本应用主要离线运行。如果您不登录，以下内容<strong>仅保存在您的设备上</strong>：</p>
+<p>本应用主要离线运行。如果您不登录，以下内容<strong>仅保存在您的设备上</strong>（您发送到电脑的内容除外，见第 4 节）：</p>
 <ul>
   <li>您的名字（如果您选择填写）以及您偏好的语句性别形式。</li>
   <li>您自己的肯定语和列表，以及您编辑或删除的语句。</li>
@@ -414,7 +474,8 @@
 <h2>2. 摄像头和麦克风</h2>
 <ul>
   <li><strong>摄像头（镜子模式）：</strong>使用镜子模式时，前置摄像头的画面仅显示在语句后方。<strong>不会录制或保存任何图像</strong>，也不会有任何内容离开您的设备。</li>
-  <li><strong>麦克风（我的声音）：</strong>如果您选择用自己的声音录制肯定语，录音<strong>仅保存在您的设备上</strong>，不会上传到云端，我们也不会收到。只有在您将其导出为文件时，录音才会离开手机。</li>
+  <li><strong>摄像头（扫码）：</strong>连接电脑时，摄像头读取屏幕上的二维码，不保存任何图像。</li>
+  <li><strong>麦克风（我的声音）：</strong>如果您选择用自己的声音录制肯定语，录音<strong>仅保存在您的设备上</strong>，我们无法收听这些录音。只有当您把录音导出为文件，或连接电脑（第 4 节）时，录音才会离开手机，并且全程加密。</li>
 </ul>
 <p>这两项权限仅在您使用相应功能时才会请求，您可以随时在 Android 设置中拒绝或撤销；应用的其他部分仍可正常使用。</p>
 
@@ -428,29 +489,43 @@
 <p>此副本仅用于恢复您的数据。您可以随时退出登录，并发送邮件至联系邮箱要求我们删除。</p>
 <p>Supabase 隐私政策：&nbsp;<a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></p>
 
-<h2>4. 第三方服务</h2>
-<h3>4.1 Google AdMob（广告）</h3>
+<h2>4. 在电脑上编辑（可选，Pro）</h2>
+<p>当您扫描 <strong>opusvoltlabs.com/pc</strong> 显示的二维码时，本应用会通过我们的服务器，把在电脑上查看和编辑所需的内容发送到该电脑：</p>
+<ul>
+  <li>您的清单、收藏和类别，以及您修改过的语句。</li>
+  <li>您的录音、愿景板照片的缩略图和已保存的愿景板。</li>
+  <li>您的歌曲名称（不含文件）。</li>
+  <li>从电脑到手机：您的修改以及添加的照片、音频和歌曲。</li>
+</ul>
+<p>所有内容均以二维码生成的密钥进行<strong>端到端加密</strong>。二维码内容不会传到服务器，因此我们和服务提供商都无法查看。</p>
+<p>断开连接即从服务器删除。如未断开，照片和音频在上传 2 小时后删除，其余内容在最后一次活动 2 小时后删除。为防止滥用，服务器按 IP 地址统计请求次数，最长保留一小时。</p>
+<p>当有未发送的修改时，电脑浏览器会保存一份副本，以免页面关闭后丢失。发送后或点击“退出并从这台电脑删除”即删除；超过 24 小时后无法恢复，并在下次打开页面时移除。使用公用电脑时请点击该按钮。</p>
+<p>请只上传您有权使用的照片、音频和音乐。</p>
+<p>服务器提供商（Vercel 和 Upstash）：&nbsp;<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">vercel.com/legal/privacy-policy</a> &middot; <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener">upstash.com/trust/privacy.pdf</a></p>
+
+<h2>5. 第三方服务</h2>
+<h3>5.1 Google AdMob（广告）</h3>
 <p>免费版会显示 Google AdMob 广告，AdMob 可能收集广告标识（AD_ID）、大致 IP 地址、设备数据（型号、系统、语言）以及广告互动。在欧盟、英国和瑞士，我们会在显示个性化广告前征求您的同意（Google UMP 表单）。Pro 版不显示广告。</p>
 <p>Google 隐私政策：&nbsp;<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
-<h3>4.2 RevenueCat 和 Google Play（购买）</h3>
+<h3>5.2 RevenueCat 和 Google Play（购买）</h3>
 <p>购买由 Google Play 处理，我们看不到您的付款信息。为验证 Pro 订阅，RevenueCat 会收到匿名标识、所购产品、其状态以及 Google Play 收据。</p>
 <p>RevenueCat 隐私政策：&nbsp;<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></p>
-<h3>4.3 手机语音</h3>
+<h3>5.3 手机语音</h3>
 <p>朗读语句时，本应用使用您手机上安装的语音引擎（例如 Google 的）。该引擎由 Android 及其制造商管理。</p>
-<h3>4.4 附加内容</h3>
+<h3>5.4 附加内容</h3>
 <p>如果您通过“获取更多…”或链接添加列表，本应用会从我们在 GitHub Pages 上的网站下载，与任何网站服务器一样，它会看到请求的 IP 地址。</p>
 
-<h3>4.5 PostHog（使用情况分析）</h3>
+<h3>5.5 PostHog（使用情况分析）</h3>
 <p>我们使用 PostHog（服务器位于欧盟）统计使用了哪些页面和功能（例如打开应用、开始练习、修改设置或购买）。PostHog 会收到一个随机的安装标识符、技术信息（型号、系统、语言、应用版本、主题以及是否为 Pro 用户）、你选择的类别和选项（包括无障碍模式）以及 IP 地址（可据此推断大致位置）。如果你登录，这些数据会关联到账户标识符，而不是你的邮箱。我们绝不会发送你的肯定语文字、清单名称、照片或语音。 在欧盟和欧洲经济区、英国、瑞士和巴西，仅在你同意后才发送；其他地区默认开启。你可以随时在 设置 → 关于 中关闭。</p>
 <p>PostHog 政策：&nbsp;<a href="https://posthog.com/privacy" target="_blank" rel="noopener">posthog.com/privacy</a></p>
 
-<h2>5. 本应用请求的权限</h2>
+<h2>6. 本应用请求的权限</h2>
 <table>
   <thead><tr><th>权限</th><th>用途</th></tr></thead>
   <tbody>
     <tr><td>INTERNET</td><td>广告、购买、可选同步和下载列表。</td></tr>
-    <tr><td>CAMERA</td><td>镜子模式：在语句后方显示前置摄像头画面。不录制。</td></tr>
-    <tr><td>RECORD_AUDIO / MODIFY_AUDIO_SETTINGS</td><td>我的声音：录制您的肯定语。音频保留在手机上。</td></tr>
+    <tr><td>CAMERA</td><td>镜子模式（在语句后方显示前置摄像头画面）以及扫码连接电脑。不录制。</td></tr>
+    <tr><td>RECORD_AUDIO / MODIFY_AUDIO_SETTINGS</td><td>音频保留在手机上，除非您导出或连接电脑。</td></tr>
     <tr><td>POST_NOTIFICATIONS / RECEIVE_BOOT_COMPLETED / WAKE_LOCK</td><td>提醒（仅在您开启时）以及重启后恢复提醒。</td></tr>
     <tr><td>FOREGROUND_SERVICE / MEDIA_PLAYBACK</td><td>熄屏时继续播放音乐或语音。</td></tr>
     <tr><td>SET_WALLPAPER</td><td>将您选择的图片设为壁纸。</td></tr>
@@ -459,16 +534,16 @@
   </tbody>
 </table>
 
-<h2>6. 儿童</h2>
+<h2>7. 儿童</h2>
 <p>本应用不面向 13 岁以下儿童，我们不会故意收集未成年人的数据。如果您认为有未成年人向我们提供了信息，请联系我们，我们将予以删除。</p>
 
-<h2>7. 您的权利（GDPR / CCPA）</h2>
+<h2>8. 您的权利（GDPR / CCPA）</h2>
 <p>您可以访问、更正或删除您的数据。卸载本应用或清除其数据即可删除本地数据；如需删除云端副本，请给我们写信。Google 或 RevenueCat 持有的数据，请参阅其隐私政策或联系我们。</p>
 
-<h2>8. 变更</h2>
+<h2>9. 变更</h2>
 <p>我们可能会更新本政策，新版本将以更新日期发布在同一地址。</p>
 
-<h2>9. 联系方式</h2>
+<h2>10. 联系方式</h2>
 <p><a href="mailto:opusvolt@gmail.com">opusvolt@gmail.com</a></p>
 </div>
 
