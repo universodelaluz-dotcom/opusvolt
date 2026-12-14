@@ -156,6 +156,36 @@
     .ed-login { text-align: center; max-width: 520px; margin: 0 auto; }
     .ed-big { font-size: 1.25rem; font-weight: 700; margin: 0 0 8px; }
     #status { font-size: 1.15rem; margin: 0 0 12px; }
+
+    /* Pestañas y lo de voces, fotos y música. */
+    .md-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+    .md-tabs button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; font: 700 1rem var(--sans); border-radius: 8px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); cursor: pointer; }
+    .md-tabs button.on { background: var(--primary); color: var(--on-primary); border-color: transparent; }
+    .md-tabs small { font-size: .75rem; font-weight: 700; opacity: .7; }
+    @media (max-width: 560px) { .md-tabs { grid-template-columns: repeat(2, 1fr); } }
+    #app.other-tab #aiBtn, #app.other-tab #more, #app.other-tab .ed-tools .ed-adv { display: none !important; }
+    #media > p { margin-top: 0; }
+    .ed-pick { margin-bottom: 8px; max-width: 100%; }
+    .md-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+    .md-text { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+    .md-tag { display: inline-block; font-style: normal; font-size: .72rem; font-weight: 700; margin-left: 8px; color: #16a34a; }
+    .md-tag.wait { color: #d97706; }
+    .md-h { margin: 22px 0 6px; font-size: 1rem; }
+    .md-box { border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin-top: 12px; }
+    .md-box > .md-row:first-child { border-top: 0; padding-top: 0; }
+    .md-input { flex: 1 1 260px; min-width: 0; min-height: 40px; padding: 6px 10px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 8px; }
+    .md-checks { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 8px 0; }
+    .md-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .md-off .md-text { opacity: .5; }
+    .md-thumbs { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; }
+    .md-thumbs img { width: 60px; height: 80px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+    .md-thumbs button { padding: 0; border: 3px solid transparent; border-radius: 9px; background: none; cursor: pointer; opacity: .45; }
+    .md-thumbs button.on { border-color: #16a34a; opacity: 1; }
+    .md-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+    .md-photo { position: relative; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+    .md-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .md-photo .md-tag { position: absolute; left: 0; bottom: 0; margin: 0; padding: 3px 8px; background: rgba(0,0,0,.65); }
+    .md-photo .md-x { position: absolute; top: 6px; right: 6px; min-height: 32px; width: 32px; padding: 0; }
   </style>
 </head>
 <body>
@@ -216,6 +246,13 @@
 
     <!-- Paso 2: editor -->
     <section id="app" class="ed-hide">
+      <div class="md-tabs" role="tablist">
+        <button type="button" role="tab" data-tab="lists"><span data-i="tabLists"></span><small></small></button>
+        <button type="button" role="tab" data-tab="cats"><span data-i="tabCats"></span><small></small></button>
+        <button type="button" role="tab" data-tab="voices"><span data-i="tabVoices"></span><small></small></button>
+        <button type="button" role="tab" data-tab="photos"><span data-i="tabPhotos"></span><small></small></button>
+        <button type="button" role="tab" data-tab="music"><span data-i="tabMusic"></span><small></small></button>
+      </div>
       <div class="ed-tools">
         <div class="ed-group">
           <button id="save" class="ed-btn pri big"><svg class="ic"><use href="#i-send"/></svg><span data-i="save"></span></button>
@@ -255,6 +292,7 @@
           <div class="ed-warn" id="warn"></div>
         </div>
       </div>
+      <div id="media" class="ed-card ed-hide"></div>
     </section>
   </main>
 
@@ -313,9 +351,9 @@
 
   // ---------- Textos (es, en, fr, zh, pt) ----------
   var T = {
-    title: ["Editor de listas", "List editor", "Éditeur de listes", "列表编辑器", "Editor de listas"],
+    title: ["Taller de Edición", "Editing Workshop", "Atelier d’édition", "编辑工坊", "Oficina de edição"],
     loginHelp: ["Apunta tu teléfono a este código", "Point your phone at this code", "Visez ce code avec votre téléphone", "用手机扫描这个二维码", "Aponte o celular para este código"],
-    waiting: ["En la app: Mis listas → Escanear código", "In the app: My lists → Scan the code", "Dans l'appli : Mes listes → Scanner le code", "在应用中：我的列表 → 扫描二维码", "No app: Minhas listas → Escanear código"],
+    waiting: ["En la app: Taller de Edición → Escanear código", "In the app: Editing Workshop → Scan the code", "Dans l'appli : Atelier d'édition → Scanner le code", "在应用中：编辑工坊 → 扫描二维码", "No app: Oficina de edição → Escanear código"],
     qrNew: ["Mostrar un QR nuevo", "Show a new QR", "Afficher un nouveau QR", "显示新的二维码", "Mostrar um novo QR"],
     save: ["Enviar al teléfono", "Send to phone", "Envoyer au téléphone", "发送到手机", "Enviar ao celular"],
     undo: ["Deshacer", "Undo", "Annuler", "撤销", "Desfazer"],
@@ -398,10 +436,11 @@
     var raw = unb64(data);
     return crypto.subtle.decrypt({ name: "AES-GCM", iv: raw.slice(0, 12) }, key, raw.slice(12)).then(function (pt) { return JSON.parse(dec.decode(pt)); });
   }
-  function call(op, id, data) {
-    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ op: op, id: id, data: data }) }).then(function (r) {
+  function call(op, id, data, name) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ op: op, id: id, data: data, name: name }) }).then(function (r) {
       if (r.status === 404) throw new Error("notFound");
       if (r.status === 429) throw new Error("busy");
+      if (r.status === 413) throw new Error("full");
       if (!r.ok) throw new Error("netErr");
       return r.json();
     }, function () { throw new Error("netErr"); });
@@ -475,7 +514,7 @@
     var w = []; if (longs) w.push(tx("longWarn")); if (dups) w.push(tx("dupWarn")); $("warn").textContent = w.join(" ");
     if (typeof focusIdx === "number") { var el = box.children[focusIdx]; if (el) el.querySelector("textarea").focus(); }
   }
-  function renderAll() { renderLists(); renderRows(); $("undo").disabled = !undoStack.length; $("redo").disabled = !redoStack.length; paintDirty(); }
+  function renderAll() { renderLists(); renderRows(); $("undo").disabled = !undoStack.length; $("redo").disabled = !redoStack.length; paintDirty(); paintTabs(); if (tab !== "lists") renderMedia(); }
 
   // ---------- Herramientas ----------
   function cleanLines(text) {
@@ -693,18 +732,485 @@
   // ---------- Guardar (enviar al teléfono) ----------
   function save() {
     if (!conn) return;
-    $("save").disabled = true; say("…");
+    $("save").disabled = true; say(tx("sending"));
     var payload = {
       v: 1,
       lists: state.map(function (l) { return { id: l.id, name: l.name.trim() || tx("newName"), phrases: l.phrases.map(function (p) { return p.trim(); }).filter(Boolean) }; }),
       deleted: original.filter(function (id) { return !state.some(function (l) { return l.id === id; }); })
     };
-    seal(conn.key, payload).then(function (data) { return call("push", conn.id, data); }).then(function () {
+    sendMedia().then(function (m) { payload.media = m; return seal(conn.key, payload); }).then(function (data) { return call("push", conn.id, data); }).then(function () {
       dirty = false; paintDirty(); say(tx("saved"));
-    }).catch(function (e) { say(tx(e.message === "notFound" ? "notFound" : e.message === "busy" ? "busy" : "netErr")); }).then(function () { $("save").disabled = false; });
+    }).catch(function (e) { say(tx(e.message === "notFound" || e.message === "busy" || e.message === "full" ? e.message : "netErr")); }).then(function () { $("save").disabled = false; });
   }
   $("save").onclick = save;
   window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = tx("leave"); } });
+
+  // ---------- Pestañas: afirmaciones, voces, fotos y música ----------
+  Object.assign(T, {
+    tabLists: ["Mis listas", "My lists", "Mes listes", "我的列表", "Minhas listas"],
+    tabCats: ["Categorías", "Categories", "Catégories", "类别", "Categorias"],
+    tabVoices: ["Voces", "Voices", "Voix", "声音", "Vozes"],
+    tabPhotos: ["Vision Board", "Vision Board", "Vision Board", "愿景板", "Vision Board"],
+    tabMusic: ["Música", "Music", "Musique", "音乐", "Música"],
+    bringing: ["Trayendo tus voces, fotos y música…", "Loading your voices, photos and music…", "Chargement de vos voix, photos et musiques…", "正在读取你的语音、照片和音乐…", "Trazendo suas vozes, fotos e músicas…"],
+    oldApp: ["No llegaron tus voces, fotos ni música. Actualiza AfirmaFlow en el teléfono y vuelve a escanear.", "Your voices, photos and music didn’t arrive. Update AfirmaFlow on your phone and scan again.", "Voix, photos et musiques non reçues. Mettez AfirmaFlow à jour et scannez à nouveau.", "未收到语音、照片和音乐。请在手机上更新 AfirmaFlow 后重新扫描。", "Suas vozes, fotos e músicas não chegaram. Atualize o AfirmaFlow no celular e escaneie de novo."],
+    voiceHelp: ["Elige una lista y ponle voz a cada frase: graba aquí con el micrófono o sube un audio.", "Pick a list and give each phrase a voice: record here or upload an audio file.", "Choisissez une liste et donnez une voix à chaque phrase : enregistrez ici ou envoyez un fichier audio.", "选择一个列表，为每一句添加声音：在这里录音或上传音频。", "Escolha uma lista e dê voz a cada frase: grave aqui ou envie um áudio."],
+    record: ["Grabar", "Record", "Enregistrer", "录音", "Gravar"],
+    stop: ["Detener", "Stop", "Arrêter", "停止", "Parar"],
+    upload: ["Subir audio", "Upload audio", "Envoyer un audio", "上传音频", "Enviar áudio"],
+    listen: ["Escuchar", "Listen", "Écouter", "试听", "Ouvir"],
+    remove: ["Quitar", "Remove", "Retirer", "移除", "Remover"],
+    hasVoice: ["Con tu voz", "Your voice", "Avec votre voix", "已录音", "Com sua voz"],
+    pending: ["Por enviar", "Not sent yet", "À envoyer", "待发送", "A enviar"],
+    appRecs: ["Grabaciones de las categorías de la app", "Recordings from the app’s categories", "Enregistrements des catégories de l’appli", "应用内置类别的录音", "Gravações das categorias do app"],
+    rec: ["Grabación", "Recording", "Enregistrement", "录音", "Gravação"],
+    noMic: ["No se pudo usar el micrófono.", "Couldn’t use the microphone.", "Impossible d’utiliser le micro.", "无法使用麦克风。", "Não foi possível usar o microfone."],
+    audioBig: ["Ese audio es muy grande (máximo 3 MB).", "That audio is too big (3 MB maximum).", "Audio trop volumineux (3 Mo maximum).", "音频过大（最大 3 MB）。", "Esse áudio é grande demais (máximo 3 MB)."],
+    photoHelp: ["Las fotos de tu Vision Board. Arrastra imágenes aquí o búscalas.", "Your Vision Board photos. Drag images here or browse.", "Les photos de votre Vision Board. Glissez des images ici ou parcourez.", "你的愿景板照片。把图片拖到这里或浏览选择。", "As fotos do seu Vision Board. Arraste imagens aqui ou procure."],
+    addPhotos: ["Agregar fotos", "Add photos", "Ajouter des photos", "添加照片", "Adicionar fotos"],
+    noPhotos: ["Todavía no tienes fotos.", "No photos yet.", "Pas encore de photos.", "还没有照片。", "Ainda não há fotos."],
+    musicHelp: ["Tus canciones. Sube solo música que tengas derecho a usar; es para tu uso personal. Máximo 10 MB cada una.", "Your songs. Only add music you have the right to use; it’s for your personal use. 10 MB maximum each.", "Vos morceaux. N’ajoutez que de la musique que vous avez le droit d’utiliser, pour votre usage personnel. 10 Mo maximum chacun.", "你的歌曲。请只添加你有权使用的音乐，仅供个人使用。每首最大 10 MB。", "Suas músicas. Envie só o que você tem direito de usar; é para uso pessoal. Máximo 10 MB cada."],
+    addSongs: ["Agregar canciones", "Add songs", "Ajouter des morceaux", "添加歌曲", "Adicionar músicas"],
+    noSongs: ["Todavía no tienes canciones propias.", "No songs of your own yet.", "Pas encore de morceaux.", "还没有自己的歌曲。", "Ainda não há músicas suas."],
+    songBad: ["Alguna canción no entró: máximo 10 MB.", "A song wasn’t added: 10 MB maximum.", "Un morceau n’a pas été ajouté : 10 Mo maximum.", "有歌曲未添加：最大 10 MB。", "Uma música não entrou: máximo 10 MB."],
+    loop: ["Repetir", "Loop", "En boucle", "循环", "Repetir"],
+    once: ["1 vez", "Once", "1 fois", "播放一次", "1 vez"],
+    full: ["No cabe tanto de una vez. Envía menos cosas.", "Too much at once. Send fewer things.", "Trop de contenu à la fois. Envoyez-en moins.", "一次内容过多，请少发一些。", "É muita coisa de uma vez. Envie menos."],
+    sending: ["Enviando…", "Sending…", "Envoi…", "正在发送…", "Enviando…"],
+    catsHelp: ["Lo que ves en el Inicio de tu teléfono. Cambia el orden, oculta lo que no uses y edita las frases.", "What you see on your phone’s Home screen. Reorder, hide what you don’t use and edit the phrases.", "Ce que vous voyez à l’accueil du téléphone. Réordonnez, masquez et modifiez les phrases.", "手机首页上显示的内容。可以调整顺序、隐藏不用的类别、修改句子。", "O que aparece no Início do telefone. Mude a ordem, oculte o que não usa e edite as frases."],
+    newCat: ["Crear categoría", "Create category", "Créer une catégorie", "创建类别", "Criar categoria"],
+    catName: ["Nombre", "Name", "Nom", "名称", "Nome"],
+    mixHint: ["Marca las categorías o listas que se juntan (mínimo 2).", "Tick the categories or lists to combine (at least 2).", "Cochez les catégories ou listes à réunir (au moins 2).", "勾选要合并的类别或列表（至少 2 个）。", "Marque as categorias ou listas que se unem (mínimo 2)."],
+    mine: ["Creada por ti", "Made by you", "Créée par vous", "你创建的", "Criada por você"],
+    hiddenTag: ["Oculta", "Hidden", "Masquée", "已隐藏", "Oculta"],
+    hide: ["Ocultar", "Hide", "Masquer", "隐藏", "Ocultar"],
+    show: ["Mostrar", "Show", "Afficher", "显示", "Mostrar"],
+    phrasesBtn: ["Frases", "Phrases", "Phrases", "句子", "Frases"],
+    editBtn: ["Editar", "Edit", "Modifier", "编辑", "Editar"],
+    close: ["Cerrar", "Close", "Fermer", "收起", "Fechar"],
+    restore: ["Recuperar", "Restore", "Récupérer", "恢复", "Recuperar"],
+    search: ["Buscar…", "Search…", "Rechercher…", "搜索…", "Buscar…"],
+    up: ["Subir", "Move up", "Monter", "上移", "Subir"],
+    down: ["Bajar", "Move down", "Descendre", "下移", "Descer"],
+    boardsTitle: ["Mis Vision Boards", "My Vision Boards", "Mes Vision Boards", "我的愿景板", "Meus Vision Boards"],
+    newBoard: ["Nuevo Vision Board", "New Vision Board", "Nouveau Vision Board", "新建愿景板", "Novo Vision Board"],
+    noBoards: ["Todavía no has guardado ningún Vision Board.", "You haven’t saved any Vision Board yet.", "Aucun Vision Board enregistré.", "还没有保存愿景板。", "Você ainda não salvou nenhum Vision Board."],
+    myPhotos: ["Mis fotos", "My photos", "Mes photos", "我的照片", "Minhas fotos"],
+    pickPhotos: ["Elegir fotos", "Choose photos", "Choisir les photos", "选择照片", "Escolher fotos"],
+    pickCats: ["Elegir frases", "Choose phrases", "Choisir les phrases", "选择句子来源", "Escolher frases"],
+    speed: ["Velocidad", "Speed", "Vitesse", "速度", "Velocidade"],
+    slow: ["Lenta", "Slow", "Lente", "慢", "Lenta"],
+    normal: ["Normal", "Normal", "Normale", "正常", "Normal"],
+    fast: ["Rápida", "Fast", "Rapide", "快", "Rápida"],
+    flash: ["Flash", "Flash", "Flash", "闪现", "Flash"],
+    time: ["Duración", "Duration", "Durée", "时长", "Duração"],
+    music: ["Música", "Music", "Musique", "音乐", "Música"],
+    boardsFull: ["Puedes tener hasta 10 Vision Boards.", "You can have up to 10 Vision Boards.", "10 Vision Boards maximum.", "最多 10 个愿景板。", "Você pode ter até 10 Vision Boards."]
+  });
+  var CHUNK = 500 * 1024, SONG_MAX = 10 * 1024 * 1024, AUDIO_MAX = 3 * 1024 * 1024;
+  var tab = "lists", media = null, mediaState = "", voiceList = 0, recording = null, player = null;
+  var norm2 = function (s) { return String(s || "").trim().replace(/\s+/g, " ").toLowerCase(); };
+  var pcId = function () { return "pc" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
+
+  function putBlob(name, value) {
+    return seal(conn.key, value).then(function (data) {
+      var parts = Math.ceil(data.length / CHUNK), i = 0;
+      return (function next() {
+        if (i >= parts) return parts;
+        var n = i++;
+        return call("put", conn.id, data.slice(n * CHUNK, (n + 1) * CHUNK), name + "_" + n).then(next);
+      })();
+    });
+  }
+  function getBlob(k, name, parts) {
+    var data = "", i = 0;
+    return (function next() {
+      if (i >= parts) return open(k.key, data);
+      return call("get", k.id, undefined, name + "_" + (i++)).then(function (r) { if (!r.data) throw new Error("netErr"); data += r.data; return next(); });
+    })();
+  }
+  // El teléfono sube sus voces y fotos después de conectar: se espera a la cabecera «h».
+  function loadMedia(k) {
+    media = null; mediaState = "bringing"; paintTabs(); renderMedia();
+    var born = Date.now();
+    (function ask() {
+      if (conn !== k) return;
+      var again = function () { if (Date.now() - born > 120000) { mediaState = "oldApp"; renderMedia(); } else setTimeout(ask, 2500); };
+      call("get", k.id, undefined, "h_0").then(function (r) {
+        if (!r.data) return again();
+        return open(k.key, r.data).then(function (h) { return getBlob(k, "m", h.parts); }).then(function (m) {
+          media = {
+            photos: m.photos || [], recs: m.recs || [], songs: m.songs || [],
+            photosAdd: [], photosDel: [], recsAdd: [], recsDel: [], songsAdd: [], songsDel: [], songsOnce: {},
+            cats: m.cats || [], mixes: m.mixes || [], order: m.order || [], hidden: m.hidden || [], edited: m.edited || {},
+            deleted: m.deleted || [], boards: m.boards || [], tracks: m.tracks || [], phrases: {}, touched: {}
+          };
+          mediaState = ""; paintTabs(); renderMedia();
+        });
+      }).catch(again);
+    })();
+  }
+  // Sube lo nuevo (una sola vez) y devuelve lo que el teléfono tiene que hacer.
+  function sendMedia() {
+    if (!media) return Promise.resolve(undefined);
+    var queue = [];
+    media.photosAdd.forEach(function (p) { queue.push([p, { url: p.url }]); });
+    media.recsAdd.forEach(function (r) { queue.push([r, { b64: r.b64, mime: r.mime, ms: r.ms }]); });
+    media.songsAdd.forEach(function (s) { queue.push([s, { b64: s.b64, mime: s.mime, name: s.name }]); });
+    return queue.reduce(function (chain, q) {
+      return chain.then(function () { if (q[0].parts) return; return putBlob(q[0].id, q[1]).then(function (n) { q[0].parts = n; }); });
+    }, Promise.resolve()).then(function () {
+      return {
+        photosAdd: media.photosAdd.map(function (p) { return { id: p.id, parts: p.parts }; }),
+        photosDel: media.photosDel,
+        recsAdd: media.recsAdd.map(function (r) { return { id: r.id, parts: r.parts, phrase: r.phrase }; }),
+        recsDel: media.recsDel,
+        songsAdd: media.songsAdd.map(function (s) { return { id: s.id, parts: s.parts }; }),
+        songsDel: media.songsDel,
+        songsOnce: media.songsOnce,
+        home: {
+          phrases: media.phrases,
+          hidden: media.touched.hidden ? media.hidden : undefined,
+          order: media.touched.order ? media.order : undefined,
+          mixes: media.touched.mixes ? media.mixes.filter(function (x) { return x.name.trim() && x.sources.length; }) : undefined,
+          boards: media.touched.boards ? media.boards.filter(function (x) { return x.name.trim(); }) : undefined
+        }
+      };
+    });
+  }
+  function changed() { markDirty(); paintTabs(); renderMedia(); }
+
+  function paintTabs() {
+    var counts = {
+      lists: state ? state.length : 0,
+      cats: media ? media.cats.length + media.mixes.length : "",
+      voices: media ? media.recs.filter(function (r) { return media.recsDel.indexOf(r.k) < 0; }).length + media.recsAdd.length : "",
+      photos: media ? media.boards.length : "",
+      music: media ? media.songs.length - media.songsDel.length + media.songsAdd.length : ""
+    };
+    document.querySelectorAll("[data-tab]").forEach(function (b) {
+      var k = b.getAttribute("data-tab");
+      b.classList.toggle("on", k === tab); b.setAttribute("aria-selected", k === tab);
+      b.querySelector("small").textContent = counts[k];
+    });
+    $("app").classList.toggle("other-tab", tab !== "lists");
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function button(text, fn, cls) { var b = el("button", "ed-btn " + (cls || ""), text); b.type = "button"; b.onclick = fn; return b; }
+  function playSrc(src) { if (player) player.pause(); player = new Audio(src); player.play().catch(function () {}); }
+  function toB64(blob) {
+    return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(",")[1] || ""); }; r.onerror = no; r.readAsDataURL(blob); });
+  }
+  function playRec(rec) {
+    getBlob(conn, rec.file, rec.parts).then(function (d) { playSrc("data:" + d.mime + ";base64," + d.b64); }).catch(function () { say(tx("netErr")); });
+  }
+
+  // ----- Categorías -----
+  var openCat = "", openBoard = "";
+  function phraseValue(o) {
+    if (o in media.phrases) return media.phrases[o] === null ? null : media.phrases[o] || o;
+    return media.deleted.indexOf(o) >= 0 ? null : media.edited[o] || o;
+  }
+  function touch(what) { media.touched[what] = true; markDirty(); paintTabs(); }
+  function input(value, onchange, placeholder) {
+    var i = el("input", "md-input"); i.value = value; i.placeholder = placeholder || ""; i.onchange = function () { onchange(i.value); }; return i;
+  }
+  // Las fuentes de una categoría creada o de un Vision Board: categorías de la app, listas y categorías propias.
+  function sources(withMixes) {
+    return media.cats.map(function (c) { return { id: c.id, name: c.name }; })
+      .concat(state.map(function (l) { return { id: l.id, name: l.name }; }))
+      .concat(withMixes ? media.mixes.map(function (m) { return { id: m.id, name: m.name }; }) : []);
+  }
+  function checks(all, chosen, onchange) {
+    var box = el("div", "md-checks");
+    all.forEach(function (s) {
+      var lab = el("label"), c = el("input"); c.type = "checkbox"; c.checked = chosen.indexOf(s.id) >= 0;
+      c.onchange = function () { var at = chosen.indexOf(s.id); if (c.checked && at < 0) chosen.push(s.id); else if (!c.checked && at >= 0) chosen.splice(at, 1); onchange(); };
+      lab.appendChild(c); lab.appendChild(el("span", "", s.name)); box.appendChild(lab);
+    });
+    return box;
+  }
+  function renderCats(box) {
+    box.appendChild(el("p", "ed-muted", tx("catsHelp")));
+    box.appendChild(button("+ " + tx("newCat"), function () {
+      if (media.mixes.length >= 12) return;
+      var n = 1; while (media.mixes.some(function (m) { return m.id === "cl_" + (9000 + n); })) n++;
+      var mix = { id: "cl_" + (9000 + n), name: tx("newCat"), icon: "🎨", sources: [] };
+      media.mixes.push(mix); media.order.unshift(mix.id); openCat = mix.id; media.touched.order = true; touch("mixes"); renderMedia();
+    }, "pri big"));
+    var known = {};
+    media.cats.forEach(function (c) { known[c.id] = { cat: c }; });
+    media.mixes.forEach(function (m) { known[m.id] = { mix: m }; });
+    Object.keys(known).forEach(function (id) { if (media.order.indexOf(id) < 0) media.order.push(id); });
+    var ids = media.order.filter(function (id) { return known[id]; });
+    ids.forEach(function (id, at) {
+      var cat = known[id].cat, mix = known[id].mix, off = media.hidden.indexOf(id) >= 0;
+      var wrap = el("div", "md-box"), row = el("div", "md-row" + (off ? " md-off" : ""));
+      function move(step) {
+        var a = media.order.indexOf(id), z = media.order.indexOf(ids[at + step]);
+        media.order[a] = ids[at + step]; media.order[z] = id; touch("order"); renderMedia();
+      }
+      var up = button("▲", function () { move(-1); }); up.title = tx("up"); up.disabled = at === 0;
+      var down = button("▼", function () { move(1); }); down.title = tx("down"); down.disabled = at === ids.length - 1;
+      row.appendChild(up); row.appendChild(down);
+      var name = el("div", "md-text", (cat || mix).name);
+      if (mix) name.appendChild(el("em", "md-tag", tx("mine")));
+      if (off) name.appendChild(el("em", "md-tag wait", tx("hiddenTag")));
+      row.appendChild(name);
+      row.appendChild(button(off ? tx("show") : tx("hide"), function () {
+        if (off) media.hidden.splice(media.hidden.indexOf(id), 1); else media.hidden.push(id);
+        touch("hidden"); renderMedia();
+      }));
+      row.appendChild(button(openCat === id ? tx("close") : tx(cat ? "phrasesBtn" : "editBtn"), function () { openCat = openCat === id ? "" : id; renderMedia(); }));
+      if (mix) row.appendChild(button(tx("remove"), function () { media.mixes.splice(media.mixes.indexOf(mix), 1); touch("mixes"); renderMedia(); }, "danger"));
+      wrap.appendChild(row);
+      if (openCat === id && mix) {
+        wrap.appendChild(input(mix.name, function (v) { mix.name = v.slice(0, 40); touch("mixes"); }, tx("catName")));
+        wrap.appendChild(el("p", "ed-muted", tx("mixHint")));
+        wrap.appendChild(checks(sources(false), mix.sources, function () { touch("mixes"); }));
+      }
+      if (openCat === id && cat) renderPhrases(wrap, cat);
+      box.appendChild(wrap);
+    });
+  }
+  function renderPhrases(wrap, cat) {
+    var find = input("", function () {}, tx("search")), list = el("div");
+    function paint() {
+      list.innerHTML = "";
+      var q = norm2(find.value);
+      cat.phrases.forEach(function (o) {
+        var v = phraseValue(o);
+        if (q && norm2(v === null ? o : v).indexOf(q) < 0) return;
+        var row = el("div", "md-row" + (v === null ? " md-off" : ""));
+        if (v === null) {
+          row.appendChild(el("div", "md-text", o));
+          row.appendChild(button(tx("restore"), function () { media.phrases[o] = ""; markDirty(); paint(); }));
+        } else {
+          row.appendChild(input(v, function (t) { media.phrases[o] = t.trim() === o ? "" : t.trim(); markDirty(); }));
+          row.appendChild(button(tx("remove"), function () { media.phrases[o] = null; markDirty(); paint(); }, "danger"));
+        }
+        list.appendChild(row);
+      });
+    }
+    find.oninput = paint; paint();
+    wrap.appendChild(find); wrap.appendChild(list);
+  }
+
+  // ----- Vision Boards guardados -----
+  function photoList() {
+    return media.photos.filter(function (p) { return media.photosDel.indexOf(p.id) < 0; }).map(function (p) { return { id: p.id, src: p.thumb, g: p.g !== false }; })
+      .concat(media.photosAdd.map(function (p) { return { id: "vb_" + p.id, src: p.url, g: true }; }));
+  }
+  function select(options, value, onchange) {
+    var s = el("select", "ed-lang");
+    options.forEach(function (o) { var x = el("option", "", o[1]); x.value = o[0]; s.appendChild(x); });
+    s.value = value; s.onchange = function () { onchange(s.value); }; return s;
+  }
+  function renderBoards(box) {
+    box.appendChild(el("h3", "md-h", tx("boardsTitle")));
+    box.appendChild(button("+ " + tx("newBoard"), function () {
+      if (media.boards.length >= 10) { say(tx("boardsFull")); return; }
+      var board = { id: "vbfav_" + pcId(), name: tx("newBoard"), speed: "normal", duration: 5, customDuration: 7, trackId: "963", selectedCatIds: [], voiceEnabled: true, affirmInterval: 3.5, customAffirmInterval: 7, photos: [], createdAt: Date.now() };
+      media.boards.unshift(board); openBoard = board.id; touch("boards"); renderMedia();
+    }, "pri big"));
+    if (!media.boards.length) box.appendChild(el("p", "ed-muted", tx("noBoards")));
+    var photos = photoList();
+    media.boards.forEach(function (bd) {
+      var wrap = el("div", "md-box"), row = el("div", "md-row");
+      row.appendChild(input(bd.name, function (v) { bd.name = v.slice(0, 40); touch("boards"); }, tx("catName")));
+      row.appendChild(button(openBoard === bd.id ? tx("close") : tx("editBtn"), function () { openBoard = openBoard === bd.id ? "" : bd.id; renderMedia(); }));
+      row.appendChild(button(tx("remove"), function () { media.boards.splice(media.boards.indexOf(bd), 1); touch("boards"); renderMedia(); }, "danger"));
+      wrap.appendChild(row);
+      var thumbs = el("div", "md-thumbs");
+      if (openBoard === bd.id) {
+        wrap.appendChild(el("p", "ed-muted", tx("pickPhotos")));
+        photos.forEach(function (p) {
+          var on = bd.photos.indexOf(p.id) >= 0, t = el("button", on ? "on" : ""), img = el("img"); t.type = "button"; t.setAttribute("aria-pressed", on); img.src = p.src; img.alt = ""; t.appendChild(img);
+          t.onclick = function () { if (on) bd.photos.splice(bd.photos.indexOf(p.id), 1); else bd.photos.push(p.id); touch("boards"); renderMedia(); };
+          thumbs.appendChild(t);
+        });
+      } else {
+        bd.photos.forEach(function (id) { var p = photos.filter(function (x) { return x.id === id; })[0]; if (p) { var img = el("img"); img.src = p.src; img.alt = ""; thumbs.appendChild(img); } });
+      }
+      wrap.appendChild(thumbs);
+      if (openBoard === bd.id) {
+        var opts = el("div", "md-row");
+        opts.appendChild(el("span", "", tx("speed")));
+        opts.appendChild(select(["slow", "normal", "fast", "flash"].map(function (k) { return [k, tx(k)]; }), bd.speed, function (v) { bd.speed = v; touch("boards"); }));
+        opts.appendChild(el("span", "", tx("time")));
+        var mins = [[1, "1 min"], [3, "3 min"], [5, "5 min"], [10, "10 min"], [0, "∞"]];
+        if (bd.duration === -1) mins.push([-1, bd.customDuration + " min"]);
+        opts.appendChild(select(mins, bd.duration, function (v) { bd.duration = +v; touch("boards"); }));
+        opts.appendChild(el("span", "", tx("music")));
+        opts.appendChild(select(media.tracks.map(function (t) { return [t.id, t.label]; }), bd.trackId, function (v) { bd.trackId = v; touch("boards"); }));
+        wrap.appendChild(opts);
+        wrap.appendChild(el("p", "ed-muted", tx("pickCats")));
+        wrap.appendChild(checks(sources(true), bd.selectedCatIds, function () { touch("boards"); }));
+      }
+      box.appendChild(wrap);
+    });
+  }
+
+  // ----- Voces -----
+  function phoneRec(phrase) {
+    var n = norm2(phrase);
+    return media.recs.filter(function (r) { return r.text && norm2(r.text) === n && media.recsDel.indexOf(r.k) < 0; })[0];
+  }
+  function newRec(phrase) { var n = norm2(phrase); return media.recsAdd.filter(function (r) { return norm2(r.phrase) === n; })[0]; }
+  function setRec(phrase, blob, ms) {
+    if (blob.size > AUDIO_MAX) { say(tx("audioBig")); return; }
+    toB64(blob).then(function (b) {
+      media.recsAdd = media.recsAdd.filter(function (r) { return norm2(r.phrase) !== norm2(phrase); });
+      media.recsAdd.push({ id: pcId(), phrase: phrase.trim(), b64: b, mime: blob.type || "audio/webm", ms: ms });
+      say(""); changed();
+    });
+  }
+  function toggleRecord(phrase) {
+    if (recording) { var same = recording.phrase === phrase; recording.mr.stop(); if (same) return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { say(tx("noMic")); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var mr = new MediaRecorder(stream), bits = [], t0 = Date.now();
+      var timer = setTimeout(function () { if (mr.state !== "inactive") mr.stop(); }, 60000);
+      mr.ondataavailable = function (e) { if (e.data.size) bits.push(e.data); };
+      mr.onstop = function () {
+        clearTimeout(timer); stream.getTracks().forEach(function (t) { t.stop(); }); recording = null;
+        setRec(phrase, new Blob(bits, { type: mr.mimeType.split(";")[0] || "audio/webm" }), Date.now() - t0); renderMedia();
+      };
+      recording = { mr: mr, phrase: phrase }; mr.start(); renderMedia();
+    }, function () { say(tx("noMic")); });
+  }
+  function renderVoices(box) {
+    box.appendChild(el("p", "ed-muted", tx("voiceHelp")));
+    var pick = el("select", "ed-lang ed-pick");
+    var groups = state.map(function (l) { return { name: l.name, phrases: l.phrases }; })
+      .concat(media.cats.map(function (c) { return { name: c.name, phrases: c.phrases.map(phraseValue).filter(function (v) { return v !== null; }) }; }));
+    var voiced = {};
+    media.recs.forEach(function (r) { if (r.text && media.recsDel.indexOf(r.k) < 0) voiced[norm2(r.text)] = 1; });
+    media.recsAdd.forEach(function (r) { voiced[norm2(r.phrase)] = 1; });
+    groups.forEach(function (g, i) {
+      var n = g.phrases.filter(function (x) { return voiced[norm2(x)]; }).length;
+      var o = el("option", "", g.name + (n ? "  (" + n + ")" : "")); o.value = i; pick.appendChild(o);
+    });
+    voiceList = Math.max(0, Math.min(voiceList, groups.length - 1)); pick.value = voiceList;
+    pick.onchange = function () { voiceList = +this.value; renderMedia(); };
+    box.appendChild(pick);
+    (groups[voiceList] ? groups[voiceList].phrases : []).filter(function (p) { return p.trim(); }).forEach(function (phrase) {
+      var old = phoneRec(phrase), add = newRec(phrase), row = el("div", "md-row");
+      var txt = el("div", "md-text"); txt.appendChild(el("span", "", phrase));
+      if (add) txt.appendChild(el("em", "md-tag wait", tx("pending"))); else if (old) txt.appendChild(el("em", "md-tag", tx("hasVoice")));
+      row.appendChild(txt);
+      if (add) row.appendChild(button("▶ " + tx("listen"), function () { playSrc("data:" + add.mime + ";base64," + add.b64); }));
+      else if (old) row.appendChild(button("▶ " + tx("listen"), function () { playRec(old); }));
+      var on = recording && recording.phrase === phrase;
+      row.appendChild(button(on ? "■ " + tx("stop") : "● " + tx("record"), function () { toggleRecord(phrase); }, on ? "pri" : ""));
+      var file = el("input", "ed-hide"); file.type = "file"; file.accept = "audio/*";
+      file.onchange = function () { if (this.files[0]) setRec(phrase, this.files[0], 0); };
+      row.appendChild(button(tx("upload"), function () { file.click(); })); row.appendChild(file);
+      if (add || old) row.appendChild(button(tx("remove"), function () {
+        if (add) media.recsAdd.splice(media.recsAdd.indexOf(add), 1); else media.recsDel.push(old.k);
+        changed();
+      }, "danger"));
+      box.appendChild(row);
+    });
+    var app = media.recs.filter(function (r) { return !r.text && media.recsDel.indexOf(r.k) < 0; });
+    if (app.length) {
+      box.appendChild(el("h3", "md-h", tx("appRecs")));
+      app.forEach(function (r, i) {
+        var row = el("div", "md-row"); row.appendChild(el("div", "md-text", tx("rec") + " " + (i + 1)));
+        row.appendChild(button("▶ " + tx("listen"), function () { playRec(r); }));
+        row.appendChild(button(tx("remove"), function () { media.recsDel.push(r.k); changed(); }, "danger"));
+        box.appendChild(row);
+      });
+    }
+  }
+
+  // ----- Fotos -----
+  function shrink(file) {
+    return new Promise(function (ok, no) {
+      var img = new Image(), src = URL.createObjectURL(file);
+      img.onload = function () {
+        var r = Math.min(1080 / img.width, 1920 / img.height, 1), c = document.createElement("canvas");
+        c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(src); ok(c.toDataURL("image/jpeg", 0.85));
+      };
+      img.onerror = no; img.src = src;
+    });
+  }
+  function addPhotos(files) {
+    Array.prototype.slice.call(files).filter(function (f) { return /^image\//.test(f.type); }).reduce(function (chain, f) {
+      return chain.then(function () { return shrink(f).then(function (url) { media.photosAdd.push({ id: pcId(), url: url }); changed(); }, function () {}); });
+    }, Promise.resolve());
+  }
+  function renderPhotos(box) {
+    renderBoards(box);
+    box.appendChild(el("h3", "md-h", tx("myPhotos")));
+    box.appendChild(el("p", "ed-muted", tx("photoHelp")));
+    var file = el("input", "ed-hide"); file.type = "file"; file.accept = "image/*"; file.multiple = true;
+    file.onchange = function () { addPhotos(this.files); };
+    box.appendChild(button("+ " + tx("addPhotos"), function () { file.click(); }, "pri big")); box.appendChild(file);
+    var grid = el("div", "md-grid");
+    var items = media.photos.filter(function (p) { return p.g !== false && media.photosDel.indexOf(p.id) < 0; }).map(function (p) { return { src: p.thumb, del: function () { media.photosDel.push(p.id); } }; })
+      .concat(media.photosAdd.map(function (p) { return { src: p.url, wait: true, del: function () { media.photosAdd.splice(media.photosAdd.indexOf(p), 1); } }; }));
+    items.forEach(function (it) {
+      var cell = el("div", "md-photo"), img = el("img"); img.src = it.src; img.alt = ""; cell.appendChild(img);
+      if (it.wait) cell.appendChild(el("em", "md-tag wait", tx("pending")));
+      var x = button("✕", function () { it.del(); changed(); }, "md-x"); x.title = tx("remove"); cell.appendChild(x);
+      grid.appendChild(cell);
+    });
+    if (!items.length) grid.appendChild(el("p", "ed-muted", tx("noPhotos")));
+    box.appendChild(grid);
+  }
+
+  // ----- Música -----
+  function addSongs(files) {
+    var bad = false;
+    Array.prototype.slice.call(files).reduce(function (chain, f) {
+      return chain.then(function () {
+        if (f.size > SONG_MAX || !(/^audio\//.test(f.type) || /\.(mp3|m4a|aac|ogg|wav|flac)$/i.test(f.name))) { bad = true; return; }
+        return toB64(f).then(function (b) { media.songsAdd.push({ id: pcId(), name: f.name, mime: f.type, b64: b }); changed(); });
+      });
+    }, Promise.resolve()).then(function () { say(bad ? tx("songBad") : ""); });
+  }
+  function renderMusic(box) {
+    box.appendChild(el("p", "ed-muted", tx("musicHelp")));
+    var file = el("input", "ed-hide"); file.type = "file"; file.accept = "audio/*"; file.multiple = true;
+    file.onchange = function () { addSongs(this.files); };
+    box.appendChild(button("+ " + tx("addSongs"), function () { file.click(); }, "pri big")); box.appendChild(file);
+    var phone = media.songs.filter(function (s) { return media.songsDel.indexOf(s.id) < 0; });
+    phone.forEach(function (s) {
+      var row = el("div", "md-row"); row.appendChild(el("div", "md-text", s.name));
+      var once = s.id in media.songsOnce ? media.songsOnce[s.id] : !!s.once;
+      row.appendChild(button(once ? tx("once") : "⟳ " + tx("loop"), function () { media.songsOnce[s.id] = !once; changed(); }));
+      row.appendChild(button(tx("remove"), function () { media.songsDel.push(s.id); changed(); }, "danger"));
+      box.appendChild(row);
+    });
+    media.songsAdd.forEach(function (s) {
+      var row = el("div", "md-row"), txt = el("div", "md-text");
+      txt.appendChild(el("span", "", s.name)); txt.appendChild(el("em", "md-tag wait", tx("pending"))); row.appendChild(txt);
+      row.appendChild(button("▶ " + tx("listen"), function () { playSrc("data:" + (s.mime || "audio/mpeg") + ";base64," + s.b64); }));
+      row.appendChild(button(tx("remove"), function () { media.songsAdd.splice(media.songsAdd.indexOf(s), 1); changed(); }, "danger"));
+      box.appendChild(row);
+    });
+    if (!phone.length && !media.songsAdd.length) box.appendChild(el("p", "ed-muted", tx("noSongs")));
+  }
+
+  function renderMedia() {
+    var box = $("media"), grid = document.querySelector(".ed-grid");
+    grid.classList.toggle("ed-hide", tab !== "lists"); box.classList.toggle("ed-hide", tab === "lists");
+    box.innerHTML = "";
+    if (tab === "lists" || !state) return;
+    if (!media) { box.appendChild(el("p", "ed-big", tx(mediaState || "bringing"))); return; }
+    ({ cats: renderCats, voices: renderVoices, photos: renderPhotos, music: renderMusic })[tab](box);
+  }
+  document.querySelectorAll("[data-tab]").forEach(function (b) {
+    b.onclick = function () { tab = b.getAttribute("data-tab"); say(""); paintTabs(); renderMedia(); if (tab === "lists" && state) renderAll(); };
+  });
+  $("media").addEventListener("dragover", function (e) { if (tab === "photos" || tab === "music") e.preventDefault(); });
+  $("media").addEventListener("drop", function (e) {
+    if (!media || (tab !== "photos" && tab !== "music")) return;
+    e.preventDefault(); (tab === "photos" ? addPhotos : addSongs)(e.dataTransfer.files);
+  });
 
   // ---------- Conexión ----------
   // La página inventa el código y lo enseña en un QR; el teléfono lo escanea y
@@ -724,7 +1230,7 @@
       conn = k; state = lists; original = (p.lists || []).map(function (l) { return String(l.id); });
       undoStack = []; redoStack = []; sel = 0; dirty = false;
       try { history.replaceState(null, "", location.pathname); } catch (e) {}
-      $("login").classList.add("ed-hide"); $("app").classList.remove("ed-hide"); renderAll(); aiRefresh();
+      $("login").classList.add("ed-hide"); $("app").classList.remove("ed-hide"); renderAll(); aiRefresh(); loadMedia(k);
     });
   }
 
