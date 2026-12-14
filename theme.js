@@ -14,10 +14,10 @@
     if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#0b1628");
   }
 
-  apply(saved());
+  apply(saved() || root.getAttribute("data-default-theme"));
 
   document.addEventListener("DOMContentLoaded", function () {
-    apply(saved());
+    apply(saved() || root.getAttribute("data-default-theme"));
     var nav = document.querySelector(".nav-links");
     var host = nav || document.querySelector("[data-theme-host]");
     if (!host) return;

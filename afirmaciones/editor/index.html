@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-default-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Editor de listas para AfirmaFlow | Opusvolt Labs</title>
   <meta name="description" content="Escribe tus listas de afirmaciones desde el computador y envíalas a tu app AfirmaFlow (Pro)." />
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#0b1628" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://www.opusvoltlabs.com/afirmaciones/editor/" />
   <link rel="icon" type="image/png" href="/favicon.png" />
-  <script src="/theme.js?v=2"></script>
+  <script src="/theme.js?v=3"></script>
   <link rel="stylesheet" href="/site.css?v=4" />
   <style>
     .ed-wrap { padding: 28px 0 60px; }
@@ -158,12 +158,6 @@
     #status { font-size: 1.15rem; margin: 0 0 12px; }
 
     /* Pestañas y lo de voces, fotos y música. */
-    .md-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
-    .md-tabs button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; font: 700 1rem var(--sans); border-radius: 8px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); cursor: pointer; }
-    .md-tabs button.on { background: var(--primary); color: var(--on-primary); border-color: transparent; }
-    .md-tabs small { font-size: .75rem; font-weight: 700; opacity: .7; }
-    @media (max-width: 560px) { .md-tabs { grid-template-columns: repeat(2, 1fr); } }
-    #app.other-tab #aiBtn, #app.other-tab #more, #app.other-tab .ed-tools .ed-adv { display: none !important; }
     #media > p { margin-top: 0; }
     .ed-pick { margin-bottom: 8px; max-width: 100%; }
     .md-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
@@ -186,6 +180,43 @@
     .md-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .md-photo .md-tag { position: absolute; left: 0; bottom: 0; margin: 0; padding: 3px 8px; background: rgba(0,0,0,.65); }
     .md-photo .md-x { position: absolute; top: 6px; right: 6px; min-height: 32px; width: 32px; padding: 0; }
+    /* v4: menú lateral, tarjetas blancas y aire. */
+    :root:not([data-theme="dark"]) body { background: #f4f6fb; }
+    :root:not([data-theme="dark"]) .ed-card { background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.06); }
+    .ed-card, .ed-modal .ed-card { border-radius: 16px; }
+    .ed-btn, .ed-lang, .md-input, .ed-li, .ed-row textarea { border-radius: 10px; }
+    .ed-btn.big { min-height: 46px; }
+    #app:not(.ed-hide) { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 22px; align-items: start; }
+    .ed-side { position: sticky; top: 86px; display: flex; flex-direction: column; gap: 14px; }
+    .ed-main { min-width: 0; }
+    .md-tabs { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 8px; }
+    .md-tabs button { display: flex; align-items: center; justify-content: flex-start; gap: 12px; min-height: 46px; padding: 0 12px; font: 600 .96rem var(--sans); border: 0; border-radius: 10px; background: transparent; color: var(--text); cursor: pointer; text-align: left; }
+    .md-tabs button:hover { background: var(--surface-2); }
+    .md-tabs button.on { background: var(--primary); color: var(--on-primary); }
+    .md-tabs button .ic { width: 19px; height: 19px; }
+    .md-tabs small { margin-left: auto; min-width: 24px; padding: 2px 7px; border-radius: 999px; font-size: .72rem; font-weight: 700; text-align: center; background: rgba(127,127,127,.18); }
+    .md-tabs small:empty { display: none; }
+    .ed-send { display: flex; flex-direction: column; gap: 8px; padding: 14px; }
+    .ed-send #save { width: 100%; }
+    #dirty { margin: 0; text-align: center; white-space: normal; }
+    .ed-link { background: none; border: 0; padding: 4px; color: var(--muted); font: 600 .82rem var(--sans); text-decoration: underline; cursor: pointer; }
+    .ed-net { margin-bottom: 14px; padding: 12px 16px; border-radius: 12px; font-weight: 600; background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+    #app.other-tab #tools { display: none; }
+    #tools .ed-group:first-child { border-right: 0; }
+    .ed-grid { grid-template-columns: 230px minmax(0, 1fr); }
+    .md-box { border-radius: 12px; padding: 8px 14px; margin-top: 10px; transition: border-color .15s, box-shadow .15s; }
+    .md-box:hover { border-color: var(--line-strong); box-shadow: 0 4px 14px rgba(16,24,40,.07); }
+    .md-box > .md-row { padding: 4px 0; }
+    .md-row .ed-btn { min-height: 36px; }
+    @media (max-width: 900px) {
+      #app:not(.ed-hide) { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 120px; }
+      .ed-side { position: static; }
+      .md-tabs { flex-direction: row; overflow-x: auto; }
+      .md-tabs button { flex: none; }
+      .md-tabs small { margin-left: 0; }
+      .ed-send { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; border-radius: 16px 16px 0 0; }
+      .ed-grid { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -210,6 +241,11 @@
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></symbol>
   <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
 </defs></svg>
   <nav class="nav" aria-label="Principal">
     <div class="container nav-inner">
@@ -246,16 +282,24 @@
 
     <!-- Paso 2: editor -->
     <section id="app" class="ed-hide">
-      <div class="md-tabs" role="tablist">
-        <button type="button" role="tab" data-tab="lists"><span data-i="tabLists"></span><small></small></button>
-        <button type="button" role="tab" data-tab="cats"><span data-i="tabCats"></span><small></small></button>
-        <button type="button" role="tab" data-tab="voices"><span data-i="tabVoices"></span><small></small></button>
-        <button type="button" role="tab" data-tab="photos"><span data-i="tabPhotos"></span><small></small></button>
-        <button type="button" role="tab" data-tab="music"><span data-i="tabMusic"></span><small></small></button>
+      <aside class="ed-side">
+      <div class="md-tabs ed-card" role="tablist">
+        <button type="button" role="tab" data-tab="lists"><svg class="ic"><use href="#i-list"/></svg><span data-i="tabLists"></span><small></small></button>
+        <button type="button" role="tab" data-tab="cats"><svg class="ic"><use href="#i-grid"/></svg><span data-i="tabCats"></span><small></small></button>
+        <button type="button" role="tab" data-tab="voices"><svg class="ic"><use href="#i-mic"/></svg><span data-i="tabVoices"></span><small></small></button>
+        <button type="button" role="tab" data-tab="photos"><svg class="ic"><use href="#i-image"/></svg><span data-i="tabPhotos"></span><small></small></button>
+        <button type="button" role="tab" data-tab="music"><svg class="ic"><use href="#i-music"/></svg><span data-i="tabMusic"></span><small></small></button>
       </div>
-      <div class="ed-tools">
+      <div class="ed-send ed-card">
+        <span id="dirty" class="ed-muted"></span>
+        <button id="save" class="ed-btn pri big"><svg class="ic"><use href="#i-send"/></svg><span data-i="save"></span></button>
+        <button id="exit" type="button" class="ed-link" data-i="exit"></button>
+      </div>
+      </aside>
+      <div class="ed-main">
+      <div id="net" class="ed-net ed-hide" role="status"></div>
+      <div class="ed-tools" id="tools">
         <div class="ed-group">
-          <button id="save" class="ed-btn pri big"><svg class="ic"><use href="#i-send"/></svg><span data-i="save"></span></button>
           <button id="aiBtn" class="ed-btn ai big"><svg class="ic"><use href="#i-spark"/></svg><span data-i="ai"></span></button>
         </div>
         <button id="more" class="ed-btn big" aria-expanded="false" data-i="more"></button>
@@ -269,7 +313,6 @@
           <button id="exportJson" class="ed-btn " title="Exportar / Export .json"><svg class="ic"><use href="#i-down"/></svg><span data-i="exportJson"></span></button>
           <input id="importFile" type="file" accept=".txt,.csv,.json" class="ed-hide" />
         </div>
-        <span id="dirty" class="ed-muted" style="align-self:center"></span>
       </div>
       <div id="status" class="ed-status" aria-live="polite"></div>
       <div class="ed-grid">
@@ -293,6 +336,7 @@
         </div>
       </div>
       <div id="media" class="ed-card ed-hide"></div>
+      </div>
     </section>
   </main>
 
@@ -449,9 +493,10 @@
   // ---------- Estado, deshacer/rehacer ----------
   var state = null, conn = null, original = [], sel = 0, dirty = false;
   var undoStack = [], redoStack = [];
+  var editCount = 0, baseState = [], pending = null, draftTimer = null, netKey = "";
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
   function snapshot() { undoStack.push(clone(state)); if (undoStack.length > 100) undoStack.shift(); redoStack = []; markDirty(); }
-  function markDirty() { dirty = true; paintDirty(); }
+  function markDirty() { dirty = true; editCount++; paintDirty(); scheduleDraft(); }
   function paintDirty() { var d = $("dirty"); d.textContent = dirty ? tx("dirty") : tx("clean"); d.className = "ed-muted " + (dirty ? "ed-dirty" : "ed-saved"); $("save").classList.toggle("blink", dirty); }
   function undo() { if (!undoStack.length) return; redoStack.push(clone(state)); state = undoStack.pop(); markDirty(); renderAll(); }
   function redo() { if (!redoStack.length) return; undoStack.push(clone(state)); state = redoStack.pop(); markDirty(); renderAll(); }
@@ -738,8 +783,10 @@
       lists: state.map(function (l) { return { id: l.id, name: l.name.trim() || tx("newName"), phrases: l.phrases.map(function (p) { return p.trim(); }).filter(Boolean) }; }),
       deleted: original.filter(function (id) { return !state.some(function (l) { return l.id === id; }); })
     };
+    var at = editCount, going = media ? media.photosAdd.concat(media.recsAdd, media.songsAdd) : [];
     sendMedia().then(function (m) { payload.media = m; return seal(conn.key, payload); }).then(function (data) { return call("push", conn.id, data); }).then(function () {
-      dirty = false; paintDirty(); say(tx("saved"));
+      going.forEach(function (x) { x.sent = true; }); say(tx("saved"));
+      if (editCount === at) { dirty = false; paintDirty(); dropDraft(); } else saveDraft();
     }).catch(function (e) { say(tx(e.message === "notFound" || e.message === "busy" || e.message === "full" ? e.message : "netErr")); }).then(function () { $("save").disabled = false; });
   }
   $("save").onclick = save;
@@ -753,7 +800,7 @@
     tabPhotos: ["Vision Board", "Vision Board", "Vision Board", "愿景板", "Vision Board"],
     tabMusic: ["Música", "Music", "Musique", "音乐", "Música"],
     bringing: ["Trayendo tus voces, fotos y música…", "Loading your voices, photos and music…", "Chargement de vos voix, photos et musiques…", "正在读取你的语音、照片和音乐…", "Trazendo suas vozes, fotos e músicas…"],
-    oldApp: ["No llegaron tus voces, fotos ni música. Actualiza AfirmaFlow en el teléfono y vuelve a escanear.", "Your voices, photos and music didn’t arrive. Update AfirmaFlow on your phone and scan again.", "Voix, photos et musiques non reçues. Mettez AfirmaFlow à jour et scannez à nouveau.", "未收到语音、照片和音乐。请在手机上更新 AfirmaFlow 后重新扫描。", "Suas vozes, fotos e músicas não chegaram. Atualize o AfirmaFlow no celular e escaneie de novo."],
+    oldApp: ["No llegaron tus voces, fotos ni música. Revisa que el teléfono tenga internet y AfirmaFlow actualizado, y vuelve a escanear.", "Your voices, photos and music didn’t arrive. Check the phone has internet and an up-to-date AfirmaFlow, then scan again.", "Voix, photos et musiques non reçues. Vérifiez qu’il a internet et qu’AfirmaFlow est à jour, puis scannez à nouveau.", "未收到语音、照片和音乐。请确认手机已联网并更新了 AfirmaFlow，然后重新扫描。", "Suas vozes, fotos e músicas não chegaram. Veja se o celular tem internet e o AfirmaFlow atualizado, e escaneie de novo."],
     voiceHelp: ["Elige una lista y ponle voz a cada frase: graba aquí con el micrófono o sube un audio.", "Pick a list and give each phrase a voice: record here or upload an audio file.", "Choisissez une liste et donnez une voix à chaque phrase : enregistrez ici ou envoyez un fichier audio.", "选择一个列表，为每一句添加声音：在这里录音或上传音频。", "Escolha uma lista e dê voz a cada frase: grave aqui ou envie um áudio."],
     record: ["Grabar", "Record", "Enregistrer", "录音", "Gravar"],
     stop: ["Detener", "Stop", "Arrêter", "停止", "Parar"],
@@ -845,7 +892,7 @@
             cats: m.cats || [], mixes: m.mixes || [], order: m.order || [], hidden: m.hidden || [], edited: m.edited || {},
             deleted: m.deleted || [], boards: m.boards || [], tracks: m.tracks || [], phrases: {}, touched: {}
           };
-          mediaState = ""; paintTabs(); renderMedia();
+          mediaState = ""; if (pending) { mergeMedia(pending); say(tx("recovered")); } paintTabs(); renderMedia();
         });
       }).catch(again);
     })();
@@ -1071,12 +1118,12 @@
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       var mr = new MediaRecorder(stream), bits = [], t0 = Date.now();
       var timer = setTimeout(function () { if (mr.state !== "inactive") mr.stop(); }, 60000);
-      mr.ondataavailable = function (e) { if (e.data.size) bits.push(e.data); };
+      mr.ondataavailable = function (e) { if (e.data.size) { bits.push(e.data); saveDraft(); } };
       mr.onstop = function () {
         clearTimeout(timer); stream.getTracks().forEach(function (t) { t.stop(); }); recording = null;
         setRec(phrase, new Blob(bits, { type: mr.mimeType.split(";")[0] || "audio/webm" }), Date.now() - t0); renderMedia();
       };
-      recording = { mr: mr, phrase: phrase }; mr.start(); renderMedia();
+      recording = { mr: mr, phrase: phrase, bits: bits, t0: t0, mime: mr.mimeType.split(";")[0] || "audio/webm" }; mr.start(1000); markDirty(); renderMedia();
     }, function () { say(tx("noMic")); });
   }
   function renderVoices(box) {
@@ -1212,6 +1259,97 @@
     e.preventDefault(); (tab === "photos" ? addPhotos : addSongs)(e.dataTransfer.files);
   });
 
+  // ---------- Borrador: lo que no se ha enviado se guarda en esta computadora ----------
+  Object.assign(T, {
+    offline: ["Sin internet. Puedes seguir trabajando: se guarda en esta computadora y lo envías cuando vuelva.", "No internet. Keep working: it’s saved on this computer and you can send it when you’re back online.", "Pas d’internet. Continuez : tout est enregistré sur cet ordinateur, vous l’enverrez au retour.", "没有网络。可以继续编辑：内容保存在这台电脑上，恢复后再发送。", "Sem internet. Continue: fica salvo neste computador e você envia quando voltar."],
+    online: ["Volvió el internet. Ya puedes enviar.", "You’re back online. You can send now.", "Internet est revenu. Vous pouvez envoyer.", "网络已恢复，可以发送了。", "A internet voltou. Já pode enviar."],
+    recovered: ["Recuperamos lo que no habías enviado.", "We recovered what you hadn’t sent.", "Nous avons récupéré ce que vous n’aviez pas envoyé.", "已恢复你尚未发送的内容。", "Recuperamos o que você não tinha enviado."],
+    rescan: ["Tienes cambios sin enviar guardados. Escanea de nuevo y los recuperamos.", "You have unsent changes saved. Scan again and we’ll bring them back.", "Des changements non envoyés sont enregistrés. Scannez à nouveau pour les retrouver.", "有尚未发送的修改。重新扫描即可恢复。", "Há mudanças não enviadas salvas. Escaneie de novo para recuperá-las."],
+    exit: ["Salir y borrar de esta computadora", "Sign out and erase from this computer", "Quitter et effacer de cet ordinateur", "退出并从这台电脑删除", "Sair e apagar deste computador"],
+    exitAsk: ["Tienes cambios sin enviar y se van a borrar. ¿Salir?", "You have unsent changes that will be erased. Sign out?", "Des changements non envoyés seront effacés. Quitter ?", "尚未发送的修改将被删除。确定退出？", "Há mudanças não enviadas que serão apagadas. Sair?"]
+  });
+  var DRAFT_LIFE = 24 * 60 * 60 * 1000;
+  function idb(mode, run) {
+    return new Promise(function (ok, no) {
+      if (!window.indexedDB) return no();
+      var open_ = indexedDB.open("afirmaflow_editor", 1);
+      open_.onupgradeneeded = function () { open_.result.createObjectStore("d"); };
+      open_.onerror = no;
+      open_.onsuccess = function () {
+        var db = open_.result, tr = db.transaction("d", mode), req = run(tr.objectStore("d"));
+        tr.oncomplete = function () { db.close(); ok(req.result); };
+        tr.onerror = tr.onabort = function () { db.close(); no(); };
+      };
+    });
+  }
+  function saveDraft() {
+    clearTimeout(draftTimer); draftTimer = null;
+    // Con un borrador anterior aún sin recuperar no se escribe encima.
+    if (!conn || !state || !dirty || pending) return;
+    var part = recording && recording.bits.length ? { phrase: recording.phrase, bits: recording.bits.slice(), mime: recording.mime, ms: Date.now() - recording.t0 } : null;
+    idb("readwrite", function (st) { return st.put({ at: Date.now(), code: conn.code, state: state, base: baseState, original: original, sel: sel, media: media, partial: part }, "draft"); }).catch(function () {});
+  }
+  function scheduleDraft() { if (!draftTimer) draftTimer = setTimeout(saveDraft, 500); }
+  function dropDraft() { clearTimeout(draftTimer); draftTimer = null; return idb("readwrite", function (st) { return st.delete("draft"); }).catch(function () {}); }
+  function addPartial(part) {
+    if (!part) return;
+    var blob = new Blob(part.bits, { type: part.mime });
+    setRec(part.phrase, blob, part.ms);
+  }
+  // Con la sesión todavía viva (o sin internet) se vuelve justo donde se estaba.
+  function resume(k, d) {
+    conn = k; state = d.state; baseState = d.base || []; original = d.original || []; sel = Math.min(d.sel || 0, state.length - 1); media = d.media;
+    undoStack = []; redoStack = []; dirty = true; mediaState = "";
+    $("login").classList.add("ed-hide"); $("app").classList.remove("ed-hide"); renderAll(); aiRefresh();
+    if (!media) loadMedia(k); else { paintTabs(); renderMedia(); addPartial(d.partial); }
+    paintDirty(); say(tx("recovered"));
+  }
+  // Sesión nueva (la otra caducó): los cambios pendientes se ponen encima de lo que trae el teléfono.
+  function mergeLists(d) {
+    var baseOf = {}; (d.base || []).forEach(function (l) { baseOf[l.id] = JSON.stringify(l); });
+    var fresh = {}; state.forEach(function (l) { fresh[l.id] = l; });
+    var mine = d.state.map(function (l) { return fresh[l.id] && JSON.stringify(l) === baseOf[l.id] ? fresh[l.id] : l; });
+    var added = state.filter(function (l) { return (d.original || []).indexOf(l.id) < 0 && !d.state.some(function (x) { return x.id === l.id; }); });
+    state = mine.concat(added); sel = 0;
+  }
+  function mergeMedia(d) {
+    var old = d.media;
+    if (old) {
+      ["photosAdd", "recsAdd", "songsAdd"].forEach(function (k) {
+        old[k].forEach(function (x) { if (!x.sent) { delete x.parts; media[k].push(x); } });
+      });
+      ["photosDel", "recsDel", "songsDel"].forEach(function (k) { media[k] = old[k].slice(); });
+      Object.assign(media.phrases, old.phrases); Object.assign(media.songsOnce, old.songsOnce);
+      ["hidden", "order", "mixes", "boards"].forEach(function (k) { if (old.touched[k]) { media[k] = old[k]; media.touched[k] = true; } });
+    }
+    pending = null; addPartial(d.partial); markDirty();
+  }
+  function paintNet() {
+    var box = $("net"); box.textContent = netKey ? tx(netKey) : ""; box.classList.toggle("ed-hide", !netKey);
+  }
+  window.addEventListener("offline", function () { netKey = "offline"; paintNet(); });
+  window.addEventListener("online", function () { netKey = "online"; paintNet(); setTimeout(function () { if (netKey === "online") { netKey = ""; paintNet(); } }, 6000); });
+  window.addEventListener("pagehide", saveDraft);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) saveDraft(); });
+  $("exit").onclick = function () {
+    if (dirty && !window.confirm(tx("exitAsk"))) return;
+    var k = conn; conn = null; dirty = false; pending = null;
+    dropDraft().then(function () { return k && call("close", k.id).catch(function () {}); }).then(function () { location.reload(); });
+  };
+  function start() {
+    if (!navigator.onLine) { netKey = "offline"; paintNet(); }
+    idb("readonly", function (st) { return st.get("draft"); }).then(function (d) {
+      if (!d || Date.now() - d.at > DRAFT_LIFE) { if (d) dropDraft(); return showQr(); }
+      return derive(d.code).then(function (k) {
+        k.code = d.code;
+        return call("pull", k.id).then(function () { resume(k, d); }, function (e) {
+          if (e.message !== "notFound") return resume(k, d);
+          pending = d; showQr();
+        });
+      });
+    }).catch(showQr);
+  }
+
   // ---------- Conexión ----------
   // La página inventa el código y lo enseña en un QR; el teléfono lo escanea y
   // sube sus listas con él. El servidor nunca ve el código.
@@ -1228,7 +1366,8 @@
       lists.forEach(function (l) { if (!l.phrases.length) l.phrases = [""]; });
       stopWaiting();
       conn = k; state = lists; original = (p.lists || []).map(function (l) { return String(l.id); });
-      undoStack = []; redoStack = []; sel = 0; dirty = false;
+      undoStack = []; redoStack = []; sel = 0; dirty = false; baseState = clone(state);
+      if (pending) { mergeLists(pending); if (!pending.media) { var d = pending; pending = null; addPartial(d.partial); markDirty(); } else { dirty = true; } }
       try { history.replaceState(null, "", location.pathname); } catch (e) {}
       $("login").classList.add("ed-hide"); $("app").classList.remove("ed-hide"); renderAll(); aiRefresh(); loadMedia(k);
     });
@@ -1243,11 +1382,12 @@
     stopWaiting();
     var run = waitRun, born = Date.now();
     var code = Array.from(crypto.getRandomValues(new Uint8Array(12)), function (b) { return ALPHABET[b & 31]; }).join("");
-    $("qrNew").classList.add("ed-hide"); $("qrImg").classList.remove("ed-hide"); status("waiting");
+    $("qrNew").classList.add("ed-hide"); $("qrImg").classList.remove("ed-hide"); status(pending ? "rescan" : "waiting");
     window.QRCode.toDataURL("AFIRMAFLOW-PC:" + code, { margin: 1, width: 520, errorCorrectionLevel: "M" }).then(function (url) {
       if (run === waitRun) $("qrImg").src = url;
     });
     derive(code).then(function (k) {
+      k.code = code;
       (function ask() {
         if (run !== waitRun) return;
         if (Date.now() - born > QR_LIFE) { expireQr(); return; }
@@ -1255,7 +1395,7 @@
         if (document.hidden) { again(); return; }
         call("wait", k.id).then(function (r) {
           if (run !== waitRun) return;
-          if (!r.ready) { status("waiting"); again(); return; }
+          if (!r.ready) { status(pending ? "rescan" : "waiting"); again(); return; }
           return load(k).catch(function (e) { status(errKey(e)); again(); });
         }, function (e) { status(errKey(e)); again(); });
       })();
@@ -1266,7 +1406,7 @@
   $("more").onclick = function () { if (toggleMore(this, $("app")) && state) renderRows(); };
 
   applyLang(); state = null;
-  showQr();
+  start();
 })();
 </script>
 </body>
