@@ -247,6 +247,8 @@
     .ed-side-head h3, .ed-side-head .md-input { margin: 0; flex: 1; min-width: 0; }
     #sidePane .ed-icons { margin: 0 0 10px; }
     .ed-desc { width: 100%; font: .95rem var(--sans); padding: 8px 10px; margin-bottom: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+    .ed-typed { margin: 0 0 8px; }
+    .ed-typed b { display: block; font: 700 1.5rem monospace; letter-spacing: .12em; user-select: all; }
   </style>
 </head>
 <body>
@@ -307,6 +309,7 @@
     <section id="login" class="ed-card ed-login">
       <p class="ed-big" data-i="loginHelp"></p>
       <div class="ed-qr"><img id="qrImg" alt="QR" /><button id="qrNew" class="ed-btn pri big ed-hide" data-i="qrNew"></button></div>
+      <p id="codeBox" class="ed-typed ed-hide"><span class="ed-muted" data-i="orCode"></span><b id="codeTxt"></b></p>
       <div id="loginMsg" class="ed-status" aria-live="polite"></div>
     </section>
 
@@ -496,6 +499,7 @@
     newName: ["Nueva lista", "New list", "Nouvelle liste", "新列表", "Nova lista"],
     appCats: ["De la app", "From the app", "De l’appli", "应用自带", "Do app"],
     descPh: ["¿De qué trata? (opcional)", "What is it about? (optional)", "De quoi parle-t-elle ? (facultatif)", "这是关于什么的？（可选）", "Do que se trata? (opcional)"],
+    orCode: ["¿Sin cámara? Escribe este código en la app:", "No camera? Type this code in the app:", "Pas de caméra ? Saisissez ce code dans l'appli :", "没有相机？在应用中输入此代码：", "Sem câmera? Digite este código no app:"],
     homeLbl: ["En Inicio", "On Home", "À l’accueil", "显示在首页", "No Início"],
     emojiLbl: ["Emoji y color", "Emoji and color", "Emoji et couleur", "表情和颜色", "Emoji e cor"],
     joinBtn: ["+ Sumar categoría", "+ Add a category", "+ Ajouter une catégorie", "+ 加入类别", "+ Somar categoria"],
@@ -1543,13 +1547,14 @@
   function stopWaiting() { waitRun++; clearTimeout(waitTimer); }
   function expireQr() {
     stopWaiting();
-    $("qrImg").classList.add("ed-hide"); $("qrNew").classList.remove("ed-hide"); status("");
+    $("qrImg").classList.add("ed-hide"); $("codeBox").classList.add("ed-hide"); $("qrNew").classList.remove("ed-hide"); status("");
   }
   function showQr() {
     stopWaiting();
     var run = waitRun, born = Date.now();
     var code = Array.from(crypto.getRandomValues(new Uint8Array(12)), function (b) { return ALPHABET[b & 31]; }).join("");
     $("qrNew").classList.add("ed-hide"); $("qrImg").classList.remove("ed-hide"); status(pending ? "rescan" : "waiting");
+    $("codeTxt").textContent = code.match(/.{4}/g).join("-"); $("codeBox").classList.remove("ed-hide");
     window.QRCode.toDataURL("AFIRMAFLOW-PC:" + code, { margin: 1, width: 520, errorCorrectionLevel: "M" }).then(function (url) {
       if (run === waitRun) $("qrImg").src = url;
     });
