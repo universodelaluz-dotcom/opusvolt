@@ -209,7 +209,7 @@
     .ed-net { margin-bottom: 14px; padding: 12px 16px; border-radius: 12px; font-weight: 600; background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
     #app.other-tab #tools { display: none; }
     #tools .ed-group:first-child { border-right: 0; }
-    .ed-grid { grid-template-columns: 230px minmax(0, 1fr); }
+    .ed-grid { grid-template-columns: 300px minmax(0, 1fr); }
     .md-box { border-radius: 12px; padding: 8px 14px; margin-top: 10px; transition: border-color .15s, box-shadow .15s; }
     .md-box:hover { border-color: var(--line-strong); box-shadow: 0 4px 14px rgba(16,24,40,.07); }
     .md-box > .md-row { padding: 4px 0; }
@@ -223,6 +223,30 @@
       .ed-send { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; border-radius: 16px 16px 0 0; }
       .ed-grid { grid-template-columns: minmax(0, 1fr); }
     }
+
+    /* Emoji, color y «En Inicio» de cada lista. */
+    .ed-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .ed-head .ed-name { margin: 0; flex: 1; min-width: 0; }
+    .ed-emoji { flex: none; width: 46px; height: 46px; border: 0; border-radius: 10px; font-size: 1.5rem; cursor: pointer; }
+    .ed-home { display: flex; align-items: center; gap: 6px; flex: none; font-weight: 600; font-size: .85rem; cursor: pointer; }
+    .ed-home input { width: 18px; height: 18px; accent-color: var(--primary); }
+    .ed-look { border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-bottom: 12px; }
+    .ed-sw, .ed-icons { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ed-sw button { width: 30px; height: 30px; border: 3px solid transparent; border-radius: 8px; cursor: pointer; }
+    .ed-sw button.on { border-color: var(--text); }
+    .ed-icons { margin-top: 10px; max-height: 180px; overflow: auto; }
+    .ed-icons button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: 1.2rem; cursor: pointer; }
+    .ed-icons button.on { border-color: var(--primary); border-width: 2px; }
+    .ed-li .ed-ico { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 7px; }
+
+    /* Todo en una pantalla: mis listas y, debajo, las categorías de la app. */
+    .ed-sub { margin: 16px 0 6px; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .ed-li.off b, .ed-li.off .ed-ico { opacity: .45; }
+    #app.side-other #tools { display: none; }
+    .ed-side-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .ed-side-head h3, .ed-side-head .md-input { margin: 0; flex: 1; min-width: 0; }
+    #sidePane .ed-icons { margin: 0 0 10px; }
+    .ed-desc { width: 100%; font: .95rem var(--sans); padding: 8px 10px; margin-bottom: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
   </style>
 </head>
 <body>
@@ -290,8 +314,7 @@
     <section id="app" class="ed-hide">
       <aside class="ed-side">
       <div class="md-tabs ed-card" role="tablist">
-        <button type="button" role="tab" data-tab="lists"><svg class="ic"><use href="#i-list"/></svg><span data-i="tabLists"></span><small></small></button>
-        <button type="button" role="tab" data-tab="cats"><svg class="ic"><use href="#i-grid"/></svg><span data-i="tabCats"></span><small></small></button>
+        <button type="button" role="tab" data-tab="lists"><svg class="ic"><use href="#i-grid"/></svg><span data-i="tabCats"></span><small></small></button>
         <button type="button" role="tab" data-tab="voices"><svg class="ic"><use href="#i-mic"/></svg><span data-i="tabVoices"></span><small></small></button>
         <button type="button" role="tab" data-tab="photos"><svg class="ic"><use href="#i-image"/></svg><span data-i="tabPhotos"></span><small></small></button>
         <button type="button" role="tab" data-tab="music"><svg class="ic"><use href="#i-music"/></svg><span data-i="tabMusic"></span><small></small></button>
@@ -326,9 +349,18 @@
           <div class="ed-lists" id="lists"></div>
           <p><button id="newList" class="ed-btn" style="width:100%;justify-content:center"><svg class="ic"><use href="#i-plus"/></svg><span data-i="newList"></span></button></p>
           <div class="ed-muted" id="count"></div>
+          <div id="appBox" class="ed-hide"><p class="ed-sub" data-i="appCats"></p><div class="ed-lists" id="appCats"></div></div>
         </aside>
         <div class="ed-card">
-          <input id="listName" class="ed-name" maxlength="40" />
+          <div id="sidePane" class="ed-hide"></div>
+          <div id="listPane">
+          <div class="ed-head">
+            <button type="button" id="emojiBtn" class="ed-emoji" aria-expanded="false"></button>
+            <input id="listName" class="ed-name" maxlength="40" />
+            <label class="ed-home" id="homeBox"><input type="checkbox" id="homeChk" /><span data-i="homeLbl"></span></label>
+          </div>
+          <input id="listDesc" class="ed-desc ed-hide" maxlength="80" />
+          <div id="look" class="ed-look ed-hide"><div id="swatches" class="ed-sw"></div><div id="icons" class="ed-icons"></div></div>
           <div class="ed-tools ed-adv">
             <button id="bulk" class="ed-btn "><svg class="ic"><use href="#i-paste"/></svg><span data-i="bulk"></span></button>
             <button id="find" class="ed-btn "><svg class="ic"><use href="#i-search"/></svg><span data-i="find"></span></button>
@@ -343,6 +375,8 @@
           <div class="ed-rows" id="rows"></div>
           <p><button id="addRow" class="ed-btn"><svg class="ic"><use href="#i-plus"/></svg><span data-i="addRow"></span></button></p>
           <div class="ed-warn" id="warn"></div>
+          <p><button type="button" id="joinBtn" class="ed-link" data-i="joinBtn"></button></p>
+          </div>
         </div>
       </div>
       <div id="media" class="ed-card ed-hide"></div>
@@ -365,6 +399,14 @@
     <p><input id="findB" type="text" /></p>
     <p class="ed-tools"><button id="findOk" class="ed-btn pri" data-i="replaceAll"></button><button id="findCancel" class="ed-btn" data-i="cancel"></button></p>
     <div id="findMsg" class="ed-status"></div>
+  </div></div>
+
+  <!-- Modal: sumar las frases de otra categoría a la lista abierta -->
+  <div id="joinModal" class="ed-modal"><div class="ed-card">
+    <h3 data-i="joinBtn" style="margin-top:0"></h3>
+    <p class="ed-muted" data-i="joinHelp"></p>
+    <div id="joinList"></div>
+    <p class="ed-tools" style="margin-top:12px"><button type="button" id="joinOk" class="ed-btn pri" data-i="add"></button><button type="button" id="joinCancel" class="ed-btn" data-i="cancel"></button></p>
   </div></div>
 
   <!-- Modal: asistente de IA. A la vista solo tema, IA y pegar; lo demás en «Más opciones». -->
@@ -451,7 +493,13 @@
     importOk: ["Importado.", "Imported.", "Importé.", "已导入。", "Importado."],
     importBad: ["No se pudo leer ese archivo.", "Couldn't read that file.", "Impossible de lire ce fichier.", "无法读取该文件。", "Não foi possível ler esse arquivo."],
     replaced: ["reemplazos", "replacements", "remplacements", "处替换", "substituições"],
-    newName: ["Nueva lista", "New list", "Nouvelle liste", "新列表", "Nova lista"]
+    newName: ["Nueva lista", "New list", "Nouvelle liste", "新列表", "Nova lista"],
+    appCats: ["De la app", "From the app", "De l’appli", "应用自带", "Do app"],
+    descPh: ["¿De qué trata? (opcional)", "What is it about? (optional)", "De quoi parle-t-elle ? (facultatif)", "这是关于什么的？（可选）", "Do que se trata? (opcional)"],
+    homeLbl: ["En Inicio", "On Home", "À l’accueil", "显示在首页", "No Início"],
+    emojiLbl: ["Emoji y color", "Emoji and color", "Emoji et couleur", "表情和颜色", "Emoji e cor"],
+    joinBtn: ["+ Sumar categoría", "+ Add a category", "+ Ajouter une catégorie", "+ 加入类别", "+ Somar categoria"],
+    joinHelp: ["Se copian sus frases en esta lista (sin repetir).", "Its phrases are copied into this list (no duplicates).", "Ses phrases sont copiées dans cette liste (sans doublons).", "其中的句子会复制到此列表（不重复）。", "As frases são copiadas para esta lista (sem repetir)."]
   };
   var LANGS = ["es", "en", "fr", "zh", "pt"];
   var lang = (function () {
@@ -522,8 +570,9 @@
   function renderLists() {
     var box = $("lists"); box.innerHTML = "";
     state.forEach(function (l, i) {
-      var d = document.createElement("div"); d.className = "ed-li" + (i === sel ? " on" : "");
+      var d = document.createElement("div"); d.className = "ed-li" + (i === sel && !side ? " on" : "") + (l.home === false ? " off" : "");
       var b = document.createElement("b"); b.textContent = l.name; var s = document.createElement("small"); s.className = "ed-cnt"; s.textContent = l.phrases.length;
+      if (l.icon) { var ic = document.createElement("span"); ic.className = "ed-ico"; ic.textContent = l.icon; ic.style.background = gradient(l); d.appendChild(ic); }
       d.appendChild(b); d.appendChild(s);
       [["chev-up", -1], ["chev-down", 1]].forEach(function (m) {
         var x = document.createElement("button"); x.className = "ed-ib ed-adv"; x.innerHTML = ico(m[0]); x.disabled = (i + m[1] < 0 || i + m[1] >= state.length);
@@ -531,13 +580,14 @@
         d.appendChild(x);
       });
       var del = document.createElement("button"); del.className = "ed-ib del"; del.innerHTML = ico("trash"); del.title = tx(state.length < 2 ? "clearList" : "delList");
-      del.onclick = function (e) { e.stopPropagation(); if (state.length < 2) { sel = i; $("clearList").onclick(); return; } if (!confirm(tx("delList"))) return; snapshot(); state.splice(i, 1); sel = Math.min(sel, state.length - 1); renderAll(); };
+      del.onclick = function (e) { e.stopPropagation(); if (state.length < 2) { side = ""; sel = i; $("clearList").onclick(); return; } if (!confirm(tx("delList"))) return; snapshot(); state.splice(i, 1); sel = Math.min(sel, state.length - 1); renderAll(); };
       d.appendChild(del);
-      d.onclick = function () { sel = i; renderAll(); };
+      d.onclick = function () { side = ""; sel = i; renderAll(); };
       box.appendChild(d);
     });
     var total = state.reduce(function (n, l) { return n + l.phrases.length; }, 0);
     $("count").textContent = state.length + "/" + MAX_LISTS + " " + tx("lists") + " · " + total + " " + tx("phrases");
+    renderAppList();
   }
   function fit(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; }
   var dragFrom = -1;
@@ -564,8 +614,66 @@
     if (!l.phrases.length) l.phrases = [""];
     renderAll();
   }
+  // ---------- Emoji, color y «En Inicio» (igual que en la app) ----------
+  var ICONS = [
+  "🎨", "🌈", "✨", "🔥", "🌿", "🌙", "☀️", "💪", "❤️", "🧠", "🎯", "🌊",
+  "⭐", "🌟", "💫", "🌸", "🌺", "🌻", "🌷", "🍀", "🌳", "🌴", "🍃", "🌱",
+  "🦋", "🐦", "🕊️", "🦁", "🐬", "🦄", "🐝", "🐢", "💎", "👑", "🏆", "🚀",
+  "💡", "📚", "🎵", "🎶", "🧘", "🙏", "🤍", "💛", "💜", "💙", "💚", "🧡",
+  "☮️", "🔮", "🪐", "🌍", "⛰️", "🏖️", "🌅", "🌄", "☁️", "⚡", "❄️", "🎁",
+  "🔑", "🧭", "⏳", "🛡️", "🕯️", "🪷", "🌠", "🍎", "☕", "🏡", "🎈", "😊",
+];
+  var HUES = [0, 25, 45, 90, 140, 175, 200, 225, 260, 290, 320, 345];
+  function gradient(l) {
+    var hue = 0;
+    if (typeof l.color === "number") hue = l.color;
+    else for (var ch of l.id + l.name) hue = (hue * 31 + ch.charCodeAt(0)) % 360;
+    return "linear-gradient(135deg, hsl(" + hue + " 70% 62%), hsl(" + ((hue + 40) % 360) + " 70% 48%))";
+  }
+  function lookButton(box, on, label, fn) {
+    var b = document.createElement("button"); b.type = "button"; b.className = on ? "on" : ""; b.textContent = label;
+    b.setAttribute("aria-pressed", on); b.onclick = fn; box.appendChild(b); return b;
+  }
+  // Un teléfono sin actualizar no manda emoji: entonces no se ofrece.
+  function renderLook() {
+    var l = cur(), has = !!l.icon, btn = $("emojiBtn");
+    btn.classList.toggle("ed-hide", !has); $("homeBox").classList.toggle("ed-hide", !has);
+    if (!has) { $("look").classList.add("ed-hide"); return; }
+    btn.textContent = l.icon; btn.style.background = gradient(l); btn.title = tx("emojiLbl"); btn.setAttribute("aria-label", tx("emojiLbl"));
+    $("homeChk").checked = l.home !== false;
+    var sw = $("swatches"); sw.innerHTML = "";
+    HUES.forEach(function (h) { var b = lookButton(sw, l.color === h, "", function () { setLook("color", h); }); b.style.background = gradient({ color: h }); });
+    var box = $("icons"); box.innerHTML = "";
+    ICONS.forEach(function (e) { lookButton(box, l.icon === e, e, function () { setLook("icon", e); }); });
+  }
+  function setLook(key, value) { snapshot(); cur()[key] = value; renderLists(); renderLook(); $("undo").disabled = false; }
+  $("emojiBtn").onclick = function () { var shut = $("look").classList.toggle("ed-hide"); this.setAttribute("aria-expanded", !shut); };
+  $("homeChk").onchange = function () { setLook("home", this.checked); };
+
+  // ---------- Sumar categoría ----------
+  var joinPick = [];
+  function joinSources() {
+    var app = media ? media.cats.map(function (c) {
+      return { id: c.id, name: c.name, phrases: c.phrases.map(phraseValue).filter(function (p) { return p !== null; }) };
+    }) : [];
+    return app.concat(state.filter(function (l, i) { return i !== sel; }).map(function (l) { return { id: l.id, name: l.name, phrases: l.phrases }; }));
+  }
+  $("joinBtn").onclick = function () {
+    joinPick = []; var box = $("joinList"); box.innerHTML = ""; box.appendChild(checks(joinSources(), joinPick, function () {})); openModal("joinModal");
+  };
+  $("joinCancel").onclick = function () { closeModal("joinModal"); };
+  $("joinOk").onclick = function () {
+    var all = [], seen = {};
+    joinSources().forEach(function (c) {
+      if (joinPick.indexOf(c.id) < 0) return;
+      c.phrases.forEach(function (p) { var t = p.trim(), k = t.toLowerCase(); if (t && !seen[k]) { seen[k] = 1; all.push(t); } });
+    });
+    addPhrases(all); closeModal("joinModal");
+  };
+
   function renderRows(focusIdx) {
-    var l = cur(); $("listName").value = l.name;
+    var l = cur(); $("listName").value = l.name; renderLook();
+    var d = $("listDesc"); d.classList.toggle("ed-hide", typeof l.desc !== "string"); d.value = l.desc || ""; d.placeholder = tx("descPh"); d.setAttribute("aria-label", tx("descPh")); d._snap = 0;
     var box = $("rows"); box.innerHTML = "";
     marked = {}; lastMark = -1;
     l.phrases.forEach(function (p, i) {
@@ -603,7 +711,7 @@
     paintWarn(); paintMarks();
     if (typeof focusIdx === "number") { var el = box.children[focusIdx]; if (el) el.querySelector("textarea").focus(); }
   }
-  function renderAll() { renderLists(); renderRows(); $("undo").disabled = !undoStack.length; $("redo").disabled = !redoStack.length; paintDirty(); paintTabs(); if (tab !== "lists") renderMedia(); }
+  function renderAll() { renderLists(); renderRows(); $("undo").disabled = !undoStack.length; $("redo").disabled = !redoStack.length; paintDirty(); paintTabs(); if (tab !== "lists") renderMedia(); else renderSide(); }
 
   // ---------- Herramientas ----------
   function cleanLines(text) {
@@ -778,10 +886,12 @@
   $("addRow").onclick = function () { snapshot(); cur().phrases.push(""); renderRows(cur().phrases.length - 1); renderLists(); };
   $("newList").onclick = function () {
     if (state.length >= MAX_LISTS) { say(tx("maxLists")); return; }
-    snapshot(); state.push({ id: newId(), name: tx("newName") + " " + (state.length + 1), phrases: [""] }); sel = state.length - 1; renderAll();
+    side = ""; snapshot(); state.push({ id: newId(), name: tx("newName") + " " + (state.length + 1), phrases: [""], icon: "📝", home: true, desc: "" }); sel = state.length - 1; renderAll();
   };
-  $("listName").oninput = function () { var l = cur(); if (l.name === this.value) return; if (!this._snap) { snapshot(); this._snap = 1; } l.name = this.value.slice(0, 40); renderLists(); };
+  $("listName").oninput = function () { var l = cur(); if (l.name === this.value) return; if (!this._snap) { snapshot(); this._snap = 1; } l.name = this.value.slice(0, 40); renderLists(); if (l.icon) $("emojiBtn").style.background = gradient(l); };
   $("listName").onblur = function () { this._snap = 0; if (!cur().name.trim()) { cur().name = tx("newName"); renderAll(); } };
+  $("listDesc").oninput = function () { if (!this._snap) { snapshot(); this._snap = 1; $("undo").disabled = false; } cur().desc = this.value.slice(0, 80); };
+  $("listDesc").onblur = function () { this._snap = 0; };
   $("undo").onclick = undo; $("redo").onclick = redo;
   document.addEventListener("keydown", function (e) {
     if (!state || !(e.ctrlKey || e.metaKey)) return;
@@ -805,7 +915,7 @@
         d.lists.forEach(function (l) {
           if (state.length >= MAX_LISTS) return;
           var ph = cleanLines((l.phrases || []).join("\n")); if (!ph.length) return;
-          state.push({ id: newId(), name: String(l.name || tx("newName")).slice(0, 40), phrases: ph }); imported++;
+          state.push({ id: newId(), name: String(l.name || tx("newName")).slice(0, 40), phrases: ph, icon: "📝", home: true, desc: "" }); imported++;
         });
         sel = state.length - 1;
       } else {
@@ -817,7 +927,7 @@
       renderAll(); say(tx("importOk") + " (" + imported + ")");
     }).catch(function () { say(tx("importBad")); });
   };
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") ["aiModal", "bulkModal", "findModal"].forEach(closeModal); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") ["aiModal", "bulkModal", "findModal", "joinModal"].forEach(closeModal); });
   $("lang").onchange = function () { lang = this.value; aiOutLang = lang; if ($("aiLang")) $("aiLang").value = lang; try { localStorage.setItem("opusvolt_editor_lang", lang); } catch (e) {} applyLang(); };
 
   // ---------- Guardar (enviar al teléfono) ----------
@@ -826,7 +936,7 @@
     $("save").disabled = true; say(tx("sending"));
     var payload = {
       v: 1,
-      lists: state.map(function (l) { return { id: l.id, name: l.name.trim() || tx("newName"), phrases: l.phrases.map(function (p) { return p.trim(); }).filter(Boolean) }; }),
+      lists: state.map(function (l) { return { id: l.id, name: l.name.trim() || tx("newName"), phrases: l.phrases.map(function (p) { return p.trim(); }).filter(Boolean), icon: l.icon, color: l.color, home: l.home, desc: l.desc }; }),
       deleted: original.filter(function (id) { return !state.some(function (l) { return l.id === id; }); })
     };
     var at = editCount, going = media ? media.photosAdd.concat(media.recsAdd, media.songsAdd) : [];
@@ -840,7 +950,6 @@
 
   // ---------- Pestañas: afirmaciones, voces, fotos y música ----------
   Object.assign(T, {
-    tabLists: ["Mis listas", "My lists", "Mes listes", "我的列表", "Minhas listas"],
     tabCats: ["Categorías", "Categories", "Catégories", "类别", "Categorias"],
     tabVoices: ["Voces", "Voices", "Voix", "声音", "Vozes"],
     tabPhotos: ["Vision Board", "Vision Board", "Vision Board", "愿景板", "Vision Board"],
@@ -870,15 +979,8 @@
     once: ["1 vez", "Once", "1 fois", "播放一次", "1 vez"],
     full: ["No cabe tanto de una vez. Envía menos cosas.", "Too much at once. Send fewer things.", "Trop de contenu à la fois. Envoyez-en moins.", "一次内容过多，请少发一些。", "É muita coisa de uma vez. Envie menos."],
     sending: ["Enviando…", "Sending…", "Envoi…", "正在发送…", "Enviando…"],
-    catsHelp: ["Lo que ves en el Inicio de tu teléfono. Cambia el orden, oculta lo que no uses y edita las frases.", "What you see on your phone’s Home screen. Reorder, hide what you don’t use and edit the phrases.", "Ce que vous voyez à l’accueil du téléphone. Réordonnez, masquez et modifiez les phrases.", "手机首页上显示的内容。可以调整顺序、隐藏不用的类别、修改句子。", "O que aparece no Início do telefone. Mude a ordem, oculte o que não usa e edite as frases."],
-    newCat: ["Crear categoría", "Create category", "Créer une catégorie", "创建类别", "Criar categoria"],
     catName: ["Nombre", "Name", "Nom", "名称", "Nome"],
     mixHint: ["Marca las categorías o listas que se juntan (mínimo 2).", "Tick the categories or lists to combine (at least 2).", "Cochez les catégories ou listes à réunir (au moins 2).", "勾选要合并的类别或列表（至少 2 个）。", "Marque as categorias ou listas que se unem (mínimo 2)."],
-    mine: ["Creada por ti", "Made by you", "Créée par vous", "你创建的", "Criada por você"],
-    hiddenTag: ["Oculta", "Hidden", "Masquée", "已隐藏", "Oculta"],
-    hide: ["Ocultar", "Hide", "Masquer", "隐藏", "Ocultar"],
-    show: ["Mostrar", "Show", "Afficher", "显示", "Mostrar"],
-    phrasesBtn: ["Frases", "Phrases", "Phrases", "句子", "Frases"],
     editBtn: ["Editar", "Edit", "Modifier", "编辑", "Editar"],
     close: ["Cerrar", "Close", "Fermer", "收起", "Fechar"],
     restore: ["Recuperar", "Restore", "Récupérer", "恢复", "Recuperar"],
@@ -975,8 +1077,7 @@
 
   function paintTabs() {
     var counts = {
-      lists: state ? state.length : 0,
-      cats: media ? media.cats.length + media.mixes.length : "",
+      lists: state ? state.length + (media ? media.cats.length + media.mixes.length : 0) : 0,
       voices: media ? media.recs.filter(function (r) { return media.recsDel.indexOf(r.k) < 0; }).length + media.recsAdd.length : "",
       photos: media ? media.boards.length : "",
       music: media ? media.songs.length - media.songsDel.length + media.songsAdd.length : ""
@@ -999,7 +1100,7 @@
   }
 
   // ----- Categorías -----
-  var openCat = "", openBoard = "";
+  var side = "", openBoard = "";
   function phraseValue(o) {
     if (o in media.phrases) return media.phrases[o] === null ? null : media.phrases[o] || o;
     return media.deleted.indexOf(o) >= 0 ? null : media.edited[o] || o;
@@ -1023,48 +1124,61 @@
     });
     return box;
   }
-  function renderCats(box) {
-    box.appendChild(el("p", "ed-muted", tx("catsHelp")));
-    box.appendChild(button("+ " + tx("newCat"), function () {
-      if (media.mixes.length >= 12) return;
-      var n = 1; while (media.mixes.some(function (m) { return m.id === "cl_" + (9000 + n); })) n++;
-      var mix = { id: "cl_" + (9000 + n), name: tx("newCat"), icon: "🎨", sources: [] };
-      media.mixes.push(mix); media.order.unshift(mix.id); openCat = mix.id; media.touched.order = true; touch("mixes"); renderMedia();
-    }, "pri big"));
+  // Las de la app y las unidas, en el orden del Inicio del teléfono.
+  function homeItems() {
     var known = {};
-    media.cats.forEach(function (c) { known[c.id] = { cat: c }; });
-    media.mixes.forEach(function (m) { known[m.id] = { mix: m }; });
+    media.cats.forEach(function (c) { known[c.id] = { id: c.id, cat: c }; });
+    media.mixes.forEach(function (m) { known[m.id] = { id: m.id, mix: m }; });
     Object.keys(known).forEach(function (id) { if (media.order.indexOf(id) < 0) media.order.push(id); });
-    var ids = media.order.filter(function (id) { return known[id]; });
-    ids.forEach(function (id, at) {
-      var cat = known[id].cat, mix = known[id].mix, off = media.hidden.indexOf(id) >= 0;
-      var wrap = el("div", "md-box"), row = el("div", "md-row" + (off ? " md-off" : ""));
-      function move(step) {
-        var a = media.order.indexOf(id), z = media.order.indexOf(ids[at + step]);
-        media.order[a] = ids[at + step]; media.order[z] = id; touch("order"); renderMedia();
-      }
-      var up = button("▲", function () { move(-1); }); up.title = tx("up"); up.disabled = at === 0;
-      var down = button("▼", function () { move(1); }); down.title = tx("down"); down.disabled = at === ids.length - 1;
-      row.appendChild(up); row.appendChild(down);
-      var name = el("div", "md-text", (cat || mix).name);
-      if (mix) name.appendChild(el("em", "md-tag", tx("mine")));
-      if (off) name.appendChild(el("em", "md-tag wait", tx("hiddenTag")));
-      row.appendChild(name);
-      row.appendChild(button(off ? tx("show") : tx("hide"), function () {
-        if (off) media.hidden.splice(media.hidden.indexOf(id), 1); else media.hidden.push(id);
-        touch("hidden"); renderMedia();
-      }));
-      row.appendChild(button(openCat === id ? tx("close") : tx(cat ? "phrasesBtn" : "editBtn"), function () { openCat = openCat === id ? "" : id; renderMedia(); }));
-      if (mix) row.appendChild(button(tx("remove"), function () { media.mixes.splice(media.mixes.indexOf(mix), 1); touch("mixes"); renderMedia(); }, "danger"));
-      wrap.appendChild(row);
-      if (openCat === id && mix) {
-        wrap.appendChild(input(mix.name, function (v) { mix.name = v.slice(0, 40); touch("mixes"); }, tx("catName")));
-        wrap.appendChild(el("p", "ed-muted", tx("mixHint")));
-        wrap.appendChild(checks(sources(false), mix.sources, function () { touch("mixes"); }));
-      }
-      if (openCat === id && cat) renderPhrases(wrap, cat);
-      box.appendChild(wrap);
+    return media.order.filter(function (id) { return known[id]; }).map(function (id) { return known[id]; });
+  }
+  function renderAppList() {
+    var box = $("appCats"); box.innerHTML = "";
+    var items = media ? homeItems() : [];
+    $("appBox").classList.toggle("ed-hide", !items.length);
+    items.forEach(function (it, at) {
+      var d = el("div", "ed-li" + (side === it.id ? " on" : "") + (media.hidden.indexOf(it.id) >= 0 ? " off" : ""));
+      if (it.mix) d.appendChild(el("span", "ed-ico", it.mix.icon || "🎨"));
+      d.appendChild(el("b", "", (it.cat || it.mix).name));
+      [["chev-up", -1, "up"], ["chev-down", 1, "down"]].forEach(function (m) {
+        var x = el("button", "ed-ib"); x.type = "button"; x.innerHTML = ico(m[0]); x.title = tx(m[2]); x.disabled = !items[at + m[1]];
+        x.onclick = function (e) {
+          e.stopPropagation();
+          var a = media.order.indexOf(it.id), z = media.order.indexOf(items[at + m[1]].id);
+          media.order[a] = items[at + m[1]].id; media.order[z] = it.id; touch("order"); renderAppList();
+        };
+        d.appendChild(x);
+      });
+      d.onclick = function () { side = it.id; say(""); renderLists(); renderSide(); };
+      box.appendChild(d);
     });
+  }
+  // Panel derecho: la lista propia o la categoría elegida.
+  function renderSide() {
+    var it = side && media ? homeItems().filter(function (x) { return x.id === side; })[0] : null;
+    if (!it) side = "";
+    $("sidePane").classList.toggle("ed-hide", !it); $("listPane").classList.toggle("ed-hide", !!it);
+    $("app").classList.toggle("side-other", !!it);
+    var box = $("sidePane"); box.innerHTML = "";
+    if (!it) return;
+    var head = el("div", "ed-side-head"), mix = it.mix;
+    if (mix) head.appendChild(input(mix.name, function (v) { mix.name = v.slice(0, 40); touch("mixes"); renderAppList(); }, tx("catName")));
+    else head.appendChild(el("h3", "", it.cat.name));
+    var home = el("label", "ed-home"), chk = el("input"); chk.type = "checkbox"; chk.checked = media.hidden.indexOf(it.id) < 0;
+    chk.onchange = function () {
+      var at = media.hidden.indexOf(it.id);
+      if (chk.checked && at >= 0) media.hidden.splice(at, 1); else if (!chk.checked && at < 0) media.hidden.push(it.id);
+      touch("hidden"); renderAppList();
+    };
+    home.appendChild(chk); home.appendChild(el("span", "", tx("homeLbl"))); head.appendChild(home);
+    if (mix) head.appendChild(button(tx("remove"), function () { media.mixes.splice(media.mixes.indexOf(mix), 1); side = ""; touch("mixes"); renderLists(); renderSide(); }, "danger"));
+    box.appendChild(head);
+    if (!mix) { renderPhrases(box, it.cat); return; }
+    var icons = el("div", "ed-icons");
+    ICONS.forEach(function (e) { lookButton(icons, mix.icon === e, e, function () { mix.icon = e; touch("mixes"); renderAppList(); renderSide(); }); });
+    box.appendChild(icons);
+    box.appendChild(el("p", "ed-muted", tx("mixHint")));
+    box.appendChild(checks(sources(false), mix.sources, function () { touch("mixes"); }));
   }
   function renderPhrases(wrap, cat) {
     var find = input("", function () {}, tx("search")), list = el("div");
@@ -1292,9 +1406,11 @@
     var box = $("media"), grid = document.querySelector(".ed-grid");
     grid.classList.toggle("ed-hide", tab !== "lists"); box.classList.toggle("ed-hide", tab === "lists");
     box.innerHTML = "";
-    if (tab === "lists" || !state) return;
+    if (!state) return;
+    if (tab === "lists") { $("app").classList.toggle("side-other", !!side); renderLists(); renderSide(); return; }
+    $("app").classList.remove("side-other");
     if (!media) { box.appendChild(el("p", "ed-big", tx(mediaState || "bringing"))); return; }
-    ({ cats: renderCats, voices: renderVoices, photos: renderPhotos, music: renderMusic })[tab](box);
+    ({ voices: renderVoices, photos: renderPhotos, music: renderMusic })[tab](box);
   }
   document.querySelectorAll("[data-tab]").forEach(function (b) {
     b.onclick = function () { tab = b.getAttribute("data-tab"); say(""); paintTabs(); renderMedia(); if (tab === "lists" && state) renderAll(); };
@@ -1407,7 +1523,12 @@
   // Entra a la sesión que el teléfono ya subió.
   function load(k) {
     return call("pull", k.id).then(function (r) { return open(k.key, r.app); }).then(function (p) {
-      var lists = (p.lists || []).map(function (l) { return { id: String(l.id), name: String(l.name || ""), phrases: (l.phrases || []).map(String) }; });
+      var lists = (p.lists || []).map(function (l) {
+        var out = { id: String(l.id), name: String(l.name || ""), phrases: (l.phrases || []).map(String) };
+        if (l.icon) { out.icon = String(l.icon); out.home = l.home !== false; if (typeof l.color === "number") out.color = l.color; }
+        if (typeof l.desc === "string") out.desc = l.desc;
+        return out;
+      });
       if (!lists.length) lists = [{ id: newId(), name: tx("newName") + " 1", phrases: [""] }];
       lists.forEach(function (l) { if (!l.phrases.length) l.phrases = [""]; });
       stopWaiting();
