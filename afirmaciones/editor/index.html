@@ -247,8 +247,14 @@
     .ed-side-head h3, .ed-side-head .md-input { margin: 0; flex: 1; min-width: 0; }
     #sidePane .ed-icons { margin: 0 0 10px; }
     .ed-desc { width: 100%; font: .95rem var(--sans); padding: 8px 10px; margin-bottom: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
-    .ed-typed { margin: 0 0 8px; }
-    .ed-typed b { display: block; font: 700 1.5rem monospace; letter-spacing: .12em; user-select: all; }
+    /* Dos maneras de conectar, lado a lado: QR o código. */
+    .ed-login { max-width: 660px; }
+    .ed-two { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; margin: 14px 0; }
+    .ed-two h2 { font-size: 1rem; margin: 0 0 8px; text-align: center; }
+    .ed-two .ed-qr { width: 230px; margin: 0 auto; }
+    .ed-or { font-weight: 700; color: var(--muted); }
+    #codeTxt { display: block; font: 700 2rem monospace; letter-spacing: .1em; user-select: all; white-space: nowrap; }
+    @media (max-width: 640px) { .ed-two { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -308,8 +314,12 @@
     <!-- Paso 1: la página muestra un QR y el teléfono lo escanea -->
     <section id="login" class="ed-card ed-login">
       <p class="ed-big" data-i="loginHelp"></p>
-      <div class="ed-qr"><img id="qrImg" alt="QR" /><button id="qrNew" class="ed-btn pri big ed-hide" data-i="qrNew"></button></div>
-      <p id="codeBox" class="ed-typed ed-hide"><span class="ed-muted" data-i="orCode"></span><b id="codeTxt"></b></p>
+      <div class="ed-two" id="ways">
+        <div><h2 data-i="wayQr"></h2><div class="ed-qr"><img id="qrImg" alt="QR" /></div></div>
+        <span class="ed-or" data-i="orWord"></span>
+        <div><h2 data-i="wayCode"></h2><b id="codeTxt"></b></div>
+      </div>
+      <button id="qrNew" class="ed-btn pri big ed-hide" data-i="qrNew"></button>
       <div id="loginMsg" class="ed-status" aria-live="polite"></div>
     </section>
 
@@ -451,8 +461,8 @@
   // ---------- Textos (es, en, fr, zh, pt) ----------
   var T = {
     title: ["Taller de Edición", "Editing Workshop", "Atelier d’édition", "编辑工坊", "Oficina de edição"],
-    loginHelp: ["Apunta tu teléfono a este código", "Point your phone at this code", "Visez ce code avec votre téléphone", "用手机扫描这个二维码", "Aponte o celular para este código"],
-    waiting: ["En la app: Taller de Edición (o «Mis afirmaciones») → Escanear código", "In the app: Editing Workshop (or «My Affirmations») → Scan the code", "Dans l'appli : Atelier d'édition (ou « Mes affirmations ») → Scanner le code", "在应用中：编辑工坊（或“我的肯定句”）→ 扫描二维码", "No app: Oficina de edição (ou «Minhas Afirmações») → Escanear código"],
+    loginHelp: ["Conecta tu teléfono como prefieras", "Connect your phone either way", "Connectez votre téléphone comme vous voulez", "任选一种方式连接手机", "Conecte o celular como preferir"],
+    waiting: ["En la app: Taller de Edición → Hacerlo desde el PC", "In the app: Editing Workshop → Do it from your PC", "Dans l'appli : Atelier d'édition → Le faire depuis le PC", "在应用中：编辑工坊 → 用电脑来做", "No app: Oficina de edição → Fazer pelo PC"],
     qrNew: ["Mostrar un QR nuevo", "Show a new QR", "Afficher un nouveau QR", "显示新的二维码", "Mostrar um novo QR"],
     save: ["Enviar al teléfono", "Send to phone", "Envoyer au téléphone", "发送到手机", "Enviar ao celular"],
     undo: ["Deshacer", "Undo", "Annuler", "撤销", "Desfazer"],
@@ -499,7 +509,9 @@
     newName: ["Nueva lista", "New list", "Nouvelle liste", "新列表", "Nova lista"],
     appCats: ["De la app", "From the app", "De l’appli", "应用自带", "Do app"],
     descPh: ["¿De qué trata? (opcional)", "What is it about? (optional)", "De quoi parle-t-elle ? (facultatif)", "这是关于什么的？（可选）", "Do que se trata? (opcional)"],
-    orCode: ["¿Sin cámara? Escribe este código en la app:", "No camera? Type this code in the app:", "Pas de caméra ? Saisissez ce code dans l'appli :", "没有相机？在应用中输入此代码：", "Sem câmera? Digite este código no app:"],
+    wayQr: ["Escanea el QR", "Scan the QR", "Scannez le QR", "扫描二维码", "Escaneie o QR"],
+    orWord: ["o", "or", "ou", "或", "ou"],
+    wayCode: ["Escribe el código", "Type the code", "Saisissez le code", "输入代码", "Digite o código"],
     homeLbl: ["En Inicio", "On Home", "À l’accueil", "显示在首页", "No Início"],
     emojiLbl: ["Emoji y color", "Emoji and color", "Emoji et couleur", "表情和颜色", "Emoji e cor"],
     joinBtn: ["+ Sumar categoría", "+ Add a category", "+ Ajouter une catégorie", "+ 加入类别", "+ Somar categoria"],
@@ -1430,7 +1442,7 @@
     offline: ["Sin internet. Puedes seguir trabajando: se guarda en esta computadora y lo envías cuando vuelva.", "No internet. Keep working: it’s saved on this computer and you can send it when you’re back online.", "Pas d’internet. Continuez : tout est enregistré sur cet ordinateur, vous l’enverrez au retour.", "没有网络。可以继续编辑：内容保存在这台电脑上，恢复后再发送。", "Sem internet. Continue: fica salvo neste computador e você envia quando voltar."],
     online: ["Volvió el internet. Ya puedes enviar.", "You’re back online. You can send now.", "Internet est revenu. Vous pouvez envoyer.", "网络已恢复，可以发送了。", "A internet voltou. Já pode enviar."],
     recovered: ["Recuperamos lo que no habías enviado.", "We recovered what you hadn’t sent.", "Nous avons récupéré ce que vous n’aviez pas envoyé.", "已恢复你尚未发送的内容。", "Recuperamos o que você não tinha enviado."],
-    rescan: ["Tienes cambios sin enviar guardados. Escanea de nuevo y los recuperamos.", "You have unsent changes saved. Scan again and we’ll bring them back.", "Des changements non envoyés sont enregistrés. Scannez à nouveau pour les retrouver.", "有尚未发送的修改。重新扫描即可恢复。", "Há mudanças não enviadas salvas. Escaneie de novo para recuperá-las."],
+    rescan: ["Tienes cambios sin enviar guardados. Conecta de nuevo y se suman.", "Your unsent changes are saved. Connect again and they are added.", "Vos modifications non envoyées sont gardées. Reconnectez-vous pour les ajouter.", "你未发送的更改已保存。重新连接即可合并。", "Suas alterações não enviadas estão salvas. Conecte de novo e elas entram."],
     exit: ["Salir y borrar de esta computadora", "Sign out and erase from this computer", "Quitter et effacer de cet ordinateur", "退出并从这台电脑删除", "Sair e apagar deste computador"],
     exitAsk: ["Tienes cambios sin enviar y se van a borrar. ¿Salir?", "You have unsent changes that will be erased. Sign out?", "Des changements non envoyés seront effacés. Quitter ?", "尚未发送的修改将被删除。确定退出？", "Há mudanças não enviadas que serão apagadas. Sair?"]
   });
@@ -1547,24 +1559,28 @@
   function stopWaiting() { waitRun++; clearTimeout(waitTimer); }
   function expireQr() {
     stopWaiting();
-    $("qrImg").classList.add("ed-hide"); $("codeBox").classList.add("ed-hide"); $("qrNew").classList.remove("ed-hide"); status("");
+    $("ways").classList.add("ed-hide"); $("qrNew").classList.remove("ed-hide"); status("");
+  }
+  function newCode(n) {
+    return Array.from(crypto.getRandomValues(new Uint8Array(n)), function (b) { return ALPHABET[b & 31]; }).join("");
   }
   function showQr() {
     stopWaiting();
     var run = waitRun, born = Date.now();
-    var code = Array.from(crypto.getRandomValues(new Uint8Array(12)), function (b) { return ALPHABET[b & 31]; }).join("");
-    $("qrNew").classList.add("ed-hide"); $("qrImg").classList.remove("ed-hide"); status(pending ? "rescan" : "waiting");
-    $("codeTxt").textContent = code.match(/.{4}/g).join("-"); $("codeBox").classList.remove("ed-hide");
+    var code = newCode(12), short = newCode(8);
+    $("qrNew").classList.add("ed-hide"); $("ways").classList.remove("ed-hide"); status(pending ? "rescan" : "waiting");
+    $("codeTxt").textContent = short.match(/.{4}/g).join("-");
     window.QRCode.toDataURL("AFIRMAFLOW-PC:" + code, { margin: 1, width: 520, errorCorrectionLevel: "M" }).then(function (url) {
       if (run === waitRun) $("qrImg").src = url;
     });
-    derive(code).then(function (k) {
-      k.code = code;
+    Promise.all([code, short].map(function (c) { return derive(c).then(function (k) { k.code = c; return k; }); })).then(function (keys) {
+      var turn = 0;
       (function ask() {
         if (run !== waitRun) return;
         if (Date.now() - born > QR_LIFE) { expireQr(); return; }
-        var again = function () { if (run === waitRun) waitTimer = setTimeout(ask, WAIT_MS); };
+        var again = function () { if (run === waitRun) waitTimer = setTimeout(ask, WAIT_MS / 2); };
         if (document.hidden) { again(); return; }
+        var k = keys[turn++ % 2];
         call("wait", k.id).then(function (r) {
           if (run !== waitRun) return;
           if (!r.ready) { status(pending ? "rescan" : "waiting"); again(); return; }
