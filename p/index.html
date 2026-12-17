@@ -44,15 +44,41 @@ const lang = ((navigator.language || "es").slice(0, 2).toLowerCase());
 const L = T[lang] || T.es;
 document.documentElement.lang = T[lang] ? lang : "es";
 
-const code = new URLSearchParams(location.search).get("f") || "";
+// Lista compartida por una persona (?s=): [frases, actualizar la app, instalar, ya no existe]
+const S = {
+  es: ["frases", "Si la app se abre y no pregunta nada, actualízala en Google Play y vuelve a tocar el enlace.", "¿No tienes la app? Instálala y vuelve a tocar el enlace", "Este enlace ya no está disponible."],
+  en: ["phrases", "If the app opens and asks nothing, update it on Google Play and tap the link again.", "Don't have the app? Install it and tap the link again", "This link is no longer available."],
+  fr: ["phrases", "Si l'app s'ouvre sans rien demander, mettez-la à jour sur Google Play et touchez à nouveau le lien.", "Pas l'app ? Installez-la et touchez à nouveau le lien", "Ce lien n'est plus disponible."],
+  pt: ["frases", "Se o app abrir e não perguntar nada, atualize-o no Google Play e toque no link de novo.", "Não tem o app? Instale e toque no link de novo", "Este link não está mais disponível."],
+  zh: ["句", "如果应用打开后没有任何询问，请在 Google Play 更新应用，再点一次链接。", "还没有应用？安装后再点一次链接", "此链接已失效。"],
+};
+const P = S[lang] || S.es;
+const params = new URLSearchParams(location.search);
+const code = params.get("f") || "";
+const shared = params.get("s") || "";
 const $ = (id) => document.getElementById(id);
-if (!/^[a-z0-9]{8,40}$/.test(code)) {
+const intent = (query) => "intent://p?" + query + "#Intent;scheme=afirmaflow;package=" + PACKAGE + ";S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
+if (/^[a-z0-9]{12}$/.test(shared)) {
+  $("open").href = intent("s=" + shared);
+  $("open").textContent = L[0];
+  $("hint").textContent = L[1] + " " + P[1];
+  $("file").style.display = "none";
+  fetch("https://afirmaflow.vercel.app/api/pair?s=" + shared, { cache: "no-store" }).then((r) => {
+    if (r.status === 404) { $("name").textContent = P[3]; $("open").style.display = "none"; $("hint").style.display = "none"; }
+    return r.ok ? r.json() : null;
+  }).then((j) => {
+    if (!j) return;
+    const l = j.lists[0];
+    $("name").textContent = (l.icon ? l.icon + " " : "") + l.name;
+    $("count").textContent = l.phrases.length + " " + P[0];
+  }).catch(() => {});
+} else if (!/^[a-z0-9]{8,40}$/.test(code)) {
   $("name").textContent = L[5];
   $("open").style.display = "none"; $("hint").style.display = "none"; $("file").style.display = "none";
 } else {
   const file = new URL(code + ".json", location.href.split("?")[0]).href;
   // intent:// abre la app directo desde Chrome; si no está instalada, lleva a Google Play.
-  $("open").href = "intent://p?u=" + encodeURIComponent(file) + "#Intent;scheme=afirmaflow;package=" + PACKAGE + ";S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
+  $("open").href = intent("u=" + encodeURIComponent(file));
   $("open").textContent = L[0];
   $("hint").textContent = L[1];
   $("file").href = file; $("file").textContent = L[3];
@@ -64,7 +90,7 @@ if (!/^[a-z0-9]{8,40}$/.test(code)) {
     if (n) $("count").textContent = n + " " + L[4];
   }).catch(() => {});
 }
-$("install").href = PLAY; $("install").textContent = L[2];
+$("install").href = PLAY; $("install").textContent = shared ? P[2] : L[2];
 </script>
 </body>
 </html>

@@ -38,6 +38,7 @@
     .ed-row { display: flex; align-items: flex-start; gap: 6px; }
     .ed-row.drag { opacity: .4; }
     .ed-selbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 4px 0 10px; }
+    .ed-selacts { display: flex; flex-wrap: wrap; gap: 8px; }
     .ed-selbar label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; font-size: .9rem; }
     .ed-selbar input, .ed-mark { width: 18px; height: 18px; flex: none; cursor: pointer; accent-color: var(--primary); }
     .ed-mark { margin: 11px 0 0; }
@@ -383,7 +384,11 @@
           </div>
           <div class="ed-selbar">
             <label><input type="checkbox" id="selAll" /><span data-i="selAll"></span></label>
-            <button id="selDel" class="ed-btn danger" disabled><svg class="ic"><use href="#i-trash"/></svg><span data-i="selDel"></span><span id="selN"></span></button>
+            <div class="ed-selacts">
+              <button type="button" id="copyList" class="ed-btn"><svg class="ic"><use href="#i-copy"/></svg><span data-i="copyList"></span></button>
+              <button type="button" id="shareList" class="ed-btn"><svg class="ic"><use href="#i-link"/></svg><span data-i="shareList"></span></button>
+              <button id="selDel" class="ed-btn danger" disabled><svg class="ic"><use href="#i-trash"/></svg><span data-i="selDel"></span><span id="selN"></span></button>
+            </div>
           </div>
           <div class="ed-rows" id="rows"></div>
           <p><button id="addRow" class="ed-btn"><svg class="ic"><use href="#i-plus"/></svg><span data-i="addRow"></span></button></p>
@@ -396,6 +401,15 @@
       </div>
     </section>
   </main>
+
+  <!-- Modal: compartir la lista abierta con un enlace -->
+  <div id="shareModal" class="ed-modal"><div class="ed-card">
+    <h3 data-i="shareList" style="margin-top:0"></h3>
+    <p class="ed-muted" data-i="shareHelp"></p>
+    <input id="shareUrl" type="text" readonly />
+    <div id="shareMsg" class="ed-status" aria-live="polite"></div>
+    <p class="ed-tools" style="margin-top:12px"><button type="button" id="shareCopy" class="ed-btn pri" data-i="copyLink"></button><a id="shareWa" class="ed-btn" target="_blank" rel="noopener" style="text-decoration:none">WhatsApp</a><button type="button" id="shareClose" class="ed-btn" data-i="close"></button></p>
+  </div></div>
 
   <!-- Modal: pegar en bloque -->
   <div id="bulkModal" class="ed-modal"><div class="ed-card">
@@ -943,8 +957,52 @@
       renderAll(); say(tx("importOk") + " (" + imported + ")");
     }).catch(function () { say(tx("importBad")); });
   };
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") ["aiModal", "bulkModal", "findModal", "joinModal"].forEach(closeModal); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") ["aiModal", "bulkModal", "findModal", "joinModal", "shareModal"].forEach(closeModal); });
   $("lang").onchange = function () { lang = this.value; aiOutLang = lang; if ($("aiLang")) $("aiLang").value = lang; try { localStorage.setItem("opusvolt_editor_lang", lang); } catch (e) {} applyLang(); };
+
+  // ---------- Copiar y compartir la lista abierta ----------
+  Object.assign(T, {
+    copyList: ["Copiar lista", "Copy list", "Copier la liste", "复制列表", "Copiar lista"],
+    copied: ["✔ Copiada", "✔ Copied", "✔ Copiée", "✔ 已复制", "✔ Copiada"],
+    shareList: ["Compartir lista", "Share list", "Partager la liste", "分享列表", "Compartilhar lista"],
+    shareHelp: ["Quien abra este enlace en su teléfono podrá agregar la lista a su AfirmaFlow. Cualquiera que tenga el enlace puede ver las frases.", "Whoever opens this link on their phone can add the list to their AfirmaFlow. Anyone with the link can see the phrases.", "La personne qui ouvre ce lien sur son téléphone pourra ajouter la liste à son AfirmaFlow. Toute personne ayant le lien peut voir les phrases.", "在手机上打开此链接的人可以把列表添加到自己的 AfirmaFlow。任何拿到链接的人都能看到这些句子。", "Quem abrir este link no celular pode adicionar a lista ao próprio AfirmaFlow. Qualquer pessoa com o link vê as frases."],
+    copyLink: ["Copiar enlace", "Copy link", "Copier le lien", "复制链接", "Copiar link"],
+    making: ["Creando el enlace…", "Creating the link…", "Création du lien…", "正在生成链接…", "Criando o link…"],
+    emptyList: ["Esta lista no tiene frases.", "This list has no phrases.", "Cette liste n’a pas de phrases.", "此列表没有句子。", "Esta lista não tem frases."]
+  });
+  var SHARE_PAGE = "https://universodelaluz-dotcom.github.io/opusvolt/p/?s=";
+  function curPhrases() { return cur().phrases.map(function (p) { return p.trim(); }).filter(Boolean); }
+  // El aviso sale en el propio botón: la línea de estado puede quedar fuera de la vista.
+  function flash(btn, key) {
+    var span = btn.querySelector("span") || btn, back = span.getAttribute("data-i");
+    span.textContent = tx(key); clearTimeout(btn._flash);
+    btn._flash = setTimeout(function () { span.textContent = tx(back); }, 2000);
+  }
+  $("copyList").onclick = function () {
+    var btn = this, all = curPhrases();
+    if (!all.length) { flash(btn, "emptyList"); return; }
+    copyText(all.join("\n")).then(function () { flash(btn, "copied"); });
+  };
+  var shareRun = 0;
+  $("shareList").onclick = function () {
+    var all = curPhrases();
+    if (!all.length) { flash(this, "emptyList"); return; }
+    var l = cur(), run = ++shareRun;
+    $("shareUrl").value = ""; $("shareCopy").disabled = true; $("shareWa").classList.add("ed-hide");
+    $("shareMsg").textContent = tx("making"); openModal("shareModal");
+    var list = { name: l.name.trim() || tx("newName"), phrases: all, icon: l.icon, color: l.color, desc: l.desc };
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ op: "share", list: list }) }).then(function (r) {
+      if (!r.ok) throw new Error(r.status === 429 ? "busy" : r.status === 413 ? "full" : "netErr");
+      return r.json();
+    }).then(function (r) {
+      if (run !== shareRun) return;
+      var url = SHARE_PAGE + r.code;
+      $("shareUrl").value = url; $("shareCopy").disabled = false; $("shareMsg").textContent = "";
+      $("shareWa").href = "https://wa.me/?text=" + encodeURIComponent(list.name + "\n" + url); $("shareWa").classList.remove("ed-hide");
+    }).catch(function (e) { if (run === shareRun) $("shareMsg").textContent = tx(e.message === "busy" || e.message === "full" ? e.message : "netErr"); });
+  };
+  $("shareCopy").onclick = function () { var btn = this; copyText($("shareUrl").value).then(function () { flash(btn, "copied"); }); };
+  $("shareClose").onclick = function () { closeModal("shareModal"); };
 
   // ---------- Guardar (enviar al teléfono) ----------
   function save() {
