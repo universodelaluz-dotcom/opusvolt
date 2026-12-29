@@ -535,3 +535,19 @@ body.blue { --accent: var(--acc-blue); }
 .cta p { color: rgba(255, 255, 255, 0.78); }
 .cta .btn-primary { background: #ffffff; color: #0f2a4f; }
 :root[data-theme="dark"] .cta { background: #11223c; border-color: var(--line); }
+
+/* ---------- Menú de apps de la portada ---------- */
+.menu-title { margin: 28px 0 12px; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.app-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.app-card { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); text-decoration: none; }
+.app-card:hover, .app-card:focus-visible { border-color: var(--brand); }
+.app-card img { border-radius: 14px; flex: none; }
+.app-card b, .app-card small { display: block; }
+.app-card small { color: var(--muted); font-size: 0.88rem; }
+.app-back { display: none; margin-bottom: 18px; }
+#apps { scroll-margin-top: 70px; }
+/* Sin JavaScript se ven todas las apps, una debajo de otra. */
+body.menu-on article.app:not(.current) { display: none; }
+body.one-app .app-menu, body.one-app .hero, body.one-app #apps .section-head { display: none; }
+body.one-app .app-back { display: inline-flex; }
+body.one-app article.app.current { scroll-margin-top: 150px; }
