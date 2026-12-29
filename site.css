@@ -537,13 +537,48 @@ body.blue { --accent: var(--acc-blue); }
 :root[data-theme="dark"] .cta { background: #11223c; border-color: var(--line); }
 
 /* ---------- Menú de apps de la portada ---------- */
-.menu-title { margin: 28px 0 12px; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
-.app-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
-.app-card { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); text-decoration: none; }
-.app-card:hover, .app-card:focus-visible { border-color: var(--brand); }
-.app-card img { border-radius: 14px; flex: none; }
+.menu-title { margin: 36px 0 16px; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.app-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.app-card {
+  --c: var(--brand); --x: 50%; --y: 0px;
+  position: relative; overflow: hidden; isolation: isolate;
+  width: 270px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
+  padding: 28px 18px 22px; border-radius: 22px; color: var(--text); text-decoration: none;
+  border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 18%, var(--surface)), var(--surface) 70%);
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s;
+}
+/* Luz que sigue al puntero */
+.app-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(180px circle at var(--x) var(--y), color-mix(in srgb, var(--c) 40%, transparent), transparent 70%);
+}
+.app-card:hover, .app-card:focus-visible { transform: translateY(-8px); border-color: var(--c); box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--c) 65%, transparent); }
+.app-card:hover::before, .app-card:focus-visible::before { opacity: 1; }
+.app-card:active { transform: scale(.97); }
+.app-card img { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 10px 26px -8px color-mix(in srgb, var(--c) 80%, transparent); animation: flotar 5s ease-in-out calc(var(--i, 0) * -1.3s) infinite; transition: scale .3s cubic-bezier(.3,1.6,.5,1), rotate .3s cubic-bezier(.3,1.6,.5,1); }
+.app-card:hover img { scale: 1.12; rotate: -4deg; }
 .app-card b, .app-card small { display: block; }
-.app-card small { color: var(--muted); font-size: 0.88rem; }
+.app-card b { font-size: 1.05rem; }
+.app-card small { margin-top: 4px; color: var(--muted); font-size: 0.88rem; }
+.app-card::after { content: "Ver más →"; font-size: 0.8rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); margin-top: auto; transition: background .3s; }
+.app-card:hover::after, .app-card:focus-visible::after { background: color-mix(in srgb, var(--c) 35%, transparent); }
+/* Entrada escalonada */
+body.menu-on .app-menu:not(.in) .app-card { opacity: 0; }
+.app-menu.in .app-card { animation: entrar .6s cubic-bezier(.2,.8,.2,1) calc(var(--i, 0) * 110ms) backwards; }
+@keyframes entrar { from { opacity: 0; transform: translateY(28px) scale(.94); } }
+@keyframes flotar { 50% { translate: 0 -6px; } }
+@media (max-width: 640px) {
+  .app-grid { gap: 12px; }
+  .app-card { width: calc(50% - 6px); padding: 20px 10px 16px; gap: 10px; }
+  .app-card img { width: 68px; height: 68px; border-radius: 18px; }
+  .app-card b { font-size: 0.95rem; }
+  .app-card small { font-size: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-card, .app-card img { animation: none !important; transition: none; }
+  body.menu-on .app-menu:not(.in) .app-card { opacity: 1; }
+}
 .app-back { display: none; margin-bottom: 18px; }
 #apps { scroll-margin-top: 70px; }
 /* Sin JavaScript se ven todas las apps, una debajo de otra. */
@@ -551,3 +586,18 @@ body.menu-on article.app:not(.current) { display: none; }
 body.one-app .app-menu, body.one-app .hero, body.one-app #apps .section-head { display: none; }
 body.one-app .app-back { display: inline-flex; }
 body.one-app article.app.current { scroll-margin-top: 150px; }
+/* Tarjetas grandes */
+.menu-title { font-size: 1rem; }
+.app-card { width: 360px; max-width: 100%; padding: 40px 24px 30px; gap: 18px; border-radius: 28px; }
+.app-card img { width: 140px; height: 140px; border-radius: 34px; }
+.app-card b { font-size: 1.5rem; }
+.app-card small { font-size: 1.05rem; margin-top: 8px; }
+.app-card::after { font-size: 0.95rem; padding: 10px 22px; }
+.menu-title + .app-grid:last-child { max-width: 736px; margin: 0 auto; }
+@media (max-width: 640px) {
+  .app-card { width: 100%; padding: 30px 18px 24px; gap: 14px; }
+  .app-card img { width: 112px; height: 112px; border-radius: 28px; }
+  .app-card b { font-size: 1.35rem; }
+  .app-card small { font-size: 1rem; }
+}
+@media (min-width: 641px) { .app-card { flex: 1 1 280px; max-width: 360px; } }

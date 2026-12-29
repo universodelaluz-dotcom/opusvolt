@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" />
   <script src="/theme.js?v=2"></script>
-  <link rel="stylesheet" href="/site.css?v=6" />
+  <link rel="stylesheet" href="/site.css?v=9" />
 </head>
 <body>
   <nav class="nav" aria-label="Principal">
@@ -78,34 +78,34 @@
         <nav class="app-menu" id="appMenu" aria-label="Elige una app">
           <h3 class="menu-title">Disponibles en Google Play</h3>
           <div class="app-grid">
-            <a class="app-card" href="#afirmaflow">
+            <a class="app-card" href="#afirmaflow" style="--c:#8b5cf6;--i:0">
               <img src="/img/icon-afirmaflow.png" alt="" width="56" height="56" />
               <span><b>AfirmaFlow</b><small>Afirmaciones positivas y calma</small></span>
             </a>
-            <a class="app-card" href="#72-nombres">
+            <a class="app-card" href="#72-nombres" style="--c:#e646c8;--i:1">
               <img src="/img/icon-72.png?v=2" alt="" width="56" height="56" />
               <span><b>72 Nombres de Dios</b><small>Cábala y espiritualidad</small></span>
             </a>
-            <a class="app-card" href="#volt-reader">
+            <a class="app-card" href="#volt-reader" style="--c:#b23ad6;--i:2">
               <img src="/img/icon-voltreader.png?v=2" alt="" width="56" height="56" />
               <span><b>Volt Reader</b><small>Tus PDF y libros en voz alta</small></span>
             </a>
           </div>
           <h3 class="menu-title">Próximamente</h3>
           <div class="app-grid">
-            <a class="app-card" href="#astralmatic">
+            <a class="app-card" href="#astralmatic" style="--c:#5b7cff;--i:0">
               <img src="/img/icon-astralmatic.png?v=2" alt="" width="56" height="56" />
               <span><b>Astralmatic</b><small>Carta natal y la Luna</small></span>
             </a>
-            <a class="app-card" href="#ghostellum">
+            <a class="app-card" href="#ghostellum" style="--c:#8fd400;--i:1">
               <img src="/img/icon-ghostellum.png?v=2" alt="" width="56" height="56" />
               <span><b>Ghostellum</b><small>Exploración paranormal</small></span>
             </a>
-            <a class="app-card" href="#dragonshen">
+            <a class="app-card" href="#dragonshen" style="--c:#e8803a;--i:2">
               <img src="/img/icon-dragonshen.png?v=2" alt="" width="56" height="56" />
               <span><b>DragonShen</b><small>Astrología china</small></span>
             </a>
-            <a class="app-card" href="#magicteleprompter">
+            <a class="app-card" href="#magicteleprompter" style="--c:#ff5a3c;--i:3">
               <img src="/img/icon-magicteleprompter.png?v=2" alt="" width="56" height="56" />
               <span><b>Magic Teleprompter</b><small>Lee tu guion y graba</small></span>
             </a>
@@ -477,6 +477,21 @@
       document.body.classList.add("menu-on");
       window.addEventListener("hashchange", function () { show(true); });
       show(false);
+
+      /* Catálogo: las tarjetas entran una tras otra y la luz sigue al puntero */
+      var menu = document.getElementById("appMenu");
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries, o) {
+          if (entries[0].isIntersecting) { menu.classList.add("in"); o.disconnect(); }
+        }, { threshold: 0.15 }).observe(menu);
+      } else { menu.classList.add("in"); }
+      menu.addEventListener("pointermove", function (e) {
+        var card = e.target.closest(".app-card");
+        if (!card) return;
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--x", (e.clientX - r.left) + "px");
+        card.style.setProperty("--y", (e.clientY - r.top) + "px");
+      });
 
       var items = document.querySelectorAll(".reveal");
       if (!("IntersectionObserver" in window)) {
