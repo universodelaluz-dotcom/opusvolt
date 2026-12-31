@@ -147,7 +147,8 @@ function pintar() {
     crear('h2', '', r.titulo, c)
     const s = crear('div', 'sellos', null, c)
     crear('span', r.estado === 'visible' ? 'estado' : 'mal', r.estado.toUpperCase(), s)
-    for (const x of [r.apodo || 'Anónimo', r.pais || '??', r.lang, r.creado + ' UTC',
+    if (r.anonimo) crear('span', 'mal', 'PUBLICÓ ANÓNIMO', s)
+    for (const x of [r.apodo || 'Sin apodo', r.pais || '??', r.lang, r.creado + ' UTC',
       r.votos ? `★ ${r.media.toFixed(1)} (${r.votos})` : 'sin votos']) crear('span', '', x, s)
     if (r.vetado) crear('span', 'mal', 'AUTOR VETADO', s)
     crear('p', 'texto', r.texto, c)
