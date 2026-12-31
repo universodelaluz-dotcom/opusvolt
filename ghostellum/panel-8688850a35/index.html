@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel Ghostellum</title>
+<style>
+  body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 860px; margin: 0 auto; padding: 16px; background: #0b0d12; color: #eef1f6; }
+  h1 { font-size: 22px; } button, select, input { font: inherit; padding: 8px 12px; border-radius: 4px; border: 1px solid #3a4558; background: #171b24; color: #eef1f6; }
+  button { cursor: pointer; } .rojo { border-color: #ff5470; color: #ff8da1; }
+  .tarjeta { border: 1px solid #2b3140; background: #12151c; border-radius: 6px; padding: 12px; margin: 10px 0; }
+  .tarjeta.alerta { border-color: #ffb347; }
+  .meta { color: #8d98ab; font-size: 13px; } .texto { white-space: pre-wrap; }
+  .fila { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  a { color: #5ad1ff; }
+</style>
+</head>
+<body>
+<h1>Ghostellum · relatos de la gente</h1>
+<div id="entrar"></div>
+<p id="aviso" role="status"></p>
+<div id="panel" hidden>
+  <p id="totales"></p>
+  <div class="fila">
+    <select id="ver" aria-label="Qué ver"><option value="todos">Todos</option><option value="revisar">Por revisar (denunciados u ocultos)</option></select>
+    <input id="buscar" type="search" placeholder="Buscar texto o país" aria-label="Buscar">
+    <button id="recargar">Actualizar</button>
+  </div>
+  <div id="lista"></div>
+</div>
+<script>
+const SERVIDOR = 'https://ghostellum-votos.alainsh.workers.dev'
+const CLIENTE = '145227663229-ubbb0pbennlat81rf1p62to6a8kul8rj.apps.googleusercontent.com'
+const $ = id => document.getElementById(id)
+let token = null, datos = null
+
+function iniciar() {
+  google.accounts.id.initialize({ client_id: CLIENTE, callback: r => { token = r.credential; cargar() } })
+  google.accounts.id.renderButton($('entrar'), { theme: 'filled_black', size: 'large' })
+}
+
+async function pedir(ruta, cuerpo) {
+  const r = await fetch(SERVIDOR + ruta, {
+    method: cuerpo ? 'POST' : 'GET',
+    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: cuerpo ? JSON.stringify(cuerpo) : undefined,
+  })
+  if (r.status === 401) throw new Error('Esta cuenta no tiene acceso, o la sesión venció: recarga la página y entra otra vez.')
+  if (!r.ok) throw new Error('Error ' + r.status)
+  return r.json()
+}
+
+async function cargar() {
+  $('aviso').textContent = 'Cargando...'
+  try {
+    datos = await pedir('/admin/resumen')
+    $('aviso').textContent = ''
+    $('entrar').hidden = true
+    $('panel').hidden = false
+    pintar()
+  } catch (e) { $('aviso').textContent = e.message }
+}
+
+// Todo va con textContent: lo que escribe la gente nunca se interpreta como HTML.
+function crear(etiqueta, clase, texto, padre) {
+  const el = document.createElement(etiqueta)
+  if (clase) el.className = clase
+  if (texto != null) el.textContent = texto
+  padre.appendChild(el)
+  return el
+}
+
+async function hacer(id, accion, pregunta) {
+  if (pregunta && !confirm(pregunta)) return
+  try { await pedir('/admin/accion', { id, accion }); await cargar() } catch (e) { $('aviso').textContent = e.message }
+}
+
+function pintar() {
+  const t = datos.totales
+  $('totales').textContent = `${t.usuarios} personas · ${t.relatos} relatos · ${t.votos} votos · Países: `
+    + (datos.paises.map(p => `${p.pais || '??'} ${p.n}`).join(', ') || 'ninguno')
+  const q = $('buscar').value.trim().toLowerCase()
+  const lista = datos.relatos.filter(r => ($('ver').value === 'todos' || r.denuncias || r.estado !== 'visible')
+    && (!q || `${r.titulo} ${r.texto} ${r.pais} ${r.apodo}`.toLowerCase().includes(q)))
+  $('lista').textContent = ''
+  if (!lista.length) crear('p', 'meta', 'Nada que mostrar.', $('lista'))
+  for (const r of lista) {
+    const c = crear('div', 'tarjeta' + (r.denuncias || r.estado !== 'visible' ? ' alerta' : ''), null, $('lista'))
+    crear('strong', '', r.titulo, c)
+    crear('div', 'meta', [r.estado.toUpperCase(), r.apodo || 'Anónimo', r.pais || '??', r.lang, r.creado + ' UTC',
+      r.votos ? `★ ${r.media.toFixed(1)} (${r.votos})` : 'sin votos', r.vetado ? 'AUTOR VETADO' : ''].filter(Boolean).join(' · '), c)
+    crear('p', 'texto', r.texto, c)
+    if (r.denuncias) crear('p', 'meta', `${r.denuncias} denuncia(s): ${r.motivos}`, c)
+    const f = crear('div', 'fila', null, c)
+    const mapa = crear('a', '', 'Ver zona', f)
+    mapa.href = `https://www.openstreetmap.org/?mlat=${Number(r.lat)}&mlon=${Number(r.lng)}#map=16/${Number(r.lat)}/${Number(r.lng)}`
+    mapa.target = '_blank'; mapa.rel = 'noreferrer'
+    const boton = (texto, clase, alTocar) => { crear('button', clase, texto, f).onclick = alTocar }
+    if (r.estado !== 'visible' || r.denuncias) boton(r.estado === 'visible' ? 'Descartar denuncias' : 'Publicar', '', () => hacer(r.id, 'mostrar'))
+    if (r.estado === 'visible') boton('Ocultar', '', () => hacer(r.id, 'ocultar'))
+    boton('Borrar', 'rojo', () => hacer(r.id, 'borrar', '¿Borrar este relato? No se puede recuperar.'))
+    if (r.vetado) boton('Quitar veto', '', () => hacer(r.id, 'perdonar'))
+    else boton('Vetar autor', 'rojo', () => hacer(r.id, 'vetar', '¿Vetar al autor y ocultar todos sus relatos?'))
+  }
+}
+$('ver').onchange = pintar
+$('buscar').oninput = pintar
+$('recargar').onclick = cargar
+</script>
+<script src="https://accounts.google.com/gsi/client" async onload="iniciar()"></script>
+</body>
+</html>
